@@ -20,6 +20,7 @@ const GUIDES = [              // the same steps as index.html's cards
     ['windows.html', 'Where to measure'],
     ['plots.html', 'Plots and figures']]],
   ['Conclude', [
+    ['sample-size.html', 'How many is enough?'],
     ['stats-groups.html', 'Comparing groups'],
     ['stats-relationships.html', 'Trends and relationships'],
     ['stats-tests.html', 'Parametric or non-parametric?']]],

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many is enough?</title>
+<link rel="stylesheet" href="newt.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+/* this page: a pick of one of several, the four estimates' colours, a table and Try buttons in a figure */
+.pick{display:inline-flex;flex-wrap:wrap;gap:4px}
+:where(.gmain) .pick button[aria-pressed=true],:where(.gmain) button.go{background:var(--accent);color:var(--surface)}
+svg .s-mean{stroke:var(--accent)} svg .s-sd{stroke:var(--ink)} svg .s-skew{stroke:var(--dim)} svg .s-kurt{stroke:var(--sug)}
+svg .f-mean{fill:var(--accent)} svg .f-sd{fill:var(--ink)} svg .f-skew{fill:var(--dim)} svg .f-kurt{fill:var(--sug)}
+svg .ln{fill:none;stroke-width:2;stroke-linejoin:round}
+svg .ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+svg .ghost{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+svg .bar.acc{fill:color-mix(in srgb,var(--accent) 40%,transparent)}
+svg .rug{stroke:var(--accent);stroke-width:1}
+svg .last{fill:var(--bad)}
+figure.fig table.ref{margin:6px 12px 4px;width:calc(100% - 24px);font-variant-numeric:tabular-nums}
+figure.fig table.ref td:not(:first-child),figure.fig table.ref th:not(:first-child){text-align:right;font-family:var(--font-mono);font-size:13px}
+.try{font-size:13.5px;color:var(--muted)}
+.try button{margin:2px 4px 2px 0}
+ol.steps button{margin-right:6px}
+</style>
+</head>
+<body>
+<div class="gwrap">
+<aside class="gside"></aside>
+<main class="gmain">
+<h1>How many is enough?</h1>
+<p class="lede">Every number you report is an estimate from a sample: ten cells, fifty trials, a few hundred intervals
+  between spikes. How close is it to the value for every cell of that type, every trial, every interval? Draw samples
+  from four populations you might meet at the bench and watch the estimates of four numbers, the mean, the standard
+  deviation, the skewness and the kurtosis, scatter around the population’s values and tighten as the sample grows:
+  some quickly, some very slowly.</p>
+
+<h2 id="goals">What you’ll be able to do</h2>
+<ul>
+  <li>Say what the mean, SD, skewness and kurtosis each describe about a distribution, and compute them for a handful
+    of values.</li>
+  <li>Explain why the error of an estimate shrinks as 1/√n, and use it to choose a sample size.</li>
+  <li>Explain why skewness and kurtosis need far more data than a mean, and why heavy tails make it worse.</li>
+  <li>Recognize the ways a small sample misleads: an SD a little low, a skewed population that looks symmetric, a
+    kurtosis capped by n.</li>
+  <li>Choose between the SD and the standard error when you report a result.</li>
+</ul>
+
+<h2 id="shape">Four numbers for a shape</h2>
+<p>All the values you could ever record, every cell of one type or every interval between one neuron’s spikes, are
+  the <b>population</b>. What you actually record is a <b>sample</b> of it, and a number worked out from the sample,
+  standing in for the population’s, is an <b>estimate</b>.</p>
+<p>Record the resting potential of every cell of one type, or every interval between one neuron’s spikes, and the
+  values pile up into a shape. Four numbers describe most of it: where the pile sits (the <b>mean</b>), how wide it
+  is (the <b>standard deviation</b>), whether it leans to one side (the <b>skewness</b>) and how much of it lies far
+  out in the tails (the <b>kurtosis</b>). Each is an average of the distances from the mean: of the distance
+  itself, its square, its cube and its fourth power. They are the four <b>moments</b> of the distribution.</p>
+<h3>Where it sits and how wide</h3>
+<p>The mean, μ, is the average of all the values. The spread is measured from it: square each value’s distance from
+  the mean, average the squares, and you have the variance, σ². Its square root is the standard deviation, σ, back in
+  the values’ own units. Squaring stops the distances below the mean from cancelling those above it, and makes far
+  values count more than near ones.</p>
+<h3>Distances in standard deviations</h3>
+<p>To describe the shape alone, without its units or its width, measure each distance in standard deviations,
+  z = (x − μ) ÷ σ. A cell 8 mV above the mean of a population with σ = 4 mV has z = 2. Then the skewness is the
+  average of z³, and the kurtosis the average of z⁴.</p>
+<table class="ref">
+  <tr><th></th><th>Says</th><th>The average of</th><th>A bell curve’s</th></tr>
+  <tr><td>Mean, μ</td><td>where the values sit</td><td>x</td><td></td></tr>
+  <tr><td>Standard deviation, σ</td><td>how widely they spread</td><td>(x − μ)², then its square root</td><td></td></tr>
+  <tr><td>Skewness</td><td>whether they lean to one side</td><td>z³</td><td>0</td></tr>
+  <tr><td>Kurtosis</td><td>how much lies far out in the tails</td><td>z⁴</td><td>3</td></tr>
+</table>
+<p><b>Skewness.</b> Cubing keeps the sign, so the values below the mean cancel those above it only if the two sides
+  match. An interval between spikes can’t be shorter than the refractory period, but now and then one is very long:
+  a long tail to the right, and a skewness of +2 for the intervals here. A symmetric population has a skewness of
+  0.</p>
+<p><b>Kurtosis.</b> The fourth power makes a value 3 SD from the mean count 81 times as much as one 1 SD away. So
+  kurtosis is about the <b>tails</b>, the far ends of the histogram, not the peak: how much of the population lies far
+  from the mean. A bell curve (the
+  normal distribution) has a kurtosis of 3. Baseline noise with rare large artifacts has <b>heavy tails</b> (more values far
+  out than a bell curve has) and a kurtosis of 20; two cell types pooled, two humps with little in the tails, have 1.6.</p>
+<div class="note"><p><b>A worked example.</b> Take five resting potentials as a whole population: −68, −66, −65, −64
+  and −62 mV. The mean is −65 mV. The distances are −3, −1, 0, 1 and 3 mV; their squares average
+  (9 + 1 + 0 + 1 + 9) ÷ 5 = 4 mV², so σ = 2 mV. In SDs the distances are −1.5, −0.5, 0, 0.5 and 1.5. Their cubes
+  cancel, so the skewness is 0, and their fourth powers average (5.06 + 0.06 + 0 + 0.06 + 5.06) ÷ 5 = 2.05, a
+  kurtosis below a bell curve’s 3. Change the last value to −59 mV and the skewness becomes +0.8.</p></div>
+<figure class="fig" data-title="Four populations" id="f-shapes">
+  <svg viewBox="0 0 640 170" aria-label="Histograms of four populations: resting potentials, intervals between spikes, two cell types pooled, and noise with rare artifacts"></svg>
+  <figcaption>2000 values from each, as a histogram, and the curve of the whole population. The rest of the guide
+    draws its samples from these four.</figcaption>
+</figure>
+<table class="ref">
+  <tr><th>Population</th><th>Mean</th><th>SD</th><th>Skewness</th><th>Kurtosis</th></tr>
+  <tr><td>Resting potentials, one cell type</td><td>−65 mV</td><td>4 mV</td><td>0</td><td>3</td></tr>
+  <tr><td>Intervals between one neuron’s spikes</td><td>50 ms</td><td>48 ms</td><td>2</td><td>9</td></tr>
+  <tr><td>Resting potentials, two cell types pooled</td><td>−65 mV</td><td>7.6 mV</td><td>0</td><td>1.6</td></tr>
+  <tr><td>Baseline noise with rare artifacts</td><td>0 µV</td><td>14.8 µV</td><td>0</td><td>20</td></tr>
+</table>
+<p>The resting potentials are a bell curve, −65 ± 4 mV. The intervals are 2 ms of refractory period plus a random
+  wait averaging 48 ms. The two cell types sit at −72 and −58 mV, ± 3 mV each: the same mean as one cell type, and
+  a different everything else. The noise is 10 µV, with one value in twenty from an artifact of 50 µV.</p>
+<details class="more"><summary>Why “moments”, and why a spreadsheet’s numbers differ</summary>
+  <p>In mechanics the moment of a weight about a point is the weight times its distance. Hang an equal weight on a
+    ruler at each value: the mean is the point where the ruler balances (the first moment about it is zero), and the
+    variance is the second moment, the ruler’s moment of inertia about that point. The third and fourth moments follow
+    the same pattern with higher powers. Skewness and kurtosis divide them by σ³ and σ⁴, so they have no units.</p>
+  <p>From a sample, this guide works out the same numbers with the sample’s own mean in place of μ. For the SD it
+    divides the sum of squares by n − 1 rather than n (see <a href="#mislead">How small samples mislead</a>); for
+    skewness and kurtosis it takes the plain averages, with z measured in the SD that divides by n. Spreadsheets add
+    small-sample corrections to both, and most report the kurtosis minus 3, the “excess kurtosis” (0 for a bell curve).
+    Excel’s <code>KURT</code> does, so it gives about −1.4 for the two cell types where this guide gives 1.6.</p>
+</details>
+
+<h2 id="samples">Draw samples</h2>
+<p>A sample is n new values drawn at random from the population, as if you had recorded n new cells or n new
+  intervals. Each sample gives its own four numbers. Draw many and the numbers pile up, one pile for each, around
+  the population’s values.</p>
+<figure class="fig" data-title="Samples" id="f-samp">
+  <div class="ctl"><span class="pick" id="s-pop"></span></div>
+  <div class="ctl">
+    <label>Sample size, n <input type="range" id="s-n" min="0" max="26" step="1" value="6"></label><output id="s-n-o"></output>
+    <button type="button" class="go" id="s-draw">Draw a sample</button>
+    <button type="button" id="s-play">Play</button>
+    <button type="button" id="s-burst">Draw 200</button>
+    <button type="button" id="s-clear">Clear</button>
+    <label>Speed <input type="range" id="s-speed" min="1" max="100" step="1" value="10"></label><output id="s-speed-o"></output>
+  </div>
+  <svg viewBox="0 0 640 450" aria-label="The sample just drawn over its population's curve, and histograms of every sample's mean, SD, skewness and kurtosis"></svg>
+  <table class="ref" aria-label="The population's values and the estimates">
+    <thead><tr><th></th><th>Population</th><th>This sample</th><th>Average</th><th>Typical error</th></tr></thead>
+    <tbody id="s-rows"></tbody>
+  </table>
+  <div class="read" id="s-read"></div>
+  <figcaption>Top: the sample just drawn as a histogram, its area matched to the population’s curve; the ticks under
+    it are its values, one each (up to 200). Below: every sample’s estimate of each number, piled up; the black line is
+    the population’s value and the red triangle the last sample’s estimate. Estimates beyond a chart’s ends are counted
+    in its end bar. The dashed outline is the pile at the sample size you had before (once it held 20 samples). A new
+    population clears the piles. <i>Average</i> is the average of the estimates so far. <i>Typical error</i> is how far
+    an estimate usually lands from the population’s value: worked out like an SD, but of the misses from the
+    population’s value (square each miss, average the squares, take the square root).</figcaption>
+</figure>
+<h3>Try these</h3>
+<ol class="steps">
+  <li><b><button type="button" data-try="one10">One sample of 10</button></b>
+    <p>Ten resting potentials. Compare the sample’s four numbers with the population’s.</p></li>
+  <li><b><button type="button" data-try="many10">200 samples of 10</button></b>
+    <p>Each chart now holds 200 estimates. Which number lands nearest its population value, measured against how wide
+      its chart is?</p></li>
+  <li><b><button type="button" data-try="many40">Four times the cells</button></b>
+    <p>200 samples of 40. How much narrower is each pile than the dashed outline from n = 10?</p></li>
+  <li><b><button type="button" data-try="isi10">Intervals between spikes, n = 10</button></b>
+    <p>Where do most skewness estimates land, compared with the population’s 2?</p></li>
+  <li><b><button type="button" data-try="art20">Rare artifacts, n = 20</button></b>
+    <p>Find the kurtosis estimates. How many samples come near the population’s 20? Watch the red triangle on the SD
+      chart as you draw: what does a sample far to the right have in its histogram?</p></li>
+  <li><b><button type="button" data-try="two6">Two cell types, n = 6</button></b>
+    <p>Draw single samples. How often could you tell there are two kinds of cell? Find the smallest n at which most
+      single samples show two humps.</p></li>
+  <li><b><button type="button" data-try="n2">Samples of 2</button></b>
+    <p>Look at the skewness and kurtosis charts. Why can they show nothing else?</p></li>
+  <li><b><button type="button" data-try="err">Error against sample size</button></b>
+    <p>For each population, how many values does it take to know the skewness within ±0.2?</p></li>
+</ol>
+
+<h2 id="sqrtn">The √n rule</h2>
+<p>A sample’s mean misses the population’s mean by a different amount each time. The bigger the sample, the smaller
+  the usual miss, but only as the square root of its size: four times the data halves the miss, and a hundred times
+  the data cuts it to a tenth.</p>
+<h3>The standard error of the mean</h3>
+<p>The usual miss of a sample’s mean is its <b>standard error</b>, SEM = σ ÷ √n, with σ the population’s SD and n
+  the number of values in the sample. For resting potentials with σ = 4 mV, 10 cells give SEM = 4 ÷ √10 = 1.3 mV,
+  and 40 cells 0.63 mV. Reaching 0.3 mV takes (4 ÷ 0.3)² ≈ 180 cells.</p>
+<p class="try">Try: <button type="button" data-try="many10">200 samples of 10</button> and compare the mean’s typical
+  error with 1.3 mV; <button type="button" data-try="many40">then 200 of 40</button>, half the error from four times
+  the cells.</p>
+<h3>Two different questions</h3>
+<p>The SD and the SEM answer different questions (as in <a href="stats-groups.html#vary">Comparing groups</a>). The
+  SD says how different the cells are from each other. It belongs to the population, and a bigger sample only
+  measures it better. The SEM says how far your mean probably is from the population’s, and it shrinks as the
+  sample grows. Report the SD to describe the cells, and the SEM (or a confidence interval) to say how well you know
+  their mean.</p>
+<h3>About 95% within 2 SEM</h3>
+<p>The means of many samples pile up into a bell curve around the population’s mean, even when the population
+  itself is lopsided, as long as the samples are not too small: the <b>central limit theorem</b>. About 95% of them
+  land within 1.96 SEM of it, which is where the ± 2 SEM of a 95% confidence interval comes from. For the intervals
+  between spikes, with their long tail, the means of samples of 10 still lean to the right; by 100 they look like a
+  bell.</p>
+<p class="try">Try: <button type="button" data-try="isimeans">Intervals, n = 10 then 100</button> and look at the
+  shape of the mean’s pile at each size.</p>
+<details class="more"><summary>Why √n</summary>
+  <p>When independent values are added, their variances (SDs squared) add. That is why noise from two independent
+    sources of 3 µV and 4 µV adds up to 5 µV, not 7: √(3² + 4²) = 5. So n values, each with variance σ², add up to a total with variance nσ². The mean is
+    that total divided by n, and dividing a number by n divides its variance by n²: the variance of the mean is
+    nσ² ÷ n² = σ² ÷ n, and its square root, the SEM, is σ ÷ √n.</p>
+  <p>Independence is what makes the variances add. n trials from one cell are not n independent values from a
+    population of cells: see <a href="stats-groups.html#n">what counts as n</a>.</p>
+</details>
+
+<h2 id="higher">Higher moments need far more data</h2>
+<p>The SD, skewness and kurtosis are averages too, and they also improve as √n. But they average higher powers of
+  the distance, and higher powers hand the vote to the few values far from the mean. The farther out a number looks,
+  the rarer the values that decide it, and the more data it takes to pin down.</p>
+<figure class="fig" data-title="Error against sample size" id="f-err">
+  <div class="ctl"><span class="pick" id="r-pop"></span></div>
+  <svg viewBox="0 0 640 350" aria-label="The typical error of each of the four estimates against n, on logarithmic scales"></svg>
+  <figcaption>Across: the sample size. Up: the typical error, how far an estimate usually lands from the population’s
+    value. Both axes are logarithmic: each labelled step is ten times the last. On these axes a line ten times lower
+    needs a hundredth of the data for the same error. Each point is 300 samples of that size. The mean’s and the SD’s errors are divided by
+    the population’s SD, so all four share one axis: a mean error of 0.1 is a tenth of an SD. The dashed line halves
+    for every fourfold n; a line parallel to it follows the √n rule.</figcaption>
+</figure>
+<h3>For a bell-shaped population</h3>
+<p>When the population is a bell curve, large samples give these typical errors, and these n for 95% of samples to
+  land within the distance shown:</p>
+<table class="ref">
+  <tr><th>Estimate</th><th>Typical error</th><th>Within</th><th>n</th></tr>
+  <tr><td>Mean</td><td>σ ÷ √n</td><td>± 0.1 σ</td><td>385</td></tr>
+  <tr><td>SD</td><td>σ ÷ √(2n)</td><td>± 10%</td><td>193</td></tr>
+  <tr><td>Skewness</td><td>√(6 ÷ n)</td><td>± 0.1</td><td>2,305</td></tr>
+  <tr><td>Kurtosis</td><td>√(24 ÷ n)</td><td>± 0.2</td><td>2,305</td></tr>
+</table>
+<p>From 100 cells, the mean is known to a tenth of σ (1 ÷ √100) and the SD to about ±7% (1 ÷ √200), but the skewness
+  only to ±0.24 and the kurtosis to ±0.5. Knowing the skewness within ±0.1, 95% of the time, takes
+  6 × (1.96 ÷ 0.1)² ≈ 2300 values. With 10 cells the formulas no longer hold, because 10 values can’t reach far into
+  a tail (see <a href="#mislead">How small samples mislead</a>), and the estimates from a bell curve and from the
+  lopsided intervals overlap so much that one sample can’t tell them apart.</p>
+<p class="try">Try: <button type="button" data-try="many10">a bell curve, n = 10</button>: how many kurtosis
+  estimates land near 3? <button type="button" data-try="errrest">Error against n for the bell curve</button>: four
+  parallel lines, the kurtosis far above the mean. <button type="button" data-try="errart">The same for the
+  artifacts</button>: compare the SD’s and the kurtosis’s lines.</p>
+<h3>Away from the bell curve, more</h3>
+<p>Every one of these errors grows when the population has more of its values far out in the tails, because those
+  rare values swing a sample’s numbers the most, and a sample may or may not happen to catch one. For the SD, the
+  population’s kurtosis, κ, says by how much:</p>
+<div class="note"><p>typical error of the SD ≈ σ × √((κ − 1) ÷ 4n)</p></div>
+<p>A bell curve’s κ = 3 gives σ ÷ √(2n) again. For the noise with rare artifacts, κ = 20 and the error is
+  √(19 ÷ 2) ≈ 3.1 times larger. Since the error falls only as √n, making it 3 times smaller takes 3² ≈ 10 times the
+  data. Skewness and kurtosis suffer even more, because they depend on values still farther out.</p>
+<details class="more"><summary>Where the SD’s error comes from, and the general rule</summary>
+  <p>The variance is the average of the squared distances (x − μ)². Like any average, its error is the SD of the
+    things averaged divided by √n. The squared distances have a mean of σ² and a variance of μ<sub>4</sub> − σ⁴ =
+    (κ − 1)σ⁴, where μ<sub>4</sub> is the average fourth power of the distance. So the variance’s error is
+    σ² × √((κ − 1) ÷ n).</p>
+  <p>The SD is the square root of the variance, and the square root of a number changes by half as much, relatively,
+    as the number does: the SD’s error ÷ σ ≈ ½ × the variance’s error ÷ σ². That gives σ × √((κ − 1) ÷ 4n). The same
+    steps for skewness and kurtosis bring in averages of the 6th and 8th powers; for a bell curve they come to 6 and
+    24.</p>
+  <p>The general rule: how well a sample knows one moment depends on the moment twice as high. The mean’s error
+    depends on the variance (the 2nd moment), the SD’s on the kurtosis (the 4th), the skewness’s on the 6th and the
+    kurtosis’s on the 8th. A population with heavy tails has very large high moments.</p>
+</details>
+
+<h2 id="mislead">How small samples mislead</h2>
+<p>Some estimates miss in one direction, not just by chance. A small sample usually lacks the rare far-out values of a
+  lopsided or heavy-tailed population, so it looks more symmetric, with lighter tails, than the population really is.
+  And n values can’t show a skewness or kurtosis beyond a limit set by n.</p>
+<h3>Why n − 1</h3>
+<p>A sample’s own mean sits in the middle of its values, so the values are a little closer to it than to the
+  population’s mean. The average squared distance from it is too small, on average by a factor (n − 1) ÷ n. Dividing
+  the sum of squares by n − 1 instead of n corrects the variance. The SD is still a little low for small samples,
+  because the square root of a correct average is not a correct average of square roots: from two cells it is on
+  average 80% of σ, from ten 97%.</p>
+<h3>The missing tail</h3>
+<p>Half of the intervals between spikes in this population are shorter than 35 ms, a fifth are longer than 79 ms, and
+  1 in 100 is longer than 223 ms. A sample of 10 usually has nothing from the far tail. Its skewness is below the
+  population’s 2 more than nine times in ten, and the middle sample’s is about 0.9. Even the mean, which is right on
+  average, is below 50 ms in more than half of the samples of 10: the few samples that caught a very long interval
+  make up the difference.</p>
+<h3>A ceiling set by n</h3>
+<p>With only a few values, even the most lopsided sample can’t have a large skewness or kurtosis. However extreme
+  the population, a sample of n values cannot have a skewness above (n − 2) ÷ √(n − 1) or a kurtosis above
+  n − 2 + 1 ÷ (n − 1). Two values always give a skewness of 0 and a kurtosis of exactly 1. Five can’t pass a
+  kurtosis of 3.25, and twenty can’t pass 18.05, still short of the artifact noise’s 20. Almost every small sample
+  from a heavy-tailed population underestimates its kurtosis.</p>
+<p class="try">Try: <button type="button" data-try="n2">samples of 2</button>, the SD’s pile against its line and
+  the skewness and kurtosis charts; <button type="button" data-try="isi10">intervals, n = 10</button>, most skewness
+  estimates short of 2; <button type="button" data-try="art5">artifacts, n = 5</button>, every kurtosis estimate below
+  3.25.</p>
+<details class="more"><summary>Where n − 1 and the ceiling come from</summary>
+  <p><b>n − 1.</b> For each value, its distance from the population’s mean μ is its distance from the sample’s mean m
+    plus (m − μ). Squaring and adding over the sample, the cross terms cancel because the distances from m add up to
+    zero: Σ(x − μ)² = Σ(x − m)² + n(m − μ)². On average the left side is nσ², and n(m − μ)² is n times the variance of
+    the mean, n × σ² ÷ n = σ². So on average Σ(x − m)² = (n − 1)σ², and dividing it by n − 1 gives σ².</p>
+  <p><b>The ceiling.</b> The most extreme sample is n − 1 values together and one far away. Put the n − 1 at 0 and the
+    last at a. The mean is a ÷ n, and working out the averages of the second, third and fourth powers of the distances
+    from it gives a skewness of (n − 2) ÷ √(n − 1) and a kurtosis of n − 2 + 1 ÷ (n − 1), whatever a is. No other
+    arrangement of n values does better.</p>
+</details>
+
+<h2 id="choose">Choosing n</h2>
+<p>Decide which number you need before you decide how many values to record. A mean or an SD to within a tenth of σ
+  takes a few hundred values. The shape of the distribution, its skewness or kurtosis, takes thousands.</p>
+<figure class="fig" data-title="How many values" id="f-calc">
+  <div class="ctl"><span class="pick" id="c-mom"></span></div>
+  <div class="ctl" id="c-ctl"></div>
+  <div class="read" id="c-read"></div>
+  <figcaption id="c-cap"></figcaption>
+</figure>
+<p class="try">Try: <button type="button" data-try="calc:mean">the mean within ±1 mV</button>,
+  <button type="button" data-try="calc:skew">the skewness within ±0.1</button>,
+  <button type="button" data-try="calc:sdart">the artifacts’ SD within ±10%</button> (then set the kurtosis to 3).</p>
+<ol class="steps">
+  <li><b>Count the independent values</b>
+    <p>n is the number of independent values from the population your claim is about. 250 trials from one cell tell
+      you a lot about that cell, and nothing more about other cells: for a claim about a cell type, n is the number of
+      cells. Trials from one cell are related to each other, and counting them as independent gives a standard error
+      that is too small. See <a href="stats-groups.html#n">what counts as n</a>.</p></li>
+  <li><b>Choose the number, and how close</b>
+    <p>For a mean you need the population’s SD: from a pilot, earlier students or a paper. A pilot of 5 knows its SD
+      only to about ±35%, so round your n up.</p></li>
+  <li><b>Don’t plan on the shape</b>
+    <p>A skewness or kurtosis worth reporting takes more values than a lab session gives. Plot every value and say
+      what you see, and choose a test that doesn’t need the shape (<a href="stats-tests.html">Parametric or
+      non-parametric?</a>).</p></li>
+  <li><b>If you can’t reach n, say so</b>
+    <p>Report the n you have and the SEM or confidence interval it gives. Pooling a lab section’s preparations is how
+      a class gets a real n.</p></li>
+</ol>
+
+<h2 id="report">Reporting and looking</h2>
+<h3>Say which error bar</h3>
+<p>An error bar can be an SD, an SEM or a 95% confidence interval, and they differ by a factor of √n or about 2. Say
+  which in the figure’s legend. The SD describes how varied the cells are; the SEM or the interval describes how well
+  their mean is known.</p>
+<h3>Look before you summarize</h3>
+<p>With 10 or 20 values a histogram or a skewness says little about the shape, and a test for normality will often
+  pass a population far from a bell curve. Plot every value instead. If the population is lopsided, as intervals
+  between spikes and event amplitudes usually are, its median and quartiles describe it better than its mean and SD,
+  or take logarithms first. If it has rare artifacts, find them before you average: a single one can move the mean and
+  the SD a long way, and a large kurtosis is the warning.</p>
+<p class="try">Try: <button type="button" data-try="isi20one">intervals, one sample of 20</button>. Draw a few. Would
+  you guess the shape from one?</p>
+<h3>In Newt</h3>
+<p>In the DataPad, set <span class="ui">Rows</span> to <span class="ui">each group</span> and choose what follows
+  “shown as mean ±”: the SD, the SEM, the 95% confidence interval or the MAD (the median of
+  the distances from the median, a spread that one wild value can’t inflate). <span class="ui">Plot… › Histogram</span>
+  on a DataPad column shows its shape. Newt doesn’t report skewness or kurtosis: with a lab’s n they would mostly be
+  noise. Look at the histogram, or at every point on a Groups chart, instead.</p>
+
+<h2 id="misread">Common mistakes</h2>
+<ul>
+  <li><b>“The error bars got smaller with more cells, so the cells are more alike.”</b> SEM bars shrink with n; the
+    cells are as varied as before. Say which bars you show.</li>
+  <li><b>“My 8 cells have a skewness of 1.2, so the data are skewed.”</b> From 8 values a skewness can be off by 0.7
+    or more, and it runs low. Plot the values, and use what you know about the kind of measurement.</li>
+  <li><b>“A high kurtosis means a sharp peak.”</b> It means heavy tails: rare values far from the mean. Look for
+    artifacts before you average.</li>
+  <li><b>“200 spikes is plenty.”</b> Plenty for that cell. For a claim about cells, n is the number of cells.</li>
+  <li><b>“I worked out n for the mean, so the SD is covered too.”</b> Only if the population is near a bell curve. With
+    heavy tails the SD needs several times more.</li>
+</ul>
+
+<h2 id="refs">Where these ideas come from</h2>
+<ol>
+  <li><b>Pearson K (1895).</b> Contributions to the mathematical theory of evolution. II. Skew variation in homogeneous
+    material. <i>Philosophical Transactions of the Royal Society A</i> 186:343–414.
+    <a href="https://doi.org/10.1098/rsta.1895.0010" target="_blank" rel="noopener">doi:10.1098/rsta.1895.0010</a>.
+    Describing a distribution by its moments, and measuring how lopsided it is: skewness.</li>
+  <li><b>Student (1908).</b> The probable error of a mean. <i>Biometrika</i> 6:1–25.
+    <a href="https://doi.org/10.1093/biomet/6.1.1" target="_blank" rel="noopener">doi:10.1093/biomet/6.1.1</a>.
+    How far a mean from a small sample can be trusted, when σ itself must be estimated from the same few values.</li>
+  <li><b>Fisher RA (1930).</b> Moments and product moments of sampling distributions. <i>Proceedings of the London
+    Mathematical Society</i> s2-30:199–238.
+    <a href="https://doi.org/10.1112/plms/s2-30.1.199" target="_blank" rel="noopener">doi:10.1112/plms/s2-30.1.199</a>.
+    How the estimates of the moments themselves scatter from sample to sample: the typical errors in this guide.</li>
+  <li><b>Joanes DN, Gill CA (1998).</b> Comparing measures of sample skewness and kurtosis. <i>Journal of the Royal
+    Statistical Society D (The Statistician)</i> 47:183–189.
+    <a href="https://doi.org/10.1111/1467-9884.00122" target="_blank" rel="noopener">doi:10.1111/1467-9884.00122</a>.
+    The plain and the corrected versions that different programs report, and how biased each is in small samples.</li>
+  <li><b>Cumming G, Fidler F, Vaux DL (2007).</b> Error bars in experimental biology. <i>Journal of Cell Biology</i>
+    177:7–11. <a href="https://doi.org/10.1083/jcb.200611141" target="_blank" rel="noopener">doi:10.1083/jcb.200611141</a>.
+    SD, SEM and confidence intervals: what each error bar says, and what n should count.</li>
+  <li><b>Button KS, Ioannidis JPA, Mokrysz C, et al. (2013).</b> Power failure: why small sample size undermines the
+    reliability of neuroscience. <i>Nature Reviews Neuroscience</i> 14:365–376.
+    <a href="https://doi.org/10.1038/nrn3475" target="_blank" rel="noopener">doi:10.1038/nrn3475</a>.
+    How often neuroscience studies are too small to find what they look for, and what that does to the results that
+    get published.</li>
+  <li><b>Westfall PH (2014).</b> Kurtosis as peakedness, 1905–2014. R.I.P. <i>The American Statistician</i>
+    68:191–195. <a href="https://doi.org/10.1080/00031305.2014.917055" target="_blank" rel="noopener">doi:10.1080/00031305.2014.917055</a>.
+    Kurtosis measures the tails, not how sharp the peak is.</li>
+</ol>
+</main>
+</div>
+<script src="quiz.js"></script>
+<script src="guide.js"></script>
+<script src="stats.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+const fv = v => fmt(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);     // three figures or so
+const neg = v => String(v).replace('-', '−');
+
+// ---------- the four populations: how to draw a value, the curve, the four moments, and each chart's range ----------
+const randn = r => Math.sqrt(-2 * Math.log(Math.max(r(), 1e-12))) * Math.cos(2 * Math.PI * r());
+const npdf = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const POP = {
+  rest: { name: 'Resting potentials', unit: 'mV', lo: -80, hi: -50,
+    draw: r => -65 + 4 * randn(r), pdf: x => npdf(x, -65, 4), mean: -65, sd: 4, skew: 0, kurt: 3,
+    range: { mean: [-75, -55], sd: [0, 12], skew: [-3, 3], kurt: [1, 8] } },
+  isi: { name: 'Spike intervals', unit: 'ms', lo: 0, hi: 250,                    // 2 ms refractory, then a wait averaging 48 ms
+    draw: r => 2 - 48 * Math.log(1 - r()), pdf: x => x < 2 ? 0 : Math.exp(-(x - 2) / 48) / 48, mean: 50, sd: 48, skew: 2, kurt: 9,
+    range: { mean: [0, 150], sd: [0, 160], skew: [-1, 5], kurt: [1, 25] } },
+  two: { name: 'Two cell types', unit: 'mV', lo: -85, hi: -45,                   // half at −72 mV, half at −58 mV, ± 3 mV each
+    draw: r => (r() < 0.5 ? -72 : -58) + 3 * randn(r), pdf: x => 0.5 * npdf(x, -72, 3) + 0.5 * npdf(x, -58, 3),
+    mean: -65, sd: Math.sqrt(58), skew: 0, kurt: 5290 / 3364,
+    range: { mean: [-80, -50], sd: [0, 20], skew: [-3, 3], kurt: [1, 8] } },
+  art: { name: 'Noise and artifacts', unit: 'µV', lo: -120, hi: 120,             // 10 µV noise; 1 value in 20 from a 50 µV artifact
+    draw: r => (r() < 0.05 ? 50 : 10) * randn(r), pdf: x => 0.95 * npdf(x, 0, 10) + 0.05 * npdf(x, 0, 50),
+    mean: 0, sd: Math.sqrt(220), skew: 0, kurt: 966000 / 48400,
+    range: { mean: [-40, 40], sd: [0, 60], skew: [-6, 6], kurt: [1, 45] } },
+};
+for (const P of Object.values(POP)) { let pk = 0; for (let i = 0; i <= 600; i++) pk = Math.max(pk, P.pdf(P.lo + (P.hi - P.lo) * i / 600)); P.peak = pk; }
+const MOM = [{ k: 'mean', name: 'Mean', units: true }, { k: 'sd', name: 'SD', units: true }, { k: 'skew', name: 'Skewness' }, { k: 'kurt', name: 'Kurtosis' }];
+const POPS = Object.entries(POP).map(([k, P]) => [k, P.name]);
+// n values from P
+function sample(P, n, r) { const xs = new Float64Array(n); for (let i = 0; i < n; i++) xs[i] = P.draw(r); return xs; }
+// the four numbers: the SD divides by n − 1; skewness and kurtosis are the plain averages of z³ and z⁴ (z in the SD that divides by n)
+function moments(xs) {
+  const n = xs.length; let m = 0;
+  for (let i = 0; i < n; i++) m += xs[i];
+  m /= n;
+  let s2 = 0, s3 = 0, s4 = 0;
+  for (let i = 0; i < n; i++) { const d = xs[i] - m, d2 = d * d; s2 += d2; s3 += d2 * d; s4 += d2 * d2; }
+  const v = s2 / n;
+  return { mean: m, sd: Math.sqrt(s2 / (n - 1)), skew: v > 0 ? s3 / n / v ** 1.5 : 0, kurt: v > 0 ? s4 / n / (v * v) : 0 };
+}
+// fraction of the values in each of nb bins; values beyond the ends go in the end bins
+function bins(vals, lo, hi, nb) {
+  const h = new Array(nb).fill(0);
+  if (!vals.length) return h;
+  for (const v of vals) h[Math.max(0, Math.min(nb - 1, Math.floor((v - lo) / (hi - lo) * nb)))]++;
+  return h.map(c => c / vals.length);
+}
+// buttons that pick one of several; set(k) picks one from code
+function pick(el, items, on, choose) {
+  el.innerHTML = items.map(([k, name]) => `<button type="button" data-k="${k}" aria-pressed="${k === on}">${name}</button>`).join('');
+  const set = k => el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { set(b.dataset.k); choose(b.dataset.k); } });
+  return set;
+}
+
+(function shapes() {
+  const svg = document.querySelector('#f-shapes svg'), r = Stats.rng(11), N = 2000, NB = 32;
+  Object.values(POP).forEach((P, i) => {
+    const B = { x: 14 + i * 157, y: 22, w: 140, h: 108 }, vals = Array.from({ length: N }, () => P.draw(r));
+    const h = new Array(NB).fill(0);                                // fraction of all N in each bin; those beyond the ends left out
+    for (const v of vals) if (v >= P.lo && v < P.hi) h[Math.floor((v - P.lo) / (P.hi - P.lo) * NB)] += 1 / N;
+    const bw = (P.hi - P.lo) / NB, m = Fig.map(B, [P.lo, P.hi], [0, P.peak * 1.15]);
+    Fig.area(svg, B);
+    h.forEach((f, k) => { const d = f / bw; if (d) Fig.el(svg, 'rect', { class: 'bar', x: m.x(P.lo + k * bw) + 0.4, y: m.y(d), width: B.w / NB - 0.8, height: B.y + B.h - m.y(d) }); });
+    const xs = Array.from({ length: 201 }, (_, k) => P.lo + (P.hi - P.lo) * k / 200);
+    Fig.el(svg, 'path', { class: 'tr acc', d: Fig.path(m, xs, xs.map(P.pdf)) });
+    Fig.el(svg, 'text', { class: 'lab', x: B.x, y: B.y - 8 }, P.name);
+    Fig.el(svg, 'text', { x: B.x, y: B.y + B.h + 14 }, neg(P.lo));
+    Fig.el(svg, 'text', { x: B.x + B.w, y: B.y + B.h + 14, 'text-anchor': 'end' }, neg(P.hi) + ' ' + P.unit);
+  });
+})();
+
+// ---------- Samples: one sample over its population, and every sample's estimates piled up ----------
+const Sampler = (function () {
+  const svg = document.querySelector('#f-samp svg'), r = Stats.rng(5), NB = 36, KEEP = 20000;
+  const NS = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800, 1000];
+  const S = { pop: 'rest', ni: 6 }, empty = () => ({ mean: [], sd: [], skew: [], kurt: [] });
+  let est = empty(), xs = null, last = null, prev = null, playing = false, speed = 10, acc = 0, t0 = 0, dirty = true, nTimer = 0;
+  const nOf = () => NS[S.ni];
+  function drawOne() {
+    xs = sample(POP[S.pop], nOf(), r); last = moments(xs);
+    for (const mo of MOM) { const a = est[mo.k]; a.push(last[mo.k]); if (a.length > KEEP) a.shift(); }
+    dirty = true;
+  }
+  function clear() { est = empty(); dirty = true; }
+  function setPop(k) { if (k === S.pop) return false; S.pop = k; prev = null; clear(); setPopButtons(k); return true; }
+  function setN(i) {
+    if (i === S.ni) return false;
+    if (est.mean.length >= 20) {        // the old size's piles become the dashed outline
+      const R = POP[S.pop].range;
+      prev = { n: nOf(), count: est.mean.length, h: Object.fromEntries(MOM.map(mo => [mo.k, bins(est[mo.k], ...R[mo.k], NB)])) };
+    }
+    S.ni = i; clear(); return true;
+  }
+  function draw() {
+    const P = POP[S.pop];
+    Fig.clear(svg);
+    // the sample, over the population's curve
+    const T = { x: 14, y: 22, w: 612, h: 120 }, NBS = 48, bw = (P.hi - P.lo) / NBS, top = P.peak * 1.6;
+    const m = Fig.map(T, [P.lo, P.hi], [0, top]), yc = d => m.y(Math.min(d, top));
+    Fig.area(svg, T);
+    Fig.el(svg, 'text', { class: 'lab', x: T.x, y: T.y - 8 }, `This sample: ${nOf()} values`);
+    if (xs) {
+      bins(xs, P.lo, P.hi, NBS).forEach((f, k) => { if (f) Fig.el(svg, 'rect', { class: 'bar acc', x: m.x(P.lo + k * bw) + 0.4, y: yc(f / bw), width: T.w / NBS - 0.8, height: T.y + T.h - yc(f / bw) }); });
+      if (xs.length <= 200) {
+        let d = '';
+        for (const v of xs) { const x = m.x(Math.max(P.lo, Math.min(P.hi, v))).toFixed(1); d += `M${x} ${T.y + T.h + 2}V${T.y + T.h + 9}`; }
+        Fig.el(svg, 'path', { class: 'rug', d });
+      }
+    }
+    const cx = Array.from({ length: 301 }, (_, k) => P.lo + (P.hi - P.lo) * k / 300);
+    Fig.el(svg, 'path', { class: 'tr', d: Fig.path(m, cx, cx.map(v => Math.min(P.pdf(v), top))) });
+    [P.lo, (P.lo + P.hi) / 2, P.hi].forEach((v, i) => Fig.el(svg, 'text', { x: m.x(v), y: T.y + T.h + 22, 'text-anchor': ['start', 'middle', 'end'][i] }, neg(+v.toPrecision(3)) + (i === 2 ? ' ' + P.unit : '')));
+    // every sample's four estimates
+    MOM.forEach((mo, i) => {
+      const B = { x: 14 + (i % 2) * 318, y: 196 + Math.floor(i / 2) * 130, w: 294, h: 84 }, [lo, hi] = P.range[mo.k];
+      const h = bins(est[mo.k], lo, hi, NB), ph = prev && prev.h[mo.k];
+      const tp = Math.max(0.05, ...h, ...(ph || [0])) * 1.1, mm = Fig.map(B, [lo, hi], [0, tp]), w = B.w / NB;
+      Fig.area(svg, B);
+      h.forEach((f, k) => { if (f) Fig.el(svg, 'rect', { class: 'bar', x: B.x + k * w + 0.4, y: mm.y(f), width: w - 0.8, height: B.y + B.h - mm.y(f) }); });
+      if (ph) {
+        let d = `M${B.x} ${mm.y(0)}`;
+        ph.forEach((f, k) => { d += `V${mm.y(f).toFixed(1)}H${(B.x + (k + 1) * w).toFixed(1)}`; });
+        Fig.el(svg, 'path', { class: 'ghost', d: d + `V${mm.y(0)}` });
+      }
+      Fig.el(svg, 'line', { class: 'mean', x1: mm.x(P[mo.k]), x2: mm.x(P[mo.k]), y1: B.y - 3, y2: B.y + B.h });
+      if (last) {
+        const xl = mm.x(Math.max(lo, Math.min(hi, last[mo.k])));
+        Fig.el(svg, 'path', { class: 'last', d: `M${xl.toFixed(1)} ${B.y + B.h - 1}l-5 -9h10z` });
+      }
+      Fig.el(svg, 'text', { class: 'lab', x: B.x, y: B.y - 8 }, mo.name + (mo.units ? ` (${P.unit})` : ''));
+      [lo, (lo + hi) / 2, hi].forEach((v, j) => Fig.el(svg, 'text', { x: mm.x(v), y: B.y + B.h + 14, 'text-anchor': ['start', 'middle', 'end'][j] }, neg(+v.toPrecision(3))));
+    });
+    // the table and the counts
+    const cnt = est.mean.length;
+    $('s-rows').innerHTML = MOM.map(mo => {
+      const a = est[mo.k], t = P[mo.k]; let avg = 0, sq = 0;
+      for (const v of a) { avg += v; sq += (v - t) ** 2; }
+      return `<tr><td>${mo.name}</td><td>${fv(t)}${mo.units ? ' ' + P.unit : ''}</td><td>${last ? fv(last[mo.k]) : '—'}</td>` +
+             `<td>${cnt ? fv(avg / cnt) : '—'}</td><td>${cnt ? '±' + fv(Math.sqrt(sq / cnt)) : '—'}</td></tr>`;
+    }).join('');
+    $('s-read').innerHTML = `<span>Samples drawn <b>${cnt}</b></span><span>Values in each <b>${nOf()}</b></span>` +
+      `<span>Dashed outline <b class="no">${prev ? `n = ${prev.n}, ${prev.count} samples` : '—'}</b></span>`;
+    $('s-n').value = S.ni; $('s-n-o').textContent = nOf();
+  }
+  // Play draws samples at the chosen speed, and stops by itself after a minute
+  function frame(now) {
+    if (playing) {
+      if (now - t0 > 60000) { playing = false; $('s-play').textContent = 'Play'; }
+      else { acc += speed / 30; const k = Math.floor(acc); acc -= k; for (let i = 0; i < k; i++) drawOne(); }
+    }
+    if (dirty) { draw(); dirty = false; }
+    if (playing) setTimeout(() => requestAnimationFrame(frame), 1000 / 30);
+  }
+  const kick = () => requestAnimationFrame(frame);
+  const setPopButtons = pick($('s-pop'), POPS, S.pop, k => { if (setPop(k)) drawOne(); kick(); });
+  $('s-n').addEventListener('input', () => {
+    $('s-n-o').textContent = NS[+$('s-n').value];
+    clearTimeout(nTimer); nTimer = setTimeout(() => { if (setN(+$('s-n').value)) drawOne(); kick(); }, 250);
+  });
+  $('s-draw').addEventListener('click', () => { drawOne(); kick(); });
+  $('s-burst').addEventListener('click', () => { for (let i = 0; i < 200; i++) drawOne(); kick(); });
+  $('s-clear').addEventListener('click', () => { prev = null; clear(); kick(); });
+  $('s-play').addEventListener('click', () => {
+    playing = !playing; acc = 0; t0 = performance.now(); $('s-play').textContent = playing ? 'Pause' : 'Play'; if (playing) kick();
+  });
+  const showSpeed = () => { $('s-speed-o').textContent = speed + ' samples/s'; };
+  $('s-speed').addEventListener('input', () => { speed = +$('s-speed').value; showSpeed(); });
+  addEventListener('resize', () => { dirty = true; kick(); });
+  showSpeed(); drawOne(); kick();
+  // set the population and n (a value in NS), clear the piles if o.fresh, then draw o.k samples
+  return {
+    set(o) {
+      if (o.pop) setPop(o.pop);
+      if (o.n) setN(Math.max(0, NS.indexOf(o.n)));
+      if (o.fresh) { prev = null; clear(); }
+      for (let i = 0; i < (o.k ?? 1); i++) drawOne();
+      kick();
+    }
+  };
+})();
+
+// ---------- Error against sample size ----------
+const Errors = (function () {
+  const svg = document.querySelector('#f-err svg'), SIZES = [3, 4, 6, 8, 12, 16, 25, 32, 50, 64, 100, 128, 200, 256, 400, 512, 1000], REPS = 300;
+  const B = { x: 56, y: 14, w: 300, h: 300 }, NX = [2, 1000], EY = [0.01, 30], cache = {};
+  const lx = Math.log10, X = n => B.x + B.w * (lx(n) - lx(NX[0])) / (lx(NX[1]) - lx(NX[0]));
+  const Y = e => B.y + B.h * (1 - (lx(Math.min(EY[1], Math.max(EY[0], e))) - lx(EY[0])) / (lx(EY[1]) - lx(EY[0])));
+  function compute(key) {
+    if (cache[key]) return cache[key];
+    const P = POP[key], r = Stats.rng(17), E = { mean: [], sd: [], skew: [], kurt: [] };
+    for (const n of SIZES) {
+      const sq = { mean: 0, sd: 0, skew: 0, kurt: 0 };
+      for (let i = 0; i < REPS; i++) {
+        const m = moments(sample(P, n, r));
+        sq.mean += ((m.mean - P.mean) / P.sd) ** 2; sq.sd += ((m.sd - P.sd) / P.sd) ** 2;
+        sq.skew += (m.skew - P.skew) ** 2; sq.kurt += (m.kurt - P.kurt) ** 2;
+      }
+      for (const k in sq) E[k].push(Math.sqrt(sq[k] / REPS));
+    }
+    return (cache[key] = E);
+  }
+  function draw(key) {
+    const E = compute(key);
+    Fig.clear(svg);
+    Fig.area(svg, B);
+    for (const e of [0.01, 0.1, 1, 10]) Fig.el(svg, 'line', { class: 'ax', x1: B.x, x2: B.x + B.w, y1: Y(e), y2: Y(e) });
+    for (const n of [10, 100, 1000]) Fig.el(svg, 'line', { class: 'ax', x1: X(n), x2: X(n), y1: B.y, y2: B.y + B.h });
+    for (const e of [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]) Fig.el(svg, 'text', { x: B.x - 6, y: Y(e) + 4, 'text-anchor': 'end' }, e);
+    for (const n of [2, 5, 10, 20, 50, 100, 200, 500, 1000]) Fig.el(svg, 'text', { x: X(n), y: B.y + B.h + 14, 'text-anchor': 'middle' }, n);
+    Fig.el(svg, 'text', { class: 'lab', x: B.x + B.w / 2, y: B.y + B.h + 32, 'text-anchor': 'middle' }, 'sample size, n');
+    Fig.el(svg, 'text', { class: 'lab', x: 14, y: B.y + B.h / 2, 'text-anchor': 'middle', transform: `rotate(-90 14 ${B.y + B.h / 2})` }, 'typical error');
+    Fig.el(svg, 'line', { class: 'ref', x1: X(NX[0]), x2: X(NX[1]), y1: Y(10 / Math.sqrt(NX[0])), y2: Y(10 / Math.sqrt(NX[1])) });
+    MOM.forEach((mo, i) => {
+      const d = E[mo.k].map((e, j) => (j ? 'L' : 'M') + X(SIZES[j]).toFixed(1) + ' ' + Y(e).toFixed(1)).join('');
+      Fig.el(svg, 'path', { class: 'ln s-' + mo.k, d });
+      E[mo.k].forEach((e, j) => Fig.el(svg, 'circle', { class: 'f-' + mo.k, cx: X(SIZES[j]), cy: Y(e), r: 2.6 }));
+      const ly = 40 + i * 24;
+      Fig.el(svg, 'line', { class: 'ln s-' + mo.k, x1: 392, x2: 416, y1: ly, y2: ly });
+      Fig.el(svg, 'text', { class: 'lab', x: 424, y: ly + 4 }, mo.name + (mo.units ? ' (÷ SD)' : ''));
+    });
+    Fig.el(svg, 'line', { class: 'ref', x1: 392, x2: 416, y1: 136, y2: 136 });
+    Fig.el(svg, 'text', { class: 'lab', x: 424, y: 140 }, 'halves for 4 × n');
+  }
+  const set = pick($('r-pop'), POPS, 'rest', draw);
+  draw('rest');
+  return { show(key) { set(key); draw(key); } };
+})();
+
+// ---------- How many values ----------
+const Calc = (function () {
+  const CONF = [[68, 1], [80, 1.2816], [90, 1.6449], [95, 1.96], [99, 2.5758]];
+  const S = { mom: 'mean', sig: 4, hm: 1, hs: 10, kap: 3, hg: 0.2, hk: 0.5, ci: 3 };
+  const SL = {        // each number's sliders: [key, label, min, max, step, readout]
+    mean: [['hm', 'within ±', 0.1, 5, 0.1, v => fmt(v, 1) + ' mV'], ['sig', 'the population’s SD, σ', 0.5, 20, 0.5, v => fmt(v, 1) + ' mV']],
+    sd: [['hs', 'within ±', 1, 50, 1, v => v + '% of σ'], ['kap', 'the population’s kurtosis, κ', 1.5, 30, 0.5, v => fmt(v, 1)]],
+    skew: [['hg', 'within ±', 0.05, 1, 0.05, v => fmt(v, 2)]],
+    kurt: [['hk', 'within ±', 0.1, 3, 0.1, v => fmt(v, 1)]],
+  };
+  const CONFSL = ['ci', 'how often', 0, 4, 1, v => CONF[v][0] + '% of samples'];
+  function build() {
+    $('c-ctl').innerHTML = [...SL[S.mom], CONFSL].map(([k, lab, lo, hi, st]) =>
+      `<label>${lab} <input type="range" data-k="${k}" min="${lo}" max="${hi}" step="${st}" value="${S[k]}"></label><output data-o="${k}"></output>`).join('');
+    $('c-ctl').querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { S[inp.dataset.k] = +inp.value; update(); }));
+    update();
+  }
+  function update() {
+    for (const [k, , , , , show] of [...SL[S.mom], CONFSL]) $('c-ctl').querySelector(`[data-o="${k}"]`).textContent = show(S[k]);
+    const z = CONF[S.ci][1], zs = z.toFixed(2);
+    let raw, f;
+    if (S.mom === 'mean') { raw = (z * S.sig / S.hm) ** 2; f = `n = (z × σ ÷ h)² = (${zs} × ${fmt(S.sig, 1)} ÷ ${fmt(S.hm, 1)})²`; }
+    else if (S.mom === 'sd') { raw = (S.kap - 1) / 4 * (z / (S.hs / 100)) ** 2; f = `n = (κ − 1) ÷ 4 × (z ÷ h)² = (${fmt(S.kap, 1)} − 1) ÷ 4 × (${zs} ÷ ${fmt(S.hs / 100, 2)})²`; }
+    else if (S.mom === 'skew') { raw = 6 * (z / S.hg) ** 2; f = `n = 6 × (z ÷ h)² = 6 × (${zs} ÷ ${fmt(S.hg, 2)})²`; }
+    else { raw = 24 * (z / S.hk) ** 2; f = `n = 24 × (z ÷ h)² = 24 × (${zs} ÷ ${fmt(S.hk, 1)})²`; }
+    const n = Math.max(2, Math.ceil(raw - 1e-9));
+    const se = S.mom === 'mean' ? fmt(S.sig / Math.sqrt(n), 2) + ' mV' : S.mom === 'sd' ? fmt(100 * Math.sqrt((S.kap - 1) / (4 * n)), 1) + '% of σ'
+       : '±' + fmt(Math.sqrt((S.mom === 'skew' ? 6 : 24) / n), 3);
+    $('c-read').innerHTML = `<span>n <b>${n.toLocaleString('en-US')}</b></span><span>Typical error at that n <b>${se}</b></span><span>z <b>${zs}</b></span><span>${f} = ${fmt(raw, 1)}</span>`;
+    $('c-cap').textContent = 'How many values it takes for a chosen share of samples to land within a chosen distance h of the population’s number. ' +
+      'z is how many typical errors either side of the population’s value hold that share of samples: 1.96 for 95%. ' +
+      (S.mom === 'mean' ? 'The SEM rule turned round.'
+      : S.mom === 'sd' ? 'A bell curve’s kurtosis κ is 3; heavier tails need more values. A large-sample formula: rough below about 20.'
+      : 'For a bell-shaped population, the easiest case: a lopsided or heavy-tailed one needs more. A large-sample formula.');
+  }
+  const set = pick($('c-mom'), MOM.map(mo => [mo.k, mo.name]), S.mom, k => { S.mom = k; build(); });
+  build();
+  const PRESET = { mean: { mom: 'mean', sig: 4, hm: 1, ci: 3 }, skew: { mom: 'skew', hg: 0.1, ci: 3 }, sdart: { mom: 'sd', hs: 10, kap: 20, ci: 3 } };
+  return { preset(name) { Object.assign(S, PRESET[name]); set(S.mom); build(); } };
+})();
+
+// ---------- the Try buttons ----------
+(function () {
+  const into = id => $(id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const go = o => { Sampler.set(o); into('f-samp'); };
+  const err = key => { if (key) Errors.show(key); into('f-err'); };
+  const TRY = {
+    one10: () => go({ pop: 'rest', n: 10, fresh: true }),
+    many10: () => go({ pop: 'rest', n: 10, k: 200 }),
+    many40: () => go({ pop: 'rest', n: 40, k: 200 }),
+    isi10: () => go({ pop: 'isi', n: 10, fresh: true, k: 200 }),
+    isimeans: () => { Sampler.set({ pop: 'isi', n: 10, fresh: true, k: 300 }); go({ n: 100, k: 300 }); },
+    art20: () => go({ pop: 'art', n: 20, fresh: true, k: 200 }),
+    art5: () => go({ pop: 'art', n: 5, fresh: true, k: 200 }),
+    two6: () => go({ pop: 'two', n: 6, fresh: true }),
+    n2: () => go({ pop: 'rest', n: 2, fresh: true, k: 300 }),
+    isi20one: () => go({ pop: 'isi', n: 20, fresh: true }),
+    err: () => err(),
+    errrest: () => err('rest'),
+    errart: () => err('art'),
+  };
+  document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+    const [what, name] = b.dataset.try.split(':');
+    if (what === 'calc') { Calc.preset(name); into('f-calc'); }
+    else TRY[what]();
+  }));
+})();
+</script>
+<script src="feedback.js" data-kind="guide"></script>
+</body>
+</html>
