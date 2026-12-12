@@ -146,6 +146,31 @@ notch(Nerve, 60)                remove mains hum
 lowpass(Nerve, 3000, 2)         a last number sets the poles (4 if left out)</code></pre>
 <p>An analysis channel can be built on another (<code>rms(highpass(Nerve, 100), 10)</code>: the size of the activity
   over time), and the DataPad can measure it like any channel.</p>
+
+<h2 id="reading">Further reading</h2>
+<p>For when you want more than this guide gives. The ones at the top are the easiest to start with.</p>
+<ol>
+  <li><b>Smith SW (1997).</b> <i>The Scientist and Engineer's Guide to Digital Signal Processing</i>. California
+    Technical Publishing. Free at <a href="https://www.dspguide.com/" target="_blank" rel="noopener">dspguide.com</a>.
+    Chapters 14 to 20 are on digital filters: what they do to a signal's shape as well as to its frequencies.</li>
+  <li><b>de Cheveigné A, Nelken I (2019).</b> Filters: when, why, and how (not) to use them. <i>Neuron</i>
+    102:280–293.
+    <a href="https://doi.org/10.1016/j.neuron.2019.02.039" target="_blank" rel="noopener">doi:10.1016/j.neuron.2019.02.039</a>.
+    What filters do that you didn't ask for: ringing, shifted timings, smeared edges. With advice on when to leave a
+    recording alone.</li>
+  <li><b>Widmann A, Schröger E, Maess B (2015).</b> Digital filter design for electrophysiological data – a practical
+    approach. <i>Journal of Neuroscience Methods</i> 250:34–46.
+    <a href="https://doi.org/10.1016/j.jneumeth.2014.08.002" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2014.08.002</a>.
+    Choosing a filter's kind, cut-off and steepness for a recording, and reporting them.</li>
+  <li><b>Quian Quiroga R (2009).</b> What is the real shape of extracellular spikes? <i>Journal of Neuroscience
+    Methods</i> 177:194–198.
+    <a href="https://doi.org/10.1016/j.jneumeth.2008.09.033" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2008.09.033</a>.
+    How the filter that makes spikes easy to find also changes their shape.</li>
+  <li><b>Horowitz P, Hill W (2015).</b> <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press. Chapter 6
+    is on filters built from parts, as behind an amplifier's filter switches.</li>
+  <li><b>Butterworth S (1930).</b> On the theory of filter amplifiers. <i>Experimental Wireless and the Wireless
+    Engineer</i> 7:536–541. The filter Newt uses, from its designer: as flat as it can be up to the cut-off.</li>
+</ol>
 </main>
 </div>
 <script src="quiz.js"></script>

@@ -100,6 +100,25 @@
 <p>To stimulate tissue with current, the output usually drives a stimulus isolator, which turns volts into a current
   isolated from the DAQ's ground. Set the stimulator's units and scale (µA per V) in the config file so levels show in
   the isolator's units.</p>
+
+<h2 id="reading">Further reading</h2>
+<p>For when you want more than this guide gives. The ones at the top are the easiest to start with.</p>
+<ol>
+  <li><b>NI.</b> <i>USB-6003 Specifications</i> and <i>USB-6001/6002/6003 User Guide</i>. On
+    <a href="https://www.ni.com/" target="_blank" rel="noopener">ni.com</a>: search for USB-6003. The ranges,
+    resolution and accuracy of the DAQ you record with.</li>
+  <li><b>Smith SW (1997).</b> <i>The Scientist and Engineer's Guide to Digital Signal Processing</i>. California
+    Technical Publishing. Free at <a href="https://www.dspguide.com/" target="_blank" rel="noopener">dspguide.com</a>.
+    Chapter 3: how a converter's steps act as a small added noise, and when they don't.</li>
+  <li><b>Horowitz P, Hill W (2015).</b> <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press. Chapter 13
+    is on converters between voltages and numbers: how they work, and how to read their specifications.</li>
+  <li><b>Molecular Devices.</b> <i>The Axon Guide: electrophysiology and biophysics laboratory techniques</i>.
+    <a href="https://www.moleculardevices.com/sites/default/files/en/assets/user-guide/dd/cns/the-axon-guide.pdf" target="_blank" rel="noopener">Free
+    PDF</a>. On setting the gain so a signal fills the converter's range, and on the noise each stage adds.</li>
+  <li><b>Bennett WR (1948).</b> Spectra of quantized signals. <i>Bell System Technical Journal</i> 27:446–472.
+    <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01340.x" target="_blank" rel="noopener">doi:10.1002/j.1538-7305.1948.tb01340.x</a>.
+    The first full account of what rounding a signal to steps does to it.</li>
+</ol>
 </main>
 </div>
 <script src="quiz.js"></script>

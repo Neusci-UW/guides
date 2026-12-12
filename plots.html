@@ -6,6 +6,14 @@
 <title>Plots and figures</title>
 <link rel="stylesheet" href="newt.css">
 <link rel="stylesheet" href="guide.css">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+<!-- MathJax: a local copy next to this page if there is one (for offline use), otherwise the online copy -->
+<script async src="vendor/mathjax/tex-svg.js" onerror="var s=document.createElement('script');s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';document.head.appendChild(s);"></script>
+<style>
+.fitmath { display: block; margin: 2px 0 6px; overflow-x: auto; }
+.fitparams { margin: 0; padding-left: 1.1em; font-size: 0.92em; }
+.fitparams li { margin: 1px 0; }
+</style>
 </head>
 <body>
 <div class="gwrap">
@@ -104,9 +112,9 @@
     dozen values this hides nothing at all.</li>
 </ul>
 <p>Bars hide the spread: a bar shows one number, the mean, and starts at zero, so values far from zero all squeeze
-  together at its top. Tick <span class="ui">Show each row</span> to see the values over a bar, box or violin. Beside a box, a violin
-  or the dots is the mean with its error bar (<span class="ui">Error bars</span> None leaves it off a box or
-  violin).</p>
+  together at its top. Tick <span class="ui">Show data points</span> to see the values over a bar or box, or beside a violin. Beside a box
+  or the dots is the mean with its error bar (<span class="ui">Error bars</span> None leaves it off a box). A violin
+  shows the spread alone.</p>
 
 <h2 id="sure">SD, SEM and the 95% confidence interval</h2>
 <p>An error bar answers one of two different questions, and a reader needs to know which.</p>
@@ -134,15 +142,49 @@
   cell died), never because it doesn't fit.</p></div>
 
 <h2 id="fits">Fitting curves</h2>
+<p>Single Plot's Fit and a DataPad Fit column use the same models. Each parameter is named here as Newt names it
+  in the fit's results and in a Fit column's <span class="ui">Gives</span> list.</p>
 <table class="ref">
-  <tr><th>Model</th><th>Shape</th><th>For</th></tr>
-  <tr><td>Polynomial (degree 1)</td><td>A straight line</td><td>Ohmic I–V, input resistance, conduction velocity</td></tr>
-  <tr><td>Polynomial (degree 2+)</td><td>A curve with bends</td><td>Describing a trend, not explaining it</td></tr>
-  <tr><td>Exponential decay/rise</td><td>Approaches a level at a rate</td><td>Charging (τ), recovery, adaptation</td></tr>
-  <tr><td>Boltzmann (sigmoid)</td><td>An S: low, a rise, a plateau</td><td>Recruitment, activation curves, threshold</td></tr>
-  <tr><td>Power law</td><td>y = a·x<sup>b</sup></td><td>Stimulus intensity and response (Stevens)</td></tr>
-  <tr><td>Logarithmic</td><td>y = a·ln x + b</td><td>Responses that grow with the log of intensity</td></tr>
+  <tr><th>Model</th><th>Equation and its parameters</th><th>Shape</th><th>For</th></tr>
+  <tr><td>Linear</td><td><span class="fitmath">\[ y = \mathrm{slope}\cdot x + \mathrm{intercept} \]</span>
+    <ul class="fitparams"><li><b>slope</b>: how much <i>y</i> changes for each 1 of <i>x</i></li>
+    <li><b>intercept</b>: <i>y</i> where <i>x</i> = 0</li></ul></td>
+    <td>A straight line</td><td>Ohmic I–V, input resistance, conduction velocity</td></tr>
+  <tr><td>Polynomial</td><td><span class="fitmath">\[ y = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n \]</span>
+    <ul class="fitparams"><li><b>a0</b>, <b>a1</b>, … <b>an</b>: the number in front of each power of <i>x</i>
+    (<b>a0</b> is <i>y</i> at <i>x</i> = 0)</li><li><i>n</i> is the Degree</li></ul></td>
+    <td>A curve with bends (degree 1: a line)</td><td>Describing a trend, not explaining it</td></tr>
+  <tr><td>Exponential decay/rise</td><td><span class="fitmath">\[ y = A\, e^{-(x - x_0)/\tau} + C \]</span>
+    <ul class="fitparams"><li><b>C</b>: the level it heads to</li>
+    <li><b>A</b>: how far from <b>C</b> it starts (positive: it starts above <b>C</b>, so it decays; negative: it rises)</li>
+    <li><b>τ</b>: the time constant. After one τ it has gone 63% of the way to <b>C</b></li>
+    <li>\(x_0\): the first <i>x</i> fitted (not a parameter)</li></ul></td>
+    <td>Approaches a level at a rate</td><td>Charging (τ), recovery, adaptation</td></tr>
+  <tr><td>Boltzmann (sigmoid)</td><td><span class="fitmath">\[ y = \mathrm{bottom} + \frac{\mathrm{top} - \mathrm{bottom}}{1 + e^{(x_{1/2} - x)/k}} \]</span>
+    <ul class="fitparams"><li><b>bottom</b>, <b>top</b>: the low and high plateaus</li>
+    <li><b>x½</b>: the <i>x</i> where it's halfway between them</li>
+    <li><b>k</b>: how gradual the rise is (in <i>x</i>'s unit; negative: it falls)</li></ul></td>
+    <td>An S: low, a rise, a plateau</td><td>Recruitment, activation curves, threshold</td></tr>
+  <tr><td>Power law</td><td><span class="fitmath">\[ y = a\, x^{b} \]</span>
+    <ul class="fitparams"><li><b>a</b>: <i>y</i> where <i>x</i> = 1</li>
+    <li><b>b</b>: the power, the slope on log–log axes</li><li>every <i>x</i> and <i>y</i> above zero</li></ul></td>
+    <td>A straight line on log–log axes</td><td>Stimulus intensity and response (Stevens)</td></tr>
+  <tr><td>Logarithmic</td><td><span class="fitmath">\[ y = a \ln x + b \]</span>
+    <ul class="fitparams"><li><b>a</b>: how much <i>y</i> grows each time <i>x</i> is multiplied by <i>e</i> (×2.72)</li>
+    <li><b>b</b>: <i>y</i> where <i>x</i> = 1</li><li>every <i>x</i> above zero</li></ul></td>
+    <td>Grows fast, then slower and slower</td><td>Responses that grow with the log of intensity</td></tr>
 </table>
+<p>Every parameter comes with its <b>SE</b> (standard error: how far the estimate could be off) and its
+  <b>p</b> (could the true value be 0?). Then there's how well the curve fits:</p>
+<ul>
+  <li><b>R²</b>: the share of <i>y</i>'s variance the curve explains, \(R^2 = 1 - \dfrac{\sum (y - \hat y)^2}{\sum (y - \bar y)^2}\).
+    1 is all of it.</li>
+  <li><b>r</b> (a straight line): Pearson's correlation, signed as the slope. <b>R</b> (any other model): \(\sqrt{R^2}\).</li>
+</ul>
+<p id="datapad-fit"><b>A DataPad Fit column</b> (<span class="ui">+ Column › Fit</span>) fits the model through each
+  row's window of a channel. <i>y</i> is the channel and <i>x</i> is the time in ms from the trial's start, so
+  τ, x½ and k are in ms, and a slope is in the channel's unit per ms. The column holds the one number you pick
+  under <span class="ui">Gives</span>.</p>
 <p>A fit's numbers mean something only if the model fits the reason the data look that way. Look at where the points
   fall off the curve: a pattern in the misses means the wrong model.</p>
 
@@ -176,6 +218,38 @@
   <li>Text you can read at the size it will be printed: the Paper style is set for a single column.</li>
   <li>Figures that sit together share their style: Copy style, Paste style.</li>
 </ul>
+
+<h2 id="reading">Further reading</h2>
+<p>For when you want more than this guide gives. The ones at the top are the easiest to start with.</p>
+<ol>
+  <li><b>Wilke CO (2019).</b> <i>Fundamentals of Data Visualization</i>. O'Reilly. Free at
+    <a href="https://clauswilke.com/dataviz/" target="_blank" rel="noopener">clauswilke.com/dataviz</a>. Which chart
+    for which kind of data, with good and bad versions of each.</li>
+  <li><b>Rougier NP, Droettboom M, Bourne PE (2014).</b> Ten simple rules for better figures. <i>PLoS Computational
+    Biology</i> 10:e1003833.
+    <a href="https://doi.org/10.1371/journal.pcbi.1003833" target="_blank" rel="noopener">doi:10.1371/journal.pcbi.1003833</a>.
+    Ten short rules, each with a figure.</li>
+  <li><b>Weissgerber TL, Milic NM, Winham SJ, Garovic VD (2015).</b> Beyond bar and line graphs: time for a new data
+    presentation paradigm. <i>PLoS Biology</i> 13:e1002128.
+    <a href="https://doi.org/10.1371/journal.pbio.1002128" target="_blank" rel="noopener">doi:10.1371/journal.pbio.1002128</a>.
+    Why a bar of means hides what a small sample looks like, and what to draw in its place: the points.</li>
+  <li><b>Krzywinski M, Altman N (2014).</b> Visualizing samples with box plots. <i>Nature Methods</i> 11:119–120.
+    <a href="https://doi.org/10.1038/nmeth.2813" target="_blank" rel="noopener">doi:10.1038/nmeth.2813</a>. Two pages
+    on what each line of a box plot is, and how many values one needs.</li>
+  <li><b>Hintze JL, Nelson RD (1998).</b> Violin plots: a box plot–density trace synergism. <i>The American
+    Statistician</i> 52:181–184.
+    <a href="https://doi.org/10.1080/00031305.1998.10480559" target="_blank" rel="noopener">doi:10.1080/00031305.1998.10480559</a>.
+    The violin plot introduced: a box plot with the shape of the spread drawn around it.</li>
+  <li><b>Cumming G, Fidler F, Vaux DL (2007).</b> Error bars in experimental biology. <i>Journal of Cell Biology</i>
+    177:7–11.
+    <a href="https://doi.org/10.1083/jcb.200611141" target="_blank" rel="noopener">doi:10.1083/jcb.200611141</a>. SD,
+    SEM and confidence intervals: what each bar says, and how to read two of them side by side.</li>
+  <li><b>Motulsky H, Christopoulos A (2004).</b> <i>Fitting Models to Biological Data Using Linear and Nonlinear
+    Regression</i>. Oxford University Press. Fitting curves, from choosing the model to reading the errors of what was
+    fitted. Written for biologists.</li>
+  <li><b>Tufte ER (2001).</b> <i>The Visual Display of Quantitative Information</i>, 2nd ed. Graphics Press. The
+    classic on drawing data plainly: ink for the data, and little else.</li>
+</ol>
 </main>
 </div>
 <script src="quiz.js"></script>

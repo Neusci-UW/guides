@@ -318,6 +318,37 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
   <tr><td>A dV/dt that's all fuzz</td><td>Raise Smooth for d/dt to 0.1–0.2 ms; much more flattens the fastest
     part.</td></tr>
 </table>
+
+<h2 id="reading">Further reading</h2>
+<p>For when you want more than this guide gives. The ones at the top are the easiest to start with.</p>
+<ol>
+  <li><b>Quian Quiroga R (2007).</b> Spike sorting. <i>Scholarpedia</i> 2(12):3583.
+    <a href="https://doi.org/10.4249/scholarpedia.3583" target="_blank" rel="noopener">doi:10.4249/scholarpedia.3583</a>.
+    A short, open overview of finding spikes and sorting them into units.</li>
+  <li><b>Lewicki MS (1998).</b> A review of methods for spike sorting: the detection and classification of neural
+    action potentials. <i>Network: Computation in Neural Systems</i> 9:R53–R78.
+    <a href="https://doi.org/10.1088/0954-898X_9_4_001" target="_blank" rel="noopener">doi:10.1088/0954-898X_9_4_001</a>.
+    The whole problem in one review: thresholds, the features of a spike's shape, clustering, and what goes
+    wrong.</li>
+  <li><b>Quian Quiroga R, Nadasdy Z, Ben-Shaul Y (2004).</b> Unsupervised spike detection and sorting with wavelets
+    and superparamagnetic clustering. <i>Neural Computation</i> 16:1661–1687.
+    <a href="https://doi.org/10.1162/089976604774201631" target="_blank" rel="noopener">doi:10.1162/089976604774201631</a>.
+    The threshold set from a median, so that the spikes don't count as noise: the estimate Newt uses.</li>
+  <li><b>Hill DN, Mehta SB, Kleinfeld D (2011).</b> Quality metrics to accompany spike sorting of extracellular
+    signals. <i>Journal of Neuroscience</i> 31:8699–8705.
+    <a href="https://doi.org/10.1523/JNEUROSCI.0971-11.2011" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.0971-11.2011</a>.
+    How to judge whether a sorted unit is one cell: spikes too close together, spikes missed under the threshold, and
+    units that overlap.</li>
+  <li><b>Henze DA, Borhegyi Z, Csicsvari J, Mamiya A, Harris KD, Buzsáki G (2000).</b> Intracellular features
+    predicted by extracellular recordings in the hippocampus in vivo. <i>Journal of Neurophysiology</i> 84:390–400.
+    <a href="https://doi.org/10.1152/jn.2000.84.1.390" target="_blank" rel="noopener">doi:10.1152/jn.2000.84.1.390</a>.
+    The same spikes recorded intracellularly and extracellularly at once: what an extracellular waveform's size and
+    shape say about the cell.</li>
+  <li><b>Rey HG, Pedreira C, Quian Quiroga R (2015).</b> Past, present and future of spike sorting techniques.
+    <i>Brain Research Bulletin</i> 119:106–117.
+    <a href="https://doi.org/10.1016/j.brainresbull.2015.04.007" target="_blank" rel="noopener">doi:10.1016/j.brainresbull.2015.04.007</a>.
+    Where spike sorting stands, and what is still unsolved.</li>
+</ol>
 </main>
 </div>
 <script src="quiz.js"></script>
