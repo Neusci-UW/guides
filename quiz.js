@@ -395,7 +395,7 @@
     showBar('edit', `<span>Editing · ${sugg === null ? 'looking for suggestions…' : `${n} suggestion${n === 1 ? '' : 's'} waiting`}</span>`
       + `<span class="qz-note${noteBad ? ' bad' : ''}">${note ? '· ' + esc(note) : dirty ? '· Not saved' : ''}</span><span class="sp"></span>`
       + (differs && !dirty ? '<button type="button" data-live title="This computer’s copy isn’t the same as the live site’s">Start from the live site’s</button>' : '')
-      + '<button type="button" data-save>Save</button><button type="button" class="primary" data-pub title="Save, then put it on the live site for every student">Publish</button>'
+      + '<button type="button" data-save>Save</button><button type="button" class="primary" data-pub title="Save, then queue it for the live site: Instructor › To publish sends it to every student">Add to publish queue</button>'
       + (askToken ? `<div class="qz-token">Publishing needs your GitHub key, one that can change ${esc('Neusci-UW/lessons')} (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank">make one</a>: Contents, read and write). <input type="password" placeholder="github_pat_…" aria-label="GitHub key"><button type="button" data-token>Keep it</button></div>` : ''));
     bar.querySelector('[data-live]')?.addEventListener('click', () => { work = clone(live); dirty = true; note = 'Started from the live site’s quiz'; noteBad = false; render(); });
     bar.querySelector('[data-save]').addEventListener('click', save);
@@ -420,10 +420,12 @@
   async function publish() {
     const p = firstProblem();
     if (p) return tell('Not published: ' + p, true);
-    tell('Publishing…');
+    tell('Queueing…');
     const r = await ask('quizPublish', NAME, JSON.stringify(asSaved()), JSON.stringify([...accepted.values()]));
     if (r.error === 'token') { askToken = true; return tell('', false); }
     if (r.error) return tell('Not published: ' + r.error, true);
+    if (r.queued) { local = clone(asSaved()); quiz = local; accepted.clear(); dirty = false;
+      return tell('Queued: publish it from Instructor › To publish'); }
     local = live = clone(asSaved()); quiz = live; accepted.clear(); dirty = false;
     tell('Published: students get it the next time they open this guide (the site takes a minute or two)');
   }
