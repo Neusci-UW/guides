@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The experiment, end to end</title>
+<link rel="stylesheet" href="newt.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+svg .stage{fill:var(--surface);stroke:var(--line);stroke-width:1.2;cursor:pointer}
+svg .stage.on{fill:var(--sel);stroke:var(--accent);stroke-width:1.8}
+svg .stage.prep{fill:var(--bg)}
+svg .wire{fill:none;stroke:var(--muted);stroke-width:1.4}
+svg .wire.on{stroke:var(--accent);stroke-width:2.2}
+svg .wire.copy{stroke-dasharray:4 4}
+svg .head{fill:var(--muted)}
+svg .head.on{fill:var(--accent)}
+svg text.kind{font-family:var(--font-body);font-size:10.5px;fill:var(--muted);pointer-events:none}
+svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.06em;fill:var(--muted)}
+</style>
+</head>
+<body>
+<div class="gwrap">
+<aside class="gside"></aside>
+<main class="gmain">
+<h1>The experiment, end to end</h1>
+<p class="lede">Every experiment on the rig is the same loop. An electrode picks up a tiny voltage, an amplifier makes
+  it big enough to measure, a digitizer turns it into numbers for Newt. Going the other way, Newt sends numbers to the
+  digitizer, which turns them into a voltage, and an actuator turns that voltage into something the preparation can
+  feel: a current, a touch, a flash, a sound.</p>
+
+<h2 id="loop">The loop</h2>
+<p>Pick an experiment, then click any box to see what the signal is at that point: what it is physically, how big it
+  is, and what it's measured in.</p>
+<figure class="fig" data-title="One experiment, from preparation and back" id="f-loop">
+  <div class="ctl">
+    <span class="seg" id="l-ex"><button aria-pressed="true" data-k="cell">Intracellular</button><button aria-pressed="false" data-k="nerve">Nerve, shocked</button><button aria-pressed="false" data-k="touch">Touch receptor</button><button aria-pressed="false" data-k="light">Light response</button></span>
+  </div>
+  <svg viewBox="0 0 640 270" aria-label="The recording path and the stimulating path, as boxes and wires"></svg>
+  <div class="read" id="l-read"></div>
+</figure>
+<p>Two things in the picture are easy to miss:</p>
+<ul>
+  <li><b>The digitizer is in both paths.</b> The USB-6003 has inputs (ai0, ai1 …), which measure voltages, and outputs
+    (ao0, ao1), which make them. They run from the same clock, so a stimulus and the recording of its response line up
+    to the sample.</li>
+  <li><b>The dashed wire.</b> A wire from the stimulus output to a spare input records the stimulus as it was really
+    sent. Tick that channel's <span class="ui">⚡ Stimulus</span> and Newt finds every stimulus from it, to line trials
+    up and sort them into groups. See <a href="recording.html#tutorial">Recording</a>.</li>
+</ul>
+
+<h2 id="record">Recording: from millivolts to numbers</h2>
+<h3>The electrode or sensor</h3>
+<p>The signal starts as a voltage, and it is small. An action potential recorded with a sharp electrode in a cell is
+  about 100 mV. The same action potentials picked up extracellularly, from a nerve or near a cell, are 1,000 times
+  smaller: tens to hundreds of µV. Some experiments start with a sensor instead, a force transducer or a photodiode,
+  which turns a force or light into a voltage.</p>
+
+<h3>The amplifier, or electrometer</h3>
+<p>The amplifier does two jobs. It <b>measures without disturbing</b>: its input draws almost no current, so the
+  electrode's high resistance doesn't eat the signal. An amplifier built for that alone, with an input resistance of
+  10<sup>11</sup> Ω or more, is called an <b>electrometer</b>; the 1600's headstage is one. And it <b>makes the signal
+  bigger</b>, by its gain, so it fills the digitizer's range. On the way it can filter, taking out what's too slow or
+  too fast to matter.</p>
+<table class="ref">
+  <tr><th></th><th>Intracellular (A-M Systems 1600)</th><th>Extracellular (A-M Systems 1700)</th></tr>
+  <tr><td>Measures</td><td>One electrode against the bath ground</td><td>The difference between two electrodes</td></tr>
+  <tr><td>Typical signal</td><td>−70 mV at rest, 100 mV spikes</td><td>50 µV to 1 mV spikes</td></tr>
+  <tr><td>Typical gain</td><td>×10</td><td>×1,000 or ×10,000</td></tr>
+  <tr><td>Out to the digitizer</td><td>About 1 V</td><td>About 0.1 to 1 V</td></tr>
+</table>
+<p><a href="amplifiers.html">A-M Systems 1600 and 1700</a> covers each amplifier's knobs.</p>
+
+<h3>The digitizer</h3>
+<p>The digitizer (the DAQ, here a USB-6003) has an <b>analog-to-digital converter</b>. Over and over, at the sampling
+  rate, it measures each input's voltage and reports it as a whole number. The 6003's 16 bits split its ±10 V range into
+  65,536 steps of about 0.3 mV each. Two choices here decide whether the numbers are any good:</p>
+<ul>
+  <li><b>How big the signal is when it arrives.</b> Too small and it's a few steps tall, a staircase. Too big and it's
+    cut off at ±10 V. The amplifier's gain is how you set it. See <a href="signal-size.html">Signal size</a>.</li>
+  <li><b>How often it's measured.</b> Too slow and fast things are missed, or worse, turn into slow things that aren't
+    there. See <a href="sampling.html">Choosing a sampling rate</a>.</li>
+</ul>
+
+<h3>Newt</h3>
+<p>Newt reads the numbers, turns them back into volts, and divides by the gain you gave the channel, so the trace is
+  in the electrode's units again: mV of membrane potential, not volts out of the amplifier. If the gain in Newt doesn't
+  match the knob on the amplifier, every number you measure is off by the same factor, so check it whenever you turn
+  the knob.</p>
+
+<h2 id="stimulate">Stimulating: from numbers to something the preparation feels</h2>
+<h3>The digitizer's outputs</h3>
+<p>The stimulator pages build a stimulus as a list of numbers. The digitizer's <b>digital-to-analog converter</b> plays
+  them out of ao0 or ao1 as a voltage, anywhere from −10 to +10 V. The output can only drive a few milliamps, and it
+  shares its ground with the recording. So it almost never touches the preparation directly: it tells an actuator what
+  to do. A digital output (port0/line0) can also send a plain on/off pulse, a trigger, to a device that makes its own
+  stimulus.</p>
+
+<h3>Actuators: turning a volt into a stimulus</h3>
+<p>Each actuator has a scale, so much of its output per volt in. That number, from its manual or your own calibration,
+  is what you need to say what the stimulus really was.</p>
+<table class="ref">
+  <tr><th>Actuator</th><th>A volt in becomes</th><th>Used for</th></tr>
+  <tr><td>Stimulus isolator</td><td>A current, so many µA or mA per volt, through two stimulating electrodes</td>
+    <td>Shocking a nerve or a muscle; threshold and recruitment</td></tr>
+  <tr><td>The amplifier's current command (1600)</td><td>A current, so many nA per volt, through the recording electrode</td>
+    <td>Making a cell fire; input resistance; current–voltage curves</td></tr>
+  <tr><td>Piezo or mechanical probe</td><td>A movement, so many µm per volt</td><td>Bending a bristle or a hair; touch and stretch receptors</td></tr>
+  <tr><td>Speaker</td><td>A sound, its loudness set by the voltage's size</td><td>Auditory and vibration receptors</td></tr>
+  <tr><td>LED and its driver</td><td>Light, so much brightness per volt</td><td>Photoreceptors; light-gated channels</td></tr>
+  <tr><td>Valve or solenoid</td><td>Open while the voltage is high</td><td>A puff of odor or air; switching the perfusion</td></tr>
+</table>
+<p>Newt sends and saves the stimulus in volts. <span class="path">Setup › Stimulus units…</span> lets you see it in the
+  actuator's units instead: give it the scale (an isolator's 10 µA per volt, say) and the stimulators show their levels
+  in µA.</p>
+
+<h3>Why the isolator</h3>
+<p>A stimulus straight from the digitizer would flow back through the shared ground, into the recording, and swamp it.
+  An isolator's output is connected to nothing else: its current goes out one stimulating electrode and back the other,
+  and nowhere else. That keeps the stimulus artifact on the recording small, and it means the stimulus is a current
+  you know, whatever the electrodes' resistance.</p>
+
+<h2 id="timing">Timing: what you sent is not quite what arrived</h2>
+<p>Every actuator takes time. An isolator follows its command within microseconds. A piezo takes a millisecond or so to
+  move and may ring; a speaker cone and a valve take longer, and a valve's puff takes longer still to reach the tissue.
+  Measure a latency from the command and you measure the actuator's delay along with the preparation's.</p>
+<figure class="fig" data-title="The command, and what a slow actuator does with it" id="f-lag">
+  <div class="ctl">
+    <label>The actuator's delay <input type="range" id="g-d" min="0" max="4" step="0.1" value="1.5"></label><output id="g-d-o"></output>
+    <label>How slowly it follows <input type="range" id="g-t" min="0.05" max="3" step="0.05" value="0.8"></label><output id="g-t-o"></output>
+  </div>
+  <svg viewBox="0 0 640 220" aria-label="A step command, the actuator's real output, and the response"></svg>
+  <div class="read" id="g-read"></div>
+</figure>
+<p>The fix is to record what the actuator really did, when you can: the isolator's current monitor, the piezo's
+  position output, a photodiode in front of the LED. Put it on an input like any other channel and time the response
+  from that.</p>
+
+<h2 id="ground">One ground</h2>
+<p>The preparation's bath, the amplifier and the digitizer should share one ground, joined at one point. Two paths to
+  ground make a loop that picks up mains hum. The stimulus is the one thing kept apart, through the isolator.</p>
+
+<h2 id="plan">Planning an experiment, in five questions</h2>
+<ol class="steps">
+  <li><b>What will I measure, and how big is it?</b>
+    <p>Intracellular or extracellular decides the amplifier, and the signal's size decides its gain.</p></li>
+  <li><b>What's the fastest thing I need to see?</b>
+    <p>That sets the sampling rate and the amplifier's high cut-off.</p></li>
+  <li><b>What will I change, and in what units?</b>
+    <p>A current, a movement, a light. That picks the actuator, and its scale turns volts into those units.</p></li>
+  <li><b>How will I know when each stimulus happened?</b>
+    <p>A wire from the output to an input, ticked as the <span class="ui">⚡ Stimulus</span> channel; better still,
+      the actuator's own monitor.</p></li>
+  <li><b>What will each trial be?</b>
+    <p>One stimulus with time before and after, as Simple Stimulus makes them, or a step protocol built on Complex
+      Stimulus. The DataPad makes one row per trial.</p></li>
+</ol>
+
+<h2 id="reading">Further reading</h2>
+<p>For when you want more than this guide gives. The ones at the top are the easiest to start with.</p>
+<ol>
+  <li><b>Molecular Devices.</b> <i>The Axon Guide: electrophysiology and biophysics laboratory techniques</i>.
+    <a href="https://www.moleculardevices.com/sites/default/files/en/assets/user-guide/dd/cns/the-axon-guide.pdf" target="_blank" rel="noopener">Free
+    PDF</a>. The whole chain, from electrodes and amplifiers to digitizing, grounding and noise.</li>
+  <li><b>Horowitz P, Hill W (2015).</b> <i>The Art of Electronics</i>, 3rd ed. Cambridge University Press. Chapter 13
+    on converting between analog and digital, for when you want to know how the digitizer works.</li>
+</ol>
+</main>
+</div>
+<script src="quiz.js"></script>
+<script src="guide.js"></script>
+<script>
+'use strict';
+(function loop() {
+  const svg = document.querySelector('#f-loop svg'), read = document.getElementById('l-read');
+  // the boxes: x, y, w, h; the recording path runs left to right along the top, the stimulating path back along the bottom
+  const BOX = {
+    prep: [14, 100, 110, 70], sense: [168, 30, 110, 54], amp: [320, 30, 110, 54], adc: [472, 30, 110, 54],
+    newt: [500, 108, 126, 54], dac: [472, 186, 110, 54], act: [320, 186, 110, 54],
+  };
+  const KIND = {prep: 'preparation', sense: 'electrode', amp: 'amplifier', adc: 'digitizer in', newt: 'computer',
+    dac: 'digitizer out', act: 'actuator'};
+  const WIRES = [['prep', 'sense'], ['sense', 'amp'], ['amp', 'adc'], ['adc', 'newt'], ['newt', 'dac'], ['dac', 'act'], ['act', 'prep']];
+  // per experiment: each box's name, and what the signal is there: [what, how big, units]
+  const EX = {
+    cell: {
+      prep: ['Neuron', 'The membrane potential, intracellular', '−70 mV at rest, spikes to +30 mV', 'mV'],
+      sense: ['Sharp electrode', 'The same voltage, through 20–80 MΩ of glass and KCl', 'Still about 100 mV', 'mV'],
+      amp: ['1600, ×10', 'Ten times the membrane potential', 'About 1 V for a spike', 'V'],
+      adc: ['ai0', 'A whole number, 20,000 times a second', 'About 3,300 steps for a spike', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts ÷ the gain, drawn and saved', '−70 mV and spikes, as in the cell', 'mV'],
+      dac: ['ao0', 'The stimulus as a voltage', '0 to 1 V, a step', 'V'],
+      act: ['1600, current in', 'A current through the same electrode', 'So many nA per volt, from the amplifier', 'nA'],
+    },
+    nerve: {
+      prep: ['Nerve', 'Action potentials in many axons at once', 'The compound action potential', 'mV, extracellular'],
+      sense: ['Hook electrodes', 'The difference between two points on the nerve', '0.1 to 1 mV', 'mV'],
+      amp: ['1700, ×1,000', 'A thousand times the difference', '0.1 to 1 V', 'V'],
+      adc: ['ai0', 'A whole number, 50,000 times a second', '300 to 3,300 steps', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts ÷ the gain', 'The compound action potential, in mV', 'mV'],
+      dac: ['ao0', 'A short pulse', '0.1 ms at 0 to 5 V', 'V'],
+      act: ['Stimulus isolator', 'A current between two stimulating electrodes', 'Say 10 µA per volt: up to 50 µA', 'µA'],
+    },
+    touch: {
+      prep: ['Cockroach leg', 'Spikes in the receptor\'s axon', 'Small, extracellular', 'µV'],
+      sense: ['Pins in the leg', 'The difference between two pins', '50 to 300 µV', 'µV'],
+      amp: ['1700, ×10,000', 'Ten thousand times the difference', '0.5 to 3 V', 'V'],
+      adc: ['ai0', 'A whole number, 20,000 times a second', '1,600 to 10,000 steps', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts ÷ the gain', 'Spikes in µV', 'µV'],
+      dac: ['ao0', 'How far to bend the bristle', '0 to 5 V, a ramp or a step', 'V'],
+      act: ['Piezo probe', 'A movement against the bristle', 'Say 20 µm per volt: up to 100 µm', 'µm'],
+    },
+    light: {
+      prep: ['Eye', 'Photoreceptors and the cells after them, together', 'The electroretinogram', 'µV to mV'],
+      sense: ['Wick electrodes', 'The difference between the eye and the body', '0.1 to 1 mV', 'mV'],
+      amp: ['1700, ×1,000', 'A thousand times the difference', '0.1 to 1 V', 'V'],
+      adc: ['ai0', 'A whole number, 5,000 times a second', '300 to 3,300 steps', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts ÷ the gain', 'The light response, in mV', 'mV'],
+      dac: ['ao0', 'How bright, and for how long', '0 to 5 V for 100 ms', 'V'],
+      act: ['LED and driver', 'Light', 'Brightness rises with the voltage: calibrate it', 'mW/cm²'],
+    },
+  };
+  let ex = 'cell', on = 'amp';
+  const center = k => { const [x, y, w, h] = BOX[k]; return [x + w / 2, y + h / 2]; };
+  function edge(a, b) {          // a point on box a's edge, toward box b
+    const [x, y, w, h] = BOX[a], [cx, cy] = center(a), [tx, ty] = center(b);
+    const dx = tx - cx, dy = ty - cy, s = Math.min(Math.abs((w / 2) / (dx || 1e-9)), Math.abs((h / 2) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  }
+  function arrow(a, b, cls) {
+    const [x0, y0] = edge(a, b), [x1, y1] = edge(b, a), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+    const ex = x1 - ux * 2, ey = y1 - uy * 2;
+    Fig.el(svg, 'path', {class: 'wire ' + cls, d: `M${x0.toFixed(1)} ${y0.toFixed(1)} L${(ex - ux * 6).toFixed(1)} ${(ey - uy * 6).toFixed(1)}`});
+    Fig.el(svg, 'path', {class: 'head ' + cls, d: `M${ex.toFixed(1)} ${ey.toFixed(1)} l${(-ux * 9 - uy * 4.5).toFixed(1)} ${(-uy * 9 + ux * 4.5).toFixed(1)} l${(uy * 9).toFixed(1)} ${(-ux * 9).toFixed(1)}z`});
+  }
+  function draw() {
+    Fig.clear(svg);
+    const E = EX[ex];
+    Fig.el(svg, 'text', {class: 'side', x: 168, y: 18}, 'RECORDING →');
+    Fig.el(svg, 'text', {class: 'side', x: 168, y: 262}, '← STIMULATING');
+    for (const [a, b] of WIRES) arrow(a, b, a === on || b === on ? 'on' : '');
+    // the stimulus copy: the output, also wired to a spare input
+    Fig.el(svg, 'path', {class: 'wire copy', d: 'M600 213 H632 V57 H586'});
+    for (const k in BOX) {
+      const [x, y, w, h] = BOX[k];
+      const r = Fig.el(svg, 'rect', {class: 'stage' + (k === 'prep' ? ' prep' : '') + (k === on ? ' on' : ''),
+        x, y, width: w, height: h, rx: k === 'prep' ? 22 : 7, tabindex: 0, role: 'button', 'aria-label': E[k][0]});
+      r.addEventListener('click', () => { on = k; draw(); });
+      r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on = k; draw(); } });
+      Fig.el(svg, 'text', {class: 'lab', x: x + w / 2, y: y + h / 2 + 1, 'text-anchor': 'middle', 'pointer-events': 'none'}, E[k][0]);
+      Fig.el(svg, 'text', {class: 'kind', x: x + w / 2, y: y + h / 2 + 16, 'text-anchor': 'middle'}, KIND[k]);
+    }
+    Fig.el(svg, 'text', {class: 'kind', x: 590, y: 98, 'text-anchor': 'middle'}, 'ai1 ⚡');
+    const [, what, size, unit] = E[on];
+    read.innerHTML = `<span>${E[on][0]}</span><span>${what}</span><span>Size: <b>${size}</b></span><span>Units: <b>${unit}</b></span>`;
+  }
+  for (const b of document.querySelectorAll('#l-ex button')) b.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('#l-ex button')) o.setAttribute('aria-pressed', String(o === b));
+    ex = b.dataset.k; draw();
+  });
+  draw();
+})();
+
+(function lag() {
+  const svg = document.querySelector('#f-lag svg'), d = document.getElementById('g-d'), t = document.getElementById('g-t');
+  const box = {x: 44, y: 12, w: 580, h: 180}, T = 20, m = Fig.map(box, [0, T], [-0.15, 2.35]);
+  const ON = 4, TRUE_LAT = 3;              // the command steps at 4 ms; the preparation answers 3 ms after the real stimulus
+  function draw() {
+    const dl = +d.value, tau = +t.value;
+    document.getElementById('g-d-o').textContent = dl.toFixed(1) + ' ms';
+    document.getElementById('g-t-o').textContent = tau.toFixed(2) + ' ms';
+    Fig.clear(svg);
+    Fig.area(svg, box);
+    for (let x = 0; x <= T; x += 5) {
+      Fig.el(svg, 'line', {class: 'ax', x1: m.x(x), x2: m.x(x), y1: box.y, y2: box.y + box.h});
+      Fig.el(svg, 'text', {x: m.x(x), y: 214, 'text-anchor': 'middle'}, x + (x === T ? ' ms' : ''));
+    }
+    const xs = [], cmd = [], act = [], rsp = [];
+    const reach = ON + dl + tau * Math.log(2);                 // the actuator is halfway there
+    for (let x = 0; x <= T; x += 0.02) {
+      xs.push(x);
+      cmd.push(x < ON ? 1.75 : 2.25);
+      const u = x - ON - dl;
+      act.push(u > 0 ? 1 - Math.exp(-u / tau) : 0);
+      const r = x - reach - TRUE_LAT;
+      rsp.push(r > 0 ? 0.55 * Math.exp(-(((r - 1.2) / 0.7) ** 2)) : 0);
+    }
+    const a = act.map(v => 1.0 + 0.5 * v), r = rsp.map(v => 0.1 + v);
+    Fig.el(svg, 'path', {class: 'tr', d: Fig.path(m, xs, cmd)});
+    Fig.el(svg, 'path', {class: 'tr dim', d: Fig.path(m, xs, a)});
+    Fig.el(svg, 'path', {class: 'tr acc', d: Fig.path(m, xs, r)});
+    Fig.el(svg, 'text', {class: 'lab', x: m.x(0.3), y: m.y(2.25) + 4}, 'command, ao0');
+    Fig.el(svg, 'text', {class: 'lab', x: m.x(0.3), y: m.y(1.5) - 6}, 'the actuator, really');
+    Fig.el(svg, 'text', {class: 'lab', x: m.x(0.3), y: m.y(0.1) - 6}, 'the response');
+    Fig.el(svg, 'line', {class: 'lvl', x1: m.x(ON), x2: m.x(ON), y1: box.y, y2: box.y + box.h});
+    Fig.el(svg, 'line', {class: 'lvl', x1: m.x(reach), x2: m.x(reach), y1: box.y, y2: box.y + box.h, style: 'stroke:var(--dim)'});
+    const peak = reach + TRUE_LAT + 1.2;
+    document.getElementById('g-read').innerHTML =
+      `<span>Peak latency from the command: <b>${(peak - ON).toFixed(1)} ms</b></span>` +
+      `<span>From the actuator, halfway: <b>${(peak - reach).toFixed(1)} ms</b></span>` +
+      `<span>The preparation's own: <b class="no">${(TRUE_LAT + 1.2).toFixed(1)} ms</b></span>`;
+  }
+  d.addEventListener('input', draw); t.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</body>
+</html>
