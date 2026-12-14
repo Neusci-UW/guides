@@ -251,7 +251,8 @@ button.qz-sugb{background:var(--sug);border-color:var(--sug);color:#fff;font-wei
 .gmain .qz-why{color:var(--muted);margin:4px 0 0;font-style:italic}
 .qz-act{display:flex;gap:6px;margin-top:8px}
 .qz-act button{font-size:13px;padding:4px 11px}
-.qz-sugg .qz-how{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:5px 8px;font:inherit;font-size:13px;
+.qz-sugg .qz-how,.qz-sugg .qz-reply{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:5px 8px;font:inherit;font-size:13px;
   color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.qz-sugg .qz-how:focus{outline:none;border-color:var(--sug)}
+.qz-sugg .qz-reply{resize:vertical}
+.qz-sugg .qz-how:focus,.qz-sugg .qz-reply:focus{outline:none;border-color:var(--sug)}
 .solo .gmain h1{margin-bottom:-12px}

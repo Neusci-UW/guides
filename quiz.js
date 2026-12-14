@@ -470,19 +470,22 @@
 
   function suggestionStrip(s) {
     const st = mk('div', 'qz-sugg', `<p class="qz-by">${esc(s.by)}<span>${s.when ? ' · ' + esc(s.when) : ''}</span></p>${changeHtml(s.base, s.change)}${s.why ? `<p class="qz-why">“${esc(s.why)}”</p>` : ''}`);
+    const reply = mk('textarea', 'qz-reply'); reply.maxLength = 300; reply.rows = 2;
+    reply.placeholder = `Reply to ${s.by || 'the student'} (optional; they see it in Newt, with their suggestion)`;
+    st.append(reply);
     const how = mk('input', 'qz-how'); how.type = 'text'; how.maxLength = 300;
     how.placeholder = 'How it was addressed (optional; other instructors see it in the Edit Trace)';
     st.append(how);
     const act = mk('div', 'qz-act');
     const take = mk('button', 'primary', 'Accept'); take.type = 'button';
     take.title = 'Put the change into the quiz (then Save or Publish)';
-    take.addEventListener('click', () => acceptSuggestion(s, how.value.trim()));
+    take.addEventListener('click', () => acceptSuggestion(s, how.value.trim(), reply.value.trim()));
     const drop = mk('button', '', 'Dismiss'); drop.type = 'button';
     drop.addEventListener('click', async () => {
       drop.disabled = true;
       const about = { kind: 'quiz', type: 'quiz', by: s.by, guide: NAME, qid: s.qid, n: s.n,
         text: (s.why ? s.why + '\n\n' : '') + 'Suggested: ' + String((s.change || {}).q || '') };
-      const r = await ask('quizClose', s.number, 'not_planned', JSON.stringify({ how: how.value.trim(), about }));
+      const r = await ask('quizClose', s.number, 'not_planned', JSON.stringify({ how: how.value.trim(), about, reply: reply.value.trim() }));
       if (r.error) { drop.disabled = false; return tell('Not dismissed: ' + r.error, true); }
       sugg = sugg.filter(x => x !== s); render();
     });
@@ -490,7 +493,7 @@
     st.append(act);
     return st;
   }
-  function acceptSuggestion(s, how) {
+  function acceptSuggestion(s, how, reply) {
     const ch = s.change || {};
     let q = s.qid && work.questions.find(x => x.id === s.qid);
     if (q) {
@@ -507,10 +510,10 @@
       else { q.num = String(ch.num ?? ''); q.tol = ''; q.unit = String(ch.unit || ''); }
       work.questions.push(q);
     }
-    accepted.set(s.number, { number: s.number, how: how || '', by: s.by, n: s.n ?? null });
+    accepted.set(s.number, { number: s.number, how: how || '', by: s.by, n: s.n ?? null, reply: reply || '' });
     sugg = sugg.filter(x => x !== s);
     sel = q.id; dirty = true;
-    tell('Taken into the quiz. Check it, then Save or Publish; publishing marks the suggestion done.');
+    tell('Taken into the quiz. Check it, then Save or Publish; publishing marks the suggestion done' + (reply ? ' and sends your reply.' : '.'));
     render();
   }
 
