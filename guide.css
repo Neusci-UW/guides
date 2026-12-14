@@ -90,6 +90,7 @@ table.ref th,table.ref td{text-align:left;vertical-align:top;padding:5px 10px;bo
 table.ref th{font-size:13px;font-weight:600;color:var(--muted)}
 table.ref tr:last-child td{border-bottom:0}
 table.ref td:first-child{white-space:nowrap}
+table.ref .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:8px}
 details.more{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 12px 2px;margin:0 0 12px;max-width:72ch}
 details.more summary{cursor:pointer;font-weight:600;font-size:13.5px;margin:0 -12px;padding:6px 12px;border-radius:8px}
 details.more[open] summary{margin-bottom:8px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}

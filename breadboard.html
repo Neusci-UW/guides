@@ -61,6 +61,45 @@
 <p>The page also gives the circuit's <a href="circuits.html#tau">time constant</a>, worked out from the parts you
   placed: use it to choose how long a pulse must be.</p>
 
+<h2 id="bands">Reading a resistor's color bands</h2>
+<p>A real resistor is too small to print its value on, so it carries colored bands instead. Read them from the end
+  the bands crowd toward; the tolerance band, gold or silver, sits apart at the other end. On a
+  <b>4-band</b> resistor the first two bands are digits, the third is how many zeros follow, and the fourth is the
+  tolerance. A <b>5-band</b> resistor has three digits before the multiplier.</p>
+<figure class="fig" data-title="Example: 4.7 kΩ, ±5%">
+<svg viewBox="0 0 420 90" role="img" aria-label="A resistor with yellow, violet, red and gold bands">
+  <line x1="10" y1="45" x2="110" y2="45" stroke="#888" stroke-width="3"/>
+  <line x1="310" y1="45" x2="410" y2="45" stroke="#888" stroke-width="3"/>
+  <rect x="110" y="25" width="200" height="40" rx="18" fill="#e6cfa3" stroke="#b39a6e"/>
+  <rect x="135" y="25" width="16" height="40" fill="#f2d21b"/>
+  <rect x="163" y="25" width="16" height="40" fill="#8a3fc2"/>
+  <rect x="191" y="25" width="16" height="40" fill="#d8262b"/>
+  <rect x="265" y="25" width="16" height="40" fill="#c9a43a"/>
+  <g font-size="12" text-anchor="middle" fill="currentColor">
+    <text x="143" y="82">4</text><text x="171" y="82">7</text><text x="199" y="82">×100</text>
+    <text x="273" y="82">±5%</text>
+  </g>
+</svg>
+<figcaption>Yellow 4, violet 7, red ×100: 47 × 100 = 4700 Ω, or 4.7 kΩ. Gold: within 5% of that.</figcaption>
+</figure>
+<table class="ref">
+  <tr><th>Color</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr>
+  <tr><td><span class="sw" style="background:#111"></span>Black</td><td>0</td><td>×1</td><td></td></tr>
+  <tr><td><span class="sw" style="background:#7a4a24"></span>Brown</td><td>1</td><td>×10</td><td>±1%</td></tr>
+  <tr><td><span class="sw" style="background:#d8262b"></span>Red</td><td>2</td><td>×100</td><td>±2%</td></tr>
+  <tr><td><span class="sw" style="background:#f08a1c"></span>Orange</td><td>3</td><td>×1k</td><td></td></tr>
+  <tr><td><span class="sw" style="background:#f2d21b"></span>Yellow</td><td>4</td><td>×10k</td><td></td></tr>
+  <tr><td><span class="sw" style="background:#2e9b3e"></span>Green</td><td>5</td><td>×100k</td><td>±0.5%</td></tr>
+  <tr><td><span class="sw" style="background:#2a5fd0"></span>Blue</td><td>6</td><td>×1M</td><td>±0.25%</td></tr>
+  <tr><td><span class="sw" style="background:#8a3fc2"></span>Violet</td><td>7</td><td>×10M</td><td>±0.1%</td></tr>
+  <tr><td><span class="sw" style="background:#8c8c8c"></span>Gray</td><td>8</td><td></td><td>±0.05%</td></tr>
+  <tr><td><span class="sw" style="background:#fff"></span>White</td><td>9</td><td></td><td></td></tr>
+  <tr><td><span class="sw" style="background:#c9a43a"></span>Gold</td><td></td><td>×0.1</td><td>±5%</td></tr>
+  <tr><td><span class="sw" style="background:#c0c0c0"></span>Silver</td><td></td><td>×0.01</td><td>±10%</td></tr>
+</table>
+<p>To check a reading, measure the resistor with a meter. The value you type into the simulator is the one the
+  bands give: <code>4.7k</code> for the example.</p>
+
 <h2 id="probes">Probes, and recording them</h2>
 <ol class="steps">
   <li><b>Place a probe</b><p>In a hole of the strip you want to record: the probe reads the voltage of that strip,
