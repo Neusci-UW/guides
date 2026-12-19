@@ -91,7 +91,8 @@
     <p>In Analysis, <span class="ui">Amplifier gain…</span>, or the channel's scale in the config file, so the trace
       reads at the electrode. Write it in your notes too.</p></li>
   <li><b>If it hums</b>
-    <p>Ground, shield and move cables first (<a href="filtering.html#hum">mains hum</a>); NOTCH IN last.</p></li>
+    <p>Ground, shield and move cables first (<a href="filtering.html#hum">mains hum</a>); then the
+      <a href="#humbug">Humbug</a>; NOTCH IN last.</p></li>
 </ol>
 
 <h2 id="m1600">The 1600: intracellular, through a sharp electrode</h2>
@@ -169,6 +170,39 @@
   <li><b>Record</b>
     <p>Turn Record on, run your current steps, and see the <a href="recipes.html#tutorial">recipes tutorial</a> for the
       I–V curve.</p></li>
+</ol>
+
+<h2 id="humbug">The Humbug: taking hum out after the amplifier</h2>
+<p>The <b>Humbug</b> (Quest Scientific's 50/60 Hz noise eliminator) is a small box between an amplifier's output and
+  the DAQ. It works on either amplifier's output, and it doesn't change the gain: Newt's scale stays the same.</p>
+
+<h3>How it works</h3>
+<p>Hum repeats exactly with the mains: one cycle every 16.7 ms at 60 Hz. The Humbug averages the incoming signal over
+  many of those cycles. Anything not in step with the mains, like a spike or a slow potential, averages away, so what's
+  left is the hum's own shape, its multiples (120, 180 Hz…) included. It subtracts that shape from every cycle as it
+  arrives.</p>
+<p>That's why it beats the notch: the notch removes only a narrow band at 60 Hz, misses the multiples, and distorts
+  signals below about 100 Hz. The Humbug removes the whole repeating shape and leaves the rest alone.</p>
+
+<h3>What it can't do</h3>
+<ul>
+  <li><b>Follow a sudden change.</b> It needs a few seconds to learn the hum. Move a cable or a hand near the prep and
+    the hum changes; the new part comes through until it has relearned.</li>
+  <li><b>Tell hum from a signal in step with the mains.</b> Anything that repeats every 16.7 ms is treated as hum and
+    removed, even if it's real.</li>
+  <li><b>Undo an overload.</b> If hum is big enough to flatten the amplifier's output, the shape is already lost. Fix
+    the cause first: ground, shield, move cables.</li>
+</ul>
+
+<h3>Setting it up</h3>
+<ol class="steps">
+  <li><b>Connect</b>
+    <p>Amplifier OUTPUT to the Humbug's input, the Humbug's output to the DAQ input. On the 1700, NOTCH OUT.</p></li>
+  <li><b>Let it learn</b>
+    <p>Press Start in Newt and watch the hum shrink over a few seconds, with the prep quiet and nobody near the
+      cables.</p></li>
+  <li><b>Record</b>
+    <p>If the hum comes back, keep still and give it a few seconds again before the next trial.</p></li>
 </ol>
 
 <h2 id="numbers">The numbers, for reference</h2>
