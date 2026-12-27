@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Humbug</title>
+<link rel="stylesheet" href="newt.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="gwrap">
+<aside class="gside"></aside>
+<main class="gmain">
+<h1>The Humbug</h1>
+<p class="lede">The <b>Humbug</b> is a small box that goes between the amplifier and the DAQ and takes mains hum out of
+  the signal. It learns the hum's shape and subtracts it, so the hum goes and the signal's own shape stays. It needs no
+  settings, but it does need time to learn, and a signal of the right size.</p>
+
+<h2 id="hum">What hum is</h2>
+<p>The wiring in the walls, the lights and every power supply in the room carry a voltage that swings 60 times a second
+  (50 in much of the world). The preparation, the electrode and the cables pick some of it up. On the trace it's a wave
+  that repeats every 16.7 ms.</p>
+<p>It's rarely a smooth sine wave. Lamps and dimmers add sharp corners and narrow spikes, and those are made of faster
+  waves at multiples of 60 Hz: 120, 180, 240 Hz and up. These are the hum's <b>harmonics</b>. They reach well into the
+  range of a spike, which is why filtering hum out is hard to do without harming the signal.</p>
+
+<h2 id="how">How it works</h2>
+<p>Hum has one thing no spike has: it repeats in step with the mains. The Humbug uses that to build a <b>replica</b> of
+  the hum, one mains cycle long. What comes back the same in cycle after cycle goes into the replica; spikes and slow
+  potentials, which don't, leave almost no mark on it. Then it subtracts the replica from the signal as it goes by.</p>
+<figure class="pic"><svg data-pic="a-humbug"></svg></figure>
+<p>The replica is never finished. The Humbug keeps correcting it, so it follows hum that drifts slowly during an
+  experiment.</p>
+<h3>Why not a notch filter?</h3>
+<table class="ref">
+  <tr><th></th><th>Notch filter</th><th>Humbug</th></tr>
+  <tr><td>Takes out</td><td>Everything near 60 Hz, hum or signal</td><td>What repeats in step with the mains</td></tr>
+  <tr><td>Harmonics</td><td>Left in</td><td>Removed, up to 4 kHz</td></tr>
+  <tr><td>The signal's shape</td><td>Distorted below about 100 Hz (on the 1700)</td><td>Kept, from DC to over 500 kHz</td></tr>
+  <tr><td>Works</td><td>At once</td><td>After it has learned the hum</td></tr>
+</table>
+
+<h2 id="connect">Where it goes</h2>
+<p>Last in line before the DAQ, once the signal has all its gain and has been through the amplifier's filters. There the
+  signal is biggest, and hum picked up anywhere along the way is caught.</p>
+<figure class="pic"><svg data-pic="h-chain"></svg></figure>
+<ul>
+  <li><b>One channel each.</b> A Humbug has one input and one output. Two channels need two.</li>
+  <li><b>Newt's scale stays the same.</b> The Humbug doesn't change the signal's size, so the gain you tell Newt is still
+    the amplifier's.</li>
+  <li><b>No extra ground wires.</b> It's grounded through its power cord and its BNC cables. Another wire to its case or
+    its connectors makes a <a href="experiment.html#ground">ground loop</a>, which adds hum.</li>
+  <li><b>One outlet.</b> Plug it into the same power strip as the amplifier, with the cord's ground pin in use.</li>
+</ul>
+
+<h2 id="panel">The front panel</h2>
+<figure class="pic"><svg data-pic="h-panel"></svg></figure>
+<table class="ref">
+  <tr><th>Control</th><th>What it does</th><th>When to use it</th></tr>
+  <tr><td>HOLD</td><td>Freezes the replica. Hum is still subtracted, but nothing new is learned.</td><td>Just before you
+    touch the manipulator or reach near the prep.</td></tr>
+  <tr><td>BYPASS</td><td>Sends the input straight to the output, hum and all. The replica is kept.</td><td>To see how much
+    hum it's removing: switch it on, then off.</td></tr>
+  <tr><td>CLEAR</td><td>Erases the replica, and learning starts again.</td><td>Rarely: after a loose wire or a bad ground
+    has filled it with the wrong shape.</td></tr>
+  <tr><td>INPUT</td><td>BNC, from the amplifier's output.</td><td></td></tr>
+  <tr><td>OUTPUT</td><td>BNC, to a DAQ input (ai0…).</td><td></td></tr>
+</table>
+<p>For normal use the lights on HOLD and BYPASS are both <b>green</b>. Red means that switch is on.</p>
+<h3>Reading the indicator light</h3>
+<table class="ref">
+  <tr><th>The light between BYPASS and CLEAR</th><th>What it means</th></tr>
+  <tr><td>Flashing red</td><td>The replica is growing: it's learning more hum.</td></tr>
+  <tr><td>Flashing green</td><td>The replica is shrinking: there's less hum than before.</td></tr>
+  <tr><td>Off, or a flash now and then</td><td>It has learned the hum. Ready to record.</td></tr>
+  <tr><td>Steady green</td><td>Little or no hum at the input.</td></tr>
+  <tr><td>Flashing red and never stopping</td><td>More hum than it can cancel: over 1 V, peak to peak.</td></tr>
+</table>
+<div class="note"><p>The power switch is on the back. With the power off, the signal passes straight through with its hum.
+  So a Humbug that's off looks like one that isn't working.</p></div>
+
+<h2 id="setup">Setting it up</h2>
+<ol class="steps">
+  <li><b>Fix what you can first</b>
+    <p>Ground the bath, shorten the cables, move power cords away (<a href="filtering.html#hum">mains hum</a>). The less
+      hum there is, the less is left over when it changes.</p></li>
+  <li><b>Connect</b>
+    <p>Amplifier OUTPUT to the Humbug's INPUT, and the Humbug's OUTPUT to the DAQ input. On the 1700, NOTCH OUT.</p></li>
+  <li><b>Turn it on and wait</b>
+    <p>It takes about 30 seconds to start up. Check that HOLD and BYPASS are both green.</p></li>
+  <li><b>Let it learn</b>
+    <p>Press Start in Newt and watch the hum shrink while the light flashes red. Keep still, away from the cables, until
+      the flashing stops.</p></li>
+  <li><b>Check it</b>
+    <p>Press BYPASS: the hum comes back. Press it again: the hum goes. Make sure HOLD is green afterwards too.</p></li>
+  <li><b>Record</b>
+    <p>Note that the Humbug was in line, in a comment or your notebook.</p></li>
+</ol>
+
+<h2 id="time">Give it time</h2>
+<p>At its best, the Humbug learns with a time constant of 5 to 10 seconds. After one time constant about a third of a
+  change in the hum (37%) is still there; after three, 5%. So <b>allow 15 to 30 seconds</b> after anything changes.
+  It's slower still when the hum is small and the cells are busy, and for harmonics above 1 kHz.</p>
+<p>That matters most when you reach in. Your hand brings extra hum, and the Humbug starts to learn it. When you take your
+  hand away, the replica is wrong, and it now <i>adds</i> hum until it relearns. HOLD prevents that:</p>
+<figure class="pic"><svg data-pic="h-hold"></svg></figure>
+<p>With HOLD on you still see the extra hum while your hand is there, but the trace is clean as soon as you let go. Turn
+  HOLD off again afterwards, or the Humbug won't follow the hum as it drifts.</p>
+
+<h2 id="size">Give it the right size of signal</h2>
+<p>These are sizes at the Humbug's input, <b>after</b> the amplifier's gain, peak to peak:</p>
+<table class="ref">
+  <tr><th></th><th>Best</th><th>What happens otherwise</th></tr>
+  <tr><td>Your events (spikes, potentials)</td><td>Over 100 mV</td><td>25 mV will do. Smaller, and learning slows; under
+    about 1 mV, the Humbug's own noise shows.</td></tr>
+  <tr><td>The whole signal</td><td>Under 5 V</td><td>Bigger signals pass through unharmed, but it can't learn while the
+    signal is over 5 V.</td></tr>
+  <tr><td>The hum</td><td>15 mV to 1 V</td><td>Over 1 V, some is left in. Under 15 mV it still works, but learns more
+    slowly.</td></tr>
+</table>
+<p>For example, a 50 µV spike through the 1700 at ×10,000 is 0.5 V: a good size. But at that gain, 100 µV of hum at the
+  electrode is already 1 V, the most the Humbug can cancel. If the hum is bigger than that, turn the gain down or, better,
+  find where the hum gets in.</p>
+<p>On the 1700, set the gain so the biggest response stays within about ±2.5 V. The amplifier can put out ±11 V, and the
+  DAQ reads ±10 V, but the Humbug learns only within 5 V, peak to peak.</p>
+
+<h2 id="limits">What it can't do</h2>
+<ul>
+  <li><b>Remove noise that isn't from the mains.</b> A monitor refreshing at 75 Hz, or a motor, makes a wave that looks
+    like hum but isn't in step with the mains. The Humbug leaves it in. Find the source by turning things off one at a
+    time, then move it or shield it.</li>
+  <li><b>Remove random noise.</b> The fuzz on the baseline doesn't repeat, so there's nothing to learn. That's a job for
+    <a href="filtering.html">filters</a> or for <a href="responses.html">averaging</a>.</li>
+  <li><b>Remove harmonics above 4 kHz.</b> If narrow spikes from a lamp or dimmer are left over, set the amplifier's high
+    cut-off to 5 kHz or lower, if the signal can spare it.</li>
+  <li><b>Undo an overload.</b> If hum is big enough to flatten the amplifier's output, the signal in the flat parts is
+    already lost.</li>
+  <li><b>Clean up a recording you already have.</b> It works on the live signal only.</li>
+</ul>
+<h3>Watch your stimulus rate</h3>
+<p>This one follows from how the Humbug works; its manual doesn't cover it. Stimulate at a rate that divides evenly into
+  60, like 1, 5, 10 or 20 per second, and every stimulus lands at about the same point in the mains cycle. At 10 per
+  second that's every sixth cycle, so the artifact and the response can start to look like hum. Some of their shape could
+  get into the replica and be subtracted from every cycle.</p>
+<p>For long, fast trains, use a rate that doesn't divide into 60, such as 7 or 11 per second. Or let the Humbug learn the
+  hum first, then press HOLD for the train. If you see a small ghost of the response repeating every 16.7 ms, this is the
+  likely cause: compare with BYPASS on. A stimulus every few seconds is rarely a problem.</p>
+
+<h2 id="trouble">When something's wrong</h2>
+<table class="ref">
+  <tr><th>What you see</th><th>Likely cause</th><th>Try</th></tr>
+  <tr><td>Hum, and no lights</td><td>No power: the signal is passing straight through.</td><td>The switch on the back, the
+    cord, the outlet, then the fuse.</td></tr>
+  <tr><td>Hum, and a red light on a switch</td><td>BYPASS or HOLD is on.</td><td>Press it, so both are green.</td></tr>
+  <tr><td>Hum, and the indicator won't stop flashing red</td><td>Over 1 V of hum.</td><td>Fix the grounding; lower the
+    gain.</td></tr>
+  <tr><td>Hum, and the indicator stays green</td><td>The hum is too small for it to detect, or isn't mains hum.</td>
+    <td>Raise the gain. Measure one cycle in Newt: mains hum repeats every 16.7 ms.</td></tr>
+  <tr><td>Hum that comes and goes</td><td>The hum keeps jumping, and the replica lags behind.</td><td>A loose or missing
+    ground; people moving near the prep.</td></tr>
+  <tr><td>Hum that grows and grows</td><td>INPUT and OUTPUT are swapped, or a grounding fault.</td><td>Swap the cables, then
+    check the grounds.</td></tr>
+  <tr><td>More hum with the Humbug than without</td><td>A ground loop.</td><td>Remove extra ground wires from the Humbug;
+    use one outlet; check the BNC cables' shields.</td></tr>
+  <tr><td>A fuzzier baseline than without it</td><td>The signal is too small, near the Humbug's own noise.</td><td>Raise the
+    amplifier's gain.</td></tr>
+</table>
+<h3>Testing one</h3>
+<p>Put a BNC T on the amplifier's output. Run one side to the Humbug and on to ai0, and the other straight to ai1. Record
+  both: ai1 is the signal with its hum, and ai0 is the same signal without. With BYPASS on, the two should match.</p>
+
+<h2 id="numbers">The numbers, for reference</h2>
+<table class="ref">
+  <tr><th>Humbug</th><th></th></tr>
+  <tr><td>Cancels</td><td>50 or 60 Hz, and harmonics up to 4 kHz</td></tr>
+  <tr><td>Signal path</td><td>DC to over 500 kHz</td></tr>
+  <tr><td>Time constant for learning</td><td>5 to 10 s, under ideal conditions</td></tr>
+  <tr><td>Start-up</td><td>About 30 s</td></tr>
+  <tr><td>Most hum it can fully cancel</td><td>1 V peak to peak</td></tr>
+  <tr><td>Largest signal it can learn from</td><td>5 V peak to peak</td></tr>
+  <tr><td>Input protection</td><td>50 V peak to peak</td></tr>
+  <tr><td>Power</td><td>115–120 V at 60 Hz, or 230–240 V at 50/60 Hz</td></tr>
+  <tr><td>Fuses</td><td>Two, T 250 mA L, 5 × 20 mm</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted)">From Digitimer's 2024 operator's manual. Quest Scientific made the Humbug
+  until 2021, when Digitimer took it over and updated it, so the back panel, fuses and lights of an older Quest unit may
+  differ. Check that yours is set for your country's mains frequency and voltage: they're marked by the power
+  socket.</p>
+
+<h2 id="reading">Further reading</h2>
+<ol>
+  <li><b>Digitimer (2024).</b> <i>Hum Bug 50/60Hz Noise Eliminator: Operator's Manual</i>.
+    <a href="https://www.digitimer.com/wp-content/uploads/2024/08/0881_Digitmer-Humbug-Manual_A5_WEB.pdf" target="_blank" rel="noopener">Free
+    PDF</a>. Short and readable, with a step-by-step test of the unit and a longer troubleshooting section.</li>
+  <li><b>Molecular Devices.</b> <i>The Axon Guide: electrophysiology and biophysics laboratory techniques</i>.
+    <a href="https://www.moleculardevices.com/sites/default/files/en/assets/user-guide/dd/cns/the-axon-guide.pdf" target="_blank" rel="noopener">Free
+    PDF</a>. For grounding and shielding: stopping hum before it gets in.</li>
+</ol>
+</main>
+</div>
+<script src="quiz.js"></script>
+<script src="guide.js"></script>
+<script src="pics.js"></script>
+<script src="feedback.js" data-kind="guide"></script>
+</body>
+</html>

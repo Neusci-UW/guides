@@ -8,6 +8,7 @@ const GUIDES = [              // the same steps as index.html's cards
     ['circuits.html', 'Circuits on the breadboard']]],
   ['Record', [
     ['amplifiers.html', 'A-M Systems 1600 and 1700'],
+    ['humbug.html', 'The Humbug'],
     ['experiment.html', 'The experiment, end to end'],
     ['recording.html', 'Recording'],
     ['sampling.html', 'Choosing a sampling rate'],
