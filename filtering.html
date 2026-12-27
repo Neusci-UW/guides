@@ -28,6 +28,7 @@
   keeps what's faster and removes what's slower. Both together make a <b>band-pass</b>: only the band between.
   Amplifiers name their filters by what they cut instead: the 1700's <b>low cut-off</b> is a high-pass filter, and its
   <b>high cut-off</b> is a low-pass filter.</p>
+<figure class="pic"><svg data-pic="f-bands"></svg></figure>
 
 <h2 id="try">Try it</h2>
 <p>The cut-offs here are the 1700's switch settings, and the filters are the same kind: two-pole, 40 dB per decade.
@@ -75,6 +76,7 @@
   <li><b>A good setting</b> is well below the slowest thing you need: 1–10 Hz for a compound action potential;
     100–300 Hz when you only want to detect spikes, not keep their exact shape.</li>
 </ul>
+<figure class="pic"><svg data-pic="f-sag"></svg></figure>
 
 <h2 id="hum">Mains hum and the notch</h2>
 <p>A <b>notch</b> filter removes a narrow band around 60 Hz. It's a last resort: it can't remove hum's multiples
@@ -177,6 +179,7 @@ lowpass(Nerve, 3000, 2)         a last number sets the poles (4 if left out)</co
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 (function filters() {

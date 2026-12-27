@@ -24,49 +24,52 @@
   report or poster. Nothing is plotted for you: you choose what goes on each axis.</p>
 
 <h2 id="idea">The path a figure takes</h2>
-<div class="flow"><span>DataPad columns</span><em>→</em><span class="on">Plot…</span><em>→</em><span>Single Plot</span>
+<div class="flow"><span>DataPad columns</span><em>→</em><span class="on">Plot</span><em>→</em><span>Single Plot</span>
   <em>→</em><span class="on">Send to Canvas</span><em>→</em><span>Figure Canvas</span><em>→</em><span>Export</span></div>
 <ul>
   <li><b>DataPad</b> (<a href="recipes.html">recipes</a>): the numbers. Every chart is made from its columns, so a
     chart is only as good as its recipe.</li>
   <li><b>Single Plot</b>: one chart, big, with its settings beside it: what it shows, how it looks, and a fitted curve.</li>
-  <li><b>Figure Canvas</b>: a page to lay figures out on, lettered A, B, C…, and saved as PDF, SVG or PNG.</li>
+  <li><b>Figure Canvas</b>: a page to lay figures out on, label, and save as PDF, SVG or PNG.</li>
 </ul>
-<p>A chart stays linked to the DataPad: change a column, untick a row, and the chart follows. A figure on the Canvas
-  follows too, until you <span class="ui">Freeze</span> it.</p>
+<p>A chart stays linked to the DataPad: change a column, untick a row, and the chart follows. A figure made from
+  DataPad columns follows too, on the Canvas.</p>
 
 <h2 id="tutorial">Tutorial: an I–V curve with a fitted line</h2>
 <p>This carries on from the <a href="recipes.html#tutorial">recipes tutorial</a>: a DataPad with a column
   I<sub>B</sub> (the current step) and a column ΔV (the voltage change it caused).</p>
 <ol class="steps">
   <li><b>Open a chart from the DataPad</b>
-    <p>Click <span class="ui">Plot…</span> (beside the preview). Choose the <span class="ui">Kind</span>,
+    <p>Click <span class="ui">Plot</span> (beside the preview). Choose the <span class="ui">Kind</span>,
       <span class="ui">Scatter (Y against X)</span>; <span class="ui">X</span>, I<sub>B</sub>; and tick ΔV under
       <span class="ui">Y</span>. Until all three are chosen, the window says what's still to choose. Then
-      <span class="ui">Open chart</span>.</p>
+      <span class="ui">Plot</span>.</p>
     <p>Faster: click the I<sub>B</sub> column's name (it is marked X), then ΔV's (marked Y), and press
-      <span class="ui">Plot…</span>: both are filled in.</p></li>
+      <span class="ui">Plot</span>: both are filled in.</p></li>
   <li><b>Decide what each point is</b>
     <p>The chart opens in <span class="path">Analysis › Single Plot</span>. Under <span class="ui">Data</span>, each
-      series is a Y column against an X column. Its average is either <span class="ui">Every trial</span> (a point per
-      row) or <span class="ui">Mean ± SEM at each x</span> (the repeats at each current averaged, with error bars).
+      series is a Y column against an X column. Its average is <span class="ui">Every trial</span> (a point per
+      row) or a mean at each x, such as <span class="ui">Mean ± SEM at each x</span> (the repeats at each current
+      averaged, with error bars).
       <span class="ui">Split into groups</span> draws each group of trials in its own color.</p>
-    <p>Each point's style is Points, Line, or Line and points. Measurements at separate currents are points; a line
-      between them claims you know what happens in between.</p></li>
+    <p>Each series is drawn as <span class="ui">Markers</span>, <span class="ui">Line</span>, or
+      <span class="ui">Line and markers</span>. Measurements at separate currents are markers; a line between them
+      claims you know what happens in between.</p></li>
   <li><b>Label the axes</b>
-    <p>Under <span class="ui">Axes</span>, the labels start as the columns' names and units. Write your own if you like;
-      <code>I_B (nA)</code> shows as I<sub>B</sub> (nA). Set where an axis starts and ends, or leave it
-      <span class="ui">auto</span>; tick <span class="ui">log</span> for a log scale.</p></li>
+    <p>Still under <span class="ui">Data</span>, the <span class="ui">Labels</span> start as the columns' names and
+      units. Write your own if you like; <code>I_B (nA)</code> shows as I<sub>B</sub> (nA). Under
+      <span class="ui">Ranges</span>, set where an axis starts and ends, or leave it <span class="ui">auto</span>; tick
+      <span class="ui">log</span> for a log scale.</p></li>
   <li><b>Fit a line</b>
-    <p>On the <span class="ui">Fit</span> tab, choose <span class="ui">Polynomial</span> with degree 1, a straight line.
-      Its slope is the input resistance, in MΩ when V is in mV and I in nA. The fit shows its coefficients ± their
-      standard errors and, for a line, r; <span class="ui">Copy the results</span> takes them for your notes.</p>
+    <p>On the <span class="ui">Fit</span> tab, choose <span class="ui">Linear</span>, a straight line.
+      Its slope is the input resistance, in MΩ when V is in mV and I in nA. The fit shows the slope and the intercept
+      ± their standard errors, and r; <span class="ui">Copy the results</span> takes them for your notes.</p>
     <p>To fit only part of the curve (the linear part, before rectification), set the fit's range, or zoom the x axis
       to it and press <span class="ui">Use the x-axis range</span>.</p></li>
   <li><b>Make it look like a figure</b>
     <p>Under <span class="ui">Style</span>, <span class="ui">Paper</span>, <span class="ui">Poster</span>,
       <span class="ui">Slide</span> and <span class="ui">Notebook</span> set the text, lines, markers and size at once,
-      for where the figure is going. Each section after them (text, lines, ticks, legend, box, grid) changes one part.</p></li>
+      for where the figure is going. Each section after them (Text, Lines, Markers, Ticks and frame, Legend…) changes one part.</p></li>
   <li><b>Send it to the Canvas</b>
     <p><span class="ui">Send to Canvas</span> puts the chart on the <span class="path">Figure Canvas</span> as it looks
       now.</p></li>
@@ -115,6 +118,7 @@
   together at its top. Tick <span class="ui">Show data points</span> to see the values over a bar or box, or beside a violin. Beside a box
   or the dots is the mean with its error bar (<span class="ui">Error bars</span> None leaves it off a box). A violin
   shows the spread alone.</p>
+<figure class="pic"><svg data-pic="pl-spread"></svg></figure>
 
 <h2 id="sure">SD, SEM and the 95% confidence interval</h2>
 <p>An error bar answers one of two different questions, and a reader needs to know which.</p>
@@ -128,6 +132,7 @@
     a small n). Repeat the whole experiment many times, and about 95 in 100 such intervals would hold the true
     value.</li>
 </ul>
+<figure class="pic"><svg data-pic="pl-bars"></svg></figure>
 <p>So say which one a figure shows: in a Groups chart, <span class="ui">Error bars</span> chooses ± SEM, ± SD or
   ± 95% CI, and its legend or caption should name it. On a Scatter with a point for each group, the spread is
   the one the DataPad's table shows its groups with (SD, SEM, 95% CI or MAD): a shaded band along each series' line,
@@ -144,6 +149,7 @@
 <h2 id="fits">Fitting curves</h2>
 <p>Single Plot's Fit and a DataPad Fit column use the same models. Each parameter is named here as Newt names it
   in the fit's results and in a Fit column's <span class="ui">Gives</span> list.</p>
+<figure class="pic"><svg data-pic="pl-fits"></svg></figure>
 <table class="ref">
   <tr><th>Model</th><th>Equation and its parameters</th><th>Shape</th><th>For</th></tr>
   <tr><td>Linear</td><td><span class="fitmath">\[ y = \mathrm{slope}\cdot x + \mathrm{intercept} \]</span>
@@ -181,32 +187,36 @@
     1 is all of it.</li>
   <li><b>r</b> (a straight line): Pearson's correlation, signed as the slope. <b>R</b> (any other model): \(\sqrt{R^2}\).</li>
 </ul>
-<p id="datapad-fit"><b>A DataPad Fit column</b> (<span class="ui">+ Column › Fit</span>) fits the model through each
-  row's window of a channel. <i>y</i> is the channel and <i>x</i> is the time in ms from the trial's start, so
-  τ, x½ and k are in ms, and a slope is in the channel's unit per ms. The column holds the one number you pick
-  under <span class="ui">Gives</span>.</p>
+<p id="datapad-fit"><b>A DataPad Fit column</b> (<span class="ui">+ Column › Fit</span>) fits the model in the table. With a channel
+  for <i>y</i>, it fits each row's window of that channel: <i>x</i> is the time in ms from the trial's start (so τ, x½
+  and k are in ms, and a slope is in the channel's unit per ms), or another channel at the same moments. With a
+  column for <i>y</i> and another for <i>x</i>, it fits one curve through the rows, a point for each, as Single
+  Plot's <span class="ui">Push fit to DataPad column</span> does, and the column holds one number for them all.
+  Either way it is the one number you pick under <span class="ui">Gives</span>.</p>
 <p>A fit's numbers mean something only if the model fits the reason the data look that way. Look at where the points
   fall off the curve: a pattern in the misses means the wrong model.</p>
 
 <h2 id="canvas">Laying out figures on the Figure Canvas</h2>
 <ul>
   <li><b>The page</b>: choose a paper (A4, Letter, a 16:9 slide, square) or a size of your own.</li>
-  <li><b>Moving and sizing</b>: drag a figure to move it, a corner to resize it (<kbd>Shift</kbd> keeps its shape).
-    It snaps where its edges or its plot's edges line up with another figure's, and a line shows which; hold
+  <li><b>Moving and sizing</b>: drag a figure to move it. Once it's picked, a corner resizes it in the same shape, and the
+    middle of a side moves that side alone. It snaps where its edges or its plot's edges line up with another figure's, and a line shows which; hold
     <kbd>Alt</kbd> to move freely. The arrow keys move what's picked 1 mm (<kbd>Shift</kbd> 10 mm, <kbd>Alt</kbd>
     0.1 mm). <span class="ui">Align</span> lines up or evenly spaces the figures picked.</li>
-  <li><b>Panel labels</b> come by themselves, A, B, C… in reading order: top to bottom, left to right.</li>
-  <li><b>Changing a figure</b>: pick it, and its Figure and Fit settings show beside the page. <span class="ui">Open
-    its chart</span> goes back to Single Plot to change what it shows. <span class="ui">Copy style</span> and
-    <span class="ui">Paste style</span> make two figures match; <span class="ui">Apply to every figure</span> matches
-    them all.</li>
+  <li><b>Panel labels</b> (A, B, C…) are yours to add, as text. A label dropped on a figure's top left corner catches
+    on it and moves with the figure.</li>
+  <li><b>Changing a figure</b>: pick it and press <span class="ui">Open its chart</span> (or double-click it). The
+    chart opens in Single Plot, where what it shows, its text, its ticks and its fit are set, and
+    <span class="ui">Send to Canvas</span> puts it back in its place. <span class="ui">Page › Same on every
+    figure</span> keeps the sections you tick (Text, Lines and markers, Axes, Colors, Legend) the same on all of them;
+    in Single Plot, <span class="ui">Copy style</span> and <span class="ui">Paste style</span> carry one figure's
+    style to another.</li>
   <li><b>Drawings and pictures</b>: lines, shapes and labels; <span class="ui">Add image…</span> puts in a
     diagram of the setup or a photo (PNG, JPEG, TIFF, SVG or PDF).</li>
-  <li><b>Freeze</b> keeps the numbers a figure shows now, so later DataPad changes leave it as it is.</li>
   <li><span class="ui">Edit › Undo</span> (<kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>Z</kbd>) takes back the last change
     anywhere in Analysis (the DataPad, Single Plot or this page), in the order made, and shows the page it
     changes. Acquisition and Data Simulation each keep their own.</li>
-  <li><b>Export…</b> saves the page as PDF or SVG (every line and label its own object, to edit in Illustrator or
+  <li><b>Export</b> saves the page, the picked artboard or the picked figure as PDF or SVG (every line and label its own object, to edit in Illustrator or
     Inkscape) or PNG.</li>
 </ul>
 
@@ -216,7 +226,7 @@
   <li>Points for measurements; a line only for a fit or a continuous trace.</li>
   <li>Say what the error bars are (SEM or SD) and what n is, in the legend or the caption.</li>
   <li>Text you can read at the size it will be printed: the Paper style is set for a single column.</li>
-  <li>Figures that sit together share their style: Copy style, Paste style.</li>
+  <li>Figures that sit together share their style: Page › Same on every figure, or Copy style and Paste style.</li>
 </ul>
 
 <h2 id="reading">Further reading</h2>
@@ -254,6 +264,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="feedback.js" data-kind="guide"></script>
 </body>
 </html>

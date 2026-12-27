@@ -28,6 +28,7 @@
 </table>
 <p style="font-size:13px;color:var(--muted)">Rows: each trial. Columns: <code>mean(Vm, A, last 50 ms)</code>,
   <code>mean(Vm, B, last 50 ms)</code>, <code>mean(Stimulus sent, B)</code>, <code>= Vss - Vbase</code>.</p>
+<figure class="pic"><svg data-pic="d-table"></svg></figure>
 <p>Above the table is a preview of the row you clicked: the stimulus over the response, with the stimulus's segments
   lettered in a strip under it, and the picked column's window shaded. The response plot shows the channel the picked
   column measures. A column's settings window (its ▾) has its <b>fx line</b>: the column's recipe, which you can
@@ -54,7 +55,7 @@
   <li><b>Pick the trials</b>
     <p>In the Trials panel, tick the protocol's trials: each is a row.</p></li>
   <li><b>Measure the baseline</b>
-    <p><span class="ui">+ › Measure › Statistics › Mean</span> (the + is the table's last column name). The column's
+    <p><span class="ui">+ Column › Measure › Statistics › Mean</span> (<span class="ui">+ Column</span> is just over the table). The column's
       settings open beside the table.
       Set <span class="ui">Channel</span> to Vm, and its window to segment <span class="ui">A</span>, <span class="ui">Last</span>
       50 ms (the end of the baseline, after anything from the last trial has settled).</p>
@@ -75,7 +76,7 @@
       (It's in the stimulator's units, nA here.) A channel that recorded the stimulus can be measured the same way: it
       shows what reached the cell, with its noise.</p></li>
   <li><b>Work out the change with a formula</b>
-    <p><span class="ui">+ › Formula</span>, and type</p>
+    <p><span class="ui">+ Column › Formula</span>, and type</p>
     <pre class="code"><code>= Vss - Vbase</code></pre>
     <p>A formula works on whole columns at once, row by row. Name it <code>dV</code>. In mV and nA, ΔV ÷ I is in MΩ,
       so a column <code>= dV / I_B</code> would give each step's resistance.</p></li>
@@ -102,7 +103,7 @@
   <tr><td><code>B</code></td><td>Segment B of the stimulus</td></tr>
   <tr><td><code>B-D</code></td><td>From the start of B to the end of D</td></tr>
   <tr><td><code>100-200 ms</code></td><td>A stretch of time from the trial's start</td></tr>
-  <tr><td><code>at 120 ms</code></td><td>One moment (use with <code>value</code>)</td></tr>
+  <tr><td><code>at 120 ms</code></td><td>One moment (<code>mean</code> then gives the value there)</td></tr>
 </table>
 <table class="ref">
   <tr><th>Part</th><th>Means</th></tr>
@@ -136,7 +137,7 @@
 <h2 id="measures">The measurements</h2>
 <p>Choose where to measure on the preview above the table first. Click a segment in the strip under the trace for
   all of that segment, <b>drag across a stretch</b> of time, or click the trace for one moment. What you chose is
-  shaded, and the next column you add with <span class="ui">+</span> is measured there, at the same place in every
+  shaded, and the next column you add with <span class="ui">+ Column</span> is measured there, at the same place in every
   trial. A column added before you have chosen anywhere stays blank and says so: where to measure is yours to
   decide.</p>
 <p>To move a column's window afterwards, open its settings (double-click its header): while they are open, a
@@ -172,6 +173,7 @@
   have the area between the curve and zero. <span class="ui">Sum</span> counts the strips below zero as negative, so a
   dip cancels a bump; <span class="ui">Absolute sum</span> counts every strip as positive, so it says how much there is
   in all. On a current, the sum is the charge it carried (µA·ms is nC).</p>
+<figure class="pic"><svg data-pic="d-area"></svg></figure>
 
 <h2 id="formulas">Formulas</h2>
 <p>A formula is one line of arithmetic on other columns, by their <span class="ui">Variable names</span>:
@@ -191,7 +193,7 @@
   pick one.</p>
 
 <h3 id="python">Python columns, for what a formula can't do</h3>
-<p><span class="ui">+ › Python</span> runs a short function body for each row (or once, for the whole column).
+<p><span class="ui">+ Column › Python</span> runs a short function body for each row (or once, for the whole column).
   <code>row.Vss</code> is a column's value in this row; <code>trace("Vm")</code> is the whole trial of a channel,
   <code>trace("Vm", seg("B").first(80))</code> a window of it (its samples, with <code>.t</code> in ms), and
   <code>spikes()</code> the spike times. For example, the membrane time constant from the start of the step:</p>
@@ -217,6 +219,7 @@ return fit_exp(v).tau</code></pre>
     95% CI or MAD) there, and how many trials. Click a row to see its trials' average in the preview.</td></tr>
   <tr><td>each trial and its group</td><td>Each group's trials, with their mean (in bold) under them.</td></tr>
 </table>
+<figure class="pic"><svg data-pic="d-rows"></svg></figure>
 <p>Once groups show, the sentence goes on: <span class="ui">a group is</span>
   <span class="ui">each Stimulus in each Series</span> (each step size of each circuit: the usual one),
   <span class="ui">each Series (stimuli pooled)</span> (every trial of a circuit together: one estimate of its R from
@@ -237,7 +240,7 @@ return fit_exp(v).tau</code></pre>
 </table>
 <p>The groups and the charts use the rows that show: a row filtered out, or a trial unticked, is in neither.</p>
 <h3 id="groups">Plotting groups</h3>
-<p>Press <span class="ui">Plot…</span> while the table shows groups: a Scatter plots one point per group, ± each Y
+<p>Press <span class="ui">Plot</span> while the table shows groups: a Scatter plots one point per group, ± each Y
   column's own spread in the group, the spread the sentence names. For a point per trial, set Rows to
   <span class="ui">each trial</span> first. A Groups chart plotted then draws a bar, box or violin for each group:
   with <span class="ui">all rows (one group)</span>, one, of every row; with <span class="ui">each Series</span>, one per
@@ -276,8 +279,8 @@ return fit_exp(v).tau</code></pre>
   <tr><td>Numbers that jump about</td><td>The window may catch the stimulus artifact or the edge of a step: narrow it with
     a part (<code>last 50 ms</code>).</td></tr>
   <tr><td>A row that doesn't belong</td><td>Untick its trial in the Trials panel; it leaves the groups and the plots.</td></tr>
-  <tr><td>Trials of one circuit in two series</td><td>Their stimuli were sent under different names (or one with none).
-    Filter the one you don't want, or send them again under one name.</td></tr>
+  <tr><td>Trials of one circuit in two series</td><td>They were recorded under different Series names (or one with none).
+    Filter out the one you don't want, or record them again under one name.</td></tr>
   <tr><td>Two stimuli in one group, or one split in two</td><td>Stimulus is the Trials list's grouping: merge, split or
     rename the groups there.</td></tr>
 </table>
@@ -306,6 +309,7 @@ return fit_exp(v).tau</code></pre>
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="feedback.js" data-kind="guide"></script>
 </body>
 </html>

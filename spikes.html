@@ -51,6 +51,7 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
 </ul>
 <p>Finding asks "is this a spike?"; sorting asks "which cell fired it?". Get the first wrong and no sorting can fix
   it.</p>
+<figure class="pic"><svg data-pic="k-idea"></svg></figure>
 
 <h2 id="tutorial">Tutorial: spikes from a nerve recording</h2>
 <p>The recording: trials from the extracellular amplifier (the 1700) on a nerve, on a channel named
@@ -87,7 +88,7 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
       a number. The table lists each unit: <span class="ui">n</span>, how many spikes it fired;
       <span class="ui">Hz</span>, its mean firing rate (n ÷ the time searched); <span class="ui">Size</span>, its mean
       amplitude from the baseline; and <span class="ui">ms</span>, its average waveform's width, trough to peak.
-      Unit 1 is the smallest.</p></li>
+      Unit 1 has the smallest spikes.</p></li>
   <li><b>Check the sort</b>
     <p><span class="ui">Quick charts › Check the spike sorting › Waveforms</span>, and the same for the
       <span class="ui">PCA map</span>. Each unit should have a shape of its own in Waveforms and a cloud of its own in
@@ -183,6 +184,7 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
     after). Make it long enough to hold the whole spike and its swing back; any longer adds only noise and pieces of
     neighboring spikes, which blurs the sorting. A spike closer than this to a trial's start or end is left out.</li>
 </ul>
+<figure class="pic"><svg data-pic="k-cleanup"></svg></figure>
 
 <h2 id="sorting">Sorting spikes into units</h2>
 <p>A waveform from 1 ms before its peak to 2 ms after, at 20,000 samples per second, is 61 numbers. Spikes from
@@ -219,7 +221,7 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
   1 means clouds far apart; 0 means clouds touching. A count scoring below 0.5 isn't taken as separate units. Of the
   rest, Auto picks the fewest units that score nearly as well as the best (within 0.02). If none reach 0.5, it's one
   unit.</p>
-<p>Two more things Newt does. A unit with fewer than 1% of the spikes (and at least 3) is folded into its nearest
+<p>Two more things Newt does. A unit with fewer than 1% of the spikes, or fewer than 3, is folded into its nearest
   neighbor, since a handful of odd events, two spikes overlapping or an artifact, isn't a cell. And when you search
   again, after ticking more trials or changing a setting, a unit that looks like one from before keeps its number and
   color.</p>
@@ -353,6 +355,7 @@ svg path.x{fill:none;stroke:var(--ink);stroke-width:2}
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 (function spikes() {

@@ -34,7 +34,7 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
   is, and what it's measured in.</p>
 <figure class="fig" data-title="One experiment, from preparation and back" id="f-loop">
   <div class="ctl">
-    <span class="seg" id="l-ex"><button aria-pressed="true" data-k="cell">Intracellular</button><button aria-pressed="false" data-k="nerve">Nerve, shocked</button><button aria-pressed="false" data-k="touch">Touch receptor</button><button aria-pressed="false" data-k="light">Light response</button></span>
+    <span class="seg" id="l-ex"><button aria-pressed="true" data-k="any">In general</button><button aria-pressed="false" data-k="bread">Breadboard</button></span>
   </div>
   <svg viewBox="0 0 640 270" aria-label="The recording path and the stimulating path, as boxes and wires"></svg>
   <div class="read" id="l-read"></div>
@@ -42,8 +42,8 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
 <p>Two things in the picture are easy to miss:</p>
 <ul>
   <li><b>The digitizer is in both paths.</b> The USB-6003 has inputs (ai0, ai1 …), which measure voltages, and outputs
-    (ao0, ao1), which make them. They run from the same clock, so a stimulus and the recording of its response line up
-    to the sample.</li>
+    (ao0, ao1), which make them. The two outputs share one clock, but the inputs run on their own, so a stimulus and
+    the recording of its response can start a few milliseconds apart.</li>
   <li><b>The dashed wire.</b> A wire from the stimulus output to a spare input records the stimulus as it was really
     sent. Tick that channel's <span class="ui">⚡ Stimulus</span> and Newt finds every stimulus from it, to line trials
     up and sort them into groups. See <a href="recording.html#tutorial">Recording</a>.</li>
@@ -139,6 +139,7 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
 <h2 id="ground">One ground</h2>
 <p>The preparation's bath, the amplifier and the digitizer should share one ground, joined at one point. Two paths to
   ground make a loop that picks up mains hum. The stimulus is the one thing kept apart, through the isolator.</p>
+<figure class="pic"><svg data-pic="x-ground"></svg></figure>
 
 <h2 id="plan">Planning an experiment, in five questions</h2>
 <ol class="steps">
@@ -169,6 +170,7 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 (function loop() {
@@ -182,7 +184,26 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
     dac: 'digitizer out', act: 'actuator'};
   const WIRES = [['prep', 'sense'], ['sense', 'amp'], ['amp', 'adc'], ['adc', 'newt'], ['newt', 'dac'], ['dac', 'act'], ['act', 'prep']];
   // per experiment: each box's name, and what the signal is there: [what, how big, units]
+  // the picker (#l-ex) offers the first two for now; the four after them are kept for when it offers them again
   const EX = {
+    any: {
+      prep: ['Preparation', 'A voltage made by a cell, a nerve, or a circuit standing in for one', 'Microvolts to tens of millivolts', 'µV or mV'],
+      sense: ['Electrode', 'That voltage, picked up where the electrode sits', 'No bigger than it started', 'µV or mV'],
+      amp: ['Amplifier', 'The electrode\'s voltage times the gain', 'A few volts, once the gain is set', 'V'],
+      adc: ['ai0', 'A whole number, so many times a second', 'Thousands of steps, with the gain set well', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts ÷ the gain, drawn and saved', 'The signal as it was at the electrode', 'µV or mV'],
+      dac: ['ao0', 'The stimulus as a voltage', 'Anywhere from −10 to +10 V', 'V'],
+      act: ['Actuator', 'Something the preparation can feel: a current, a touch, a flash', 'So much per volt: its scale', 'nA, µm, mW/cm² …'],
+    },
+    bread: {
+      prep: ['R and C', 'The voltage across a resistor and a capacitor side by side', 'Up to 0.1 V: 10 µA through 10 kΩ', 'V'],
+      sense: ['Probe', 'The voltage of one strip, against ground', 'The same 0.1 V', 'V'],
+      amp: ['A wire, ×1', 'No amplifier: the circuit\'s voltage is big enough to measure as it is', 'Still 0.1 V', 'V'],
+      adc: ['ai0', 'A whole number, so many times a second', 'About 330 steps for 0.1 V', 'steps of 0.3 mV'],
+      newt: ['Newt', 'Volts, drawn and saved: the gain is 1', 'The circuit\'s voltage, as it was', 'V'],
+      dac: ['ao0', 'The stimulus as a voltage', 'A pulse, 0 to 10 V', 'V'],
+      act: ['Series resistor', 'A near-constant current into the circuit: V ÷ R<sub>s</sub>', '1 µA per volt at 1 MΩ', 'µA'],
+    },
     cell: {
       prep: ['Neuron', 'The membrane potential, intracellular', '−70 mV at rest, spikes to +30 mV', 'mV'],
       sense: ['Sharp electrode', 'The same voltage, through 20–80 MΩ of glass and KCl', 'Still about 100 mV', 'mV'],
@@ -220,7 +241,7 @@ svg text.side{font-family:var(--font-body);font-size:11px;font-weight:600;letter
       act: ['LED and driver', 'Light', 'Brightness rises with the voltage: calibrate it', 'mW/cm²'],
     },
   };
-  let ex = 'cell', on = 'amp';
+  let ex = 'any', on = 'amp';
   const center = k => { const [x, y, w, h] = BOX[k]; return [x + w / 2, y + h / 2]; };
   function edge(a, b) {          // a point on box a's edge, toward box b
     const [x, y, w, h] = BOX[a], [cx, cy] = center(a), [tx, ty] = center(b);

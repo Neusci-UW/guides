@@ -257,3 +257,26 @@ button.qz-sugb{background:var(--sug);border-color:var(--sug);color:#fff;font-wei
 .qz-sugg .qz-reply{resize:vertical}
 .qz-sugg .qz-how:focus,.qz-sugg .qz-reply:focus{outline:none;border-color:var(--sug)}
 .solo .gmain h1{margin-bottom:-12px}
+/* pictures: a still drawing of the point just made. pics.js draws every svg[data-pic], by name */
+figure.pic{margin:2px 0 14px;max-width:72ch}
+figure.pic svg{display:block;width:100%;height:auto;background:var(--well);border:1px solid var(--line);border-radius:8px}
+figure.pic figcaption{font-size:13px;color:var(--muted);padding:5px 2px 0}
+.pic text{font-family:var(--font-body);font-size:12px;fill:var(--ink)}
+.pic .mu{fill:var(--muted)}.pic .ac{fill:var(--accent)}.pic .di{fill:var(--dim)}.pic .ba{fill:var(--bad)}
+.pic .sm{font-size:10.5px}.pic .lg{font-size:15px}.pic .b{font-weight:600}.pic .mono{font-family:var(--font-mono);font-size:11px}
+.pic .hd{font-size:10.5px;font-weight:600;letter-spacing:.06em;fill:var(--muted)}
+.pic .w,.pic .p,.pic .q,.pic .m,.pic .bd,.pic .tr{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .p{stroke:var(--accent);stroke-width:2}.pic .q{stroke:var(--dim);stroke-width:2}.pic .m{stroke:var(--muted);stroke-width:1.2}
+.pic .bd{stroke:var(--bad)}
+.pic .tr{stroke-width:1.4}.pic .tr.acc{stroke:var(--accent);stroke-width:1.8}.pic .tr.dim{stroke:var(--dim);stroke-width:1.8}
+.pic .tr.faint{stroke:var(--muted);stroke-width:1;opacity:.75}
+.pic .thin{stroke-width:1}.pic .thick{stroke-width:3.5}.pic .dash{stroke-dasharray:4 3}
+.pic .box,.pic .plot{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.pic .box.on{fill:var(--sel);stroke:var(--accent);stroke-width:1.8}
+.pic .body{fill:var(--surface)}
+.pic .hole,.pic .fsu{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+.pic .fa{fill:var(--accent);fill-opacity:.16}.pic .fq{fill:var(--dim);fill-opacity:.2}.pic .fm{fill:var(--muted);fill-opacity:.16}
+.pic .fb{fill:var(--bad);fill-opacity:.14}
+.pic .fi{fill:var(--ink)}.pic .fac{fill:var(--accent)}.pic .fdi{fill:var(--dim)}.pic .fmu{fill:var(--muted)}.pic .fba{fill:var(--bad)}
+.pic .strip{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:.8}
+.pic .ring{fill:none;stroke:var(--bad);stroke-width:2}

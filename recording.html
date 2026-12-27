@@ -21,6 +21,7 @@
   everything later works on: the DataPad makes its rows from them, and the plots are made from the DataPad.</p>
 <div class="flow"><span>Start</span><em>watch, nothing saved</em><span class="on">Record: On</span><em>trial 1 saved</em>
   <span>Record: Off</span><em>watch again</em><span class="on">Record: On</span><em>trial 2 …</em></div>
+<figure class="pic"><svg data-pic="r-startrecord"></svg></figure>
 <p>So you can leave Start running while you position an electrode or adjust the amplifier, and turn Record on only
   for the parts you want to keep.</p>
 
@@ -38,6 +39,7 @@
       <li><b>DIFF</b>: up to 4 inputs, each measured against its partner (ai0 − ai4, ai1 − ai5, …). Hum that both wires
         pick up cancels.</li>
     </ul>
+    <figure class="pic"><svg data-pic="r-wiring"></svg></figure>
     <p>The wiring mode always shows at the bottom right of the window, so a wrong one can't hide.</p></li>
   <li><b>Set up the channels</b>
     <p>Each channel's strip sits beside its plot; point at it to show its controls. Tick it to record and show it,
@@ -89,7 +91,8 @@
     before it, the stimulus, and the same time after it. Nothing between stimuli is kept. This makes one trial per stimulus, which is what the DataPad
     wants, and keeps the file small. (A Complex Stimulus trial is the stimulus as designed: its Baseline segments are the time
     before and after.) To keep everything, stimuli and the gaps between them, pick
-    <span class="ui">None</span> on the run bar (see <a href="#none">None</a> below).</li>
+    <span class="ui">None</span> on the run bar (see <a href="#none">None</a> below).
+    <figure class="pic"><svg data-pic="r-trial"></svg></figure></li>
   <li><span class="ui">Save as preset…</span> keeps the settings under a name.</li>
 </ul>
 
@@ -105,6 +108,7 @@
   <tr><td><code>+0.5</code></td><td>Add 0.5 each trial: 0, 0.5, 1, 1.5…</td></tr>
   <tr><td><code>0.5, 1, 2</code></td><td>Trial 1, 2 and 3 get their own value</td></tr>
 </table>
+<figure class="pic"><svg data-pic="r-complex"></svg></figure>
 <p>Set repeats, order and the time between trials, then <span class="ui">Run</span>. With Record on, each stimulus is
   saved as its own trial.</p>
 <div class="note"><p>The letters matter later. A DataPad recipe measures by segment (<code>mean(Vm, B)</code>: the mean
@@ -174,6 +178,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="feedback.js" data-kind="guide"></script>
 </body>
 </html>

@@ -16,6 +16,17 @@
   potential through a sharp glass electrode in a cell. The <b>Model 1700 Differential AC Amplifier</b> records
   extracellular activity (nerves, muscle, spikes) through low-resistance electrodes. Both feed the DAQ, which
   <a href="signal-size.html">needs volts</a>.</p>
+<h2 id="general">What any amplifier does</h2>
+<p>Whatever the preparation, the amplifier sits in the same place: between the electrode and the DAQ. It has two
+  jobs. It <b>measures without disturbing</b>: its input draws almost no current, so the electrode's own resistance
+  doesn't eat the signal. And it <b>makes the signal bigger</b>, by its gain, so that microvolts or millivolts at the
+  electrode are volts at the DAQ. Newt then divides by the same gain, and the trace reads as it was at the electrode.
+  On the way, the amplifier's filters take out what is too slow or too fast to matter.</p>
+<figure class="pic"><svg data-pic="a-general"></svg></figure>
+<p>On the breadboard neither job needs doing. The circuit's voltage is big enough to measure as it is, so a plain
+  wire takes the amplifier's place: a gain of 1. With a cell or a nerve both jobs matter, and the 1600 and the 1700
+  are two ways of doing them, for two kinds of electrode. <a href="experiment.html#loop">The experiment, end to
+  end</a> follows the signal the rest of the way round.</p>
 
 <h2 id="which">Which one?</h2>
 <table class="ref">
@@ -42,6 +53,7 @@
   passing under it, doesn't. How well the cancelling works is the common-mode rejection: 75 dB for the 1700, so hum on
   both wires comes through about 5,600 times smaller than a signal on one.</p>
 
+<figure class="pic"><svg data-pic="a-diff"></svg></figure>
 <h3>Each channel's controls</h3>
 <table class="ref">
   <tr><th>Control</th><th>Settings</th><th>What it does</th></tr>
@@ -106,6 +118,7 @@
   puts that high-resistance input right at the electrode, so the long cable after it carries a strong signal that
   doesn't pick up noise.</p>
 
+<figure class="pic"><svg data-pic="a-divider"></svg></figure>
 <h3>Outputs</h3>
 <table class="ref">
   <tr><th>Output</th><th>Gives</th><th>Into Newt</th></tr>
@@ -132,6 +145,7 @@
   until the instant jump at each pulse's start and end disappears. Check it again in the cell: the electrode's
   resistance often changes.</p>
 
+<figure class="pic"><svg data-pic="a-bridge"></svg></figure>
 <h3>Capacitance compensation: speeding the electrode up</h3>
 <p>The thin glass wall between the electrode's filling and the bath is a capacitor. With the electrode's resistance it
   forms a low-pass filter with a time constant</p>
@@ -226,12 +240,13 @@
     The glass microelectrode, fine enough to go into a single cell and read its membrane potential.</li>
   <li><b>Hodgkin AL, Huxley AF (1939).</b> Action potentials recorded from inside a nerve fibre. <i>Nature</i>
     144:710–711. <a href="https://doi.org/10.1038/144710a0" target="_blank" rel="noopener">doi:10.1038/144710a0</a>.
-    The first intracellular recording of an action potential. It is one page long.</li>
+    The first intracellular recording of an action potential. It is about a page long.</li>
 </ol>
 </main>
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="feedback.js" data-kind="guide"></script>
 </body>
 </html>

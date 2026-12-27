@@ -54,8 +54,8 @@ ol.steps button{margin-right:6px}
 <p>Record the resting potential of every cell of one type, or every interval between one neuron’s spikes, and the
   values pile up into a shape. Four numbers describe most of it: where the pile sits (the <b>mean</b>), how wide it
   is (the <b>standard deviation</b>), whether it leans to one side (the <b>skewness</b>) and how much of it lies far
-  out in the tails (the <b>kurtosis</b>). Each is an average of the distances from the mean: of the distance
-  itself, its square, its cube and its fourth power. They are the four <b>moments</b> of the distribution.</p>
+  out in the tails (the <b>kurtosis</b>). Each is an average: the mean of the values themselves, and the other three of each value’s distance from the mean,
+  squared, cubed and raised to the fourth power. They are the first four <b>moments</b> of the distribution.</p>
 <h3>Where it sits and how wide</h3>
 <p>The mean, μ, is the average of all the values. The spread is measured from it: square each value’s distance from
   the mean, average the squares, and you have the variance, σ². Its square root is the standard deviation, σ, back in
@@ -236,7 +236,7 @@ ol.steps button{margin-right:6px}
   population’s kurtosis, κ, says by how much:</p>
 <div class="note"><p>typical error of the SD ≈ σ × √((κ − 1) ÷ 4n)</p></div>
 <p>A bell curve’s κ = 3 gives σ ÷ √(2n) again. For the noise with rare artifacts, κ = 20 and the error is
-  √(19 ÷ 2) ≈ 3.1 times larger. Since the error falls only as √n, making it 3 times smaller takes 3² ≈ 10 times the
+  √(19 ÷ 2) ≈ 3.1 times larger. Since the error falls only as √n, making it 3.1 times smaller takes 3.1² ≈ 10 times the
   data. Skewness and kurtosis suffer even more, because they depend on values still farther out.</p>
 <details class="more"><summary>Where the SD’s error comes from, and the general rule</summary>
   <p>The variance is the average of the squared distances (x − μ)². Like any average, its error is the SD of the
@@ -335,7 +335,7 @@ ol.steps button{margin-right:6px}
 <h3>In Newt</h3>
 <p>In the DataPad, set <span class="ui">Rows</span> to <span class="ui">each group</span> and choose what follows
   “shown as mean ±”: the SD, the SEM, the 95% confidence interval or the MAD (the median of
-  the distances from the median, a spread that one wild value can’t inflate). <span class="ui">Plot… › Histogram</span>
+  the distances from the median, a spread that one wild value can’t inflate). <span class="ui">Plot › Histogram</span>
   on a DataPad column shows its shape. Newt doesn’t report skewness or kurtosis: with a lab’s n they would mostly be
   noise. Look at the histogram, or at every point on a Groups chart, instead.</p>
 

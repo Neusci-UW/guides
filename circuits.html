@@ -39,6 +39,7 @@
 <p>When R<sub>s</sub> is far bigger than your parts (1 MΩ against 10 kΩ), your parts barely change that sum, so the
   current is nearly V / R<sub>s</sub> whatever you connect. The input now behaves as a <b>current source</b>: you
   set the current, and the voltage across your parts is whatever that current makes there.</p>
+<figure class="pic"><svg data-pic="c-source"></svg></figure>
 <p>That is how a <b>current clamp</b> works. The amplifier sends a set current into a cell through an electrode of
   high resistance, and what you record is the membrane's voltage in response.</p>
 <details class="more"><summary>How near is "nearly"?</summary>
@@ -48,13 +49,14 @@
 </details>
 
 <h2 id="parallel">A resistor and a capacitor side by side</h2>
-<p>With one end of each in the same column and the other on ground, a resistor and a capacitor are <b>in
+<p>With one end of each in the same strip and the other on ground, a resistor and a capacitor are <b>in
   parallel</b>: the same voltage is across both, and the current that arrives splits between them.</p>
 <ul>
   <li>At first the capacitor is empty and takes most of the current, filling up.</li>
   <li>As it fills, it takes less and less, and more goes through the resistor.</li>
   <li>Once it is full it takes none: all the current goes through the resistor, and the voltage stops changing.</li>
 </ul>
+<figure class="pic"><svg data-pic="c-split"></svg></figure>
 <p>A cell's membrane is this circuit. The ion channels are the resistor, letting charge through; the lipid bilayer
   is the capacitor, holding charge on its two faces. A step of current into a cell charges the membrane exactly as it
   charges your capacitor.</p>
@@ -91,6 +93,7 @@
   <tr><th>Time since the step</th><td>1 τ</td><td>2 τ</td><td>3 τ</td><td>4 τ</td><td>5 τ</td></tr>
   <tr><th>Of the way to V<sub>max</sub></th><td>63%</td><td>86%</td><td>95%</td><td>98%</td><td>99%</td></tr>
 </table>
+<figure class="pic"><svg data-pic="c-tau"></svg></figure>
 <p>That gives two ways to use it: knowing R and C, how long a pulse must be for the capacitor to fill (5 τ is nearly
   all the way); or, measuring when the voltage reaches 63% of V<sub>max</sub>, what τ is, and from it R or C.</p>
 <details class="more"><summary>Where 63% comes from, and what R<sub>s</sub> does to τ</summary>
@@ -129,6 +132,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 (function rc() {

@@ -78,6 +78,7 @@
     moved during the trial, by drift or because the stimulus changed something that lasted. If the difference grows
     over the experiment, the preparation is changing, and every ΔV is measured from a floor that moves.</li>
 </ul>
+<figure class="pic"><svg data-pic="w-hum"></svg></figure>
 
 <h2 id="levels">Levels: wait for the flat part</h2>
 <p>The level a trace settles at is the mean over the part where it has settled, and over nothing else. After a step, a
@@ -101,6 +102,7 @@
   a flat part, the Max sits two to three noise SDs above the level. The longer the window, the further above it goes,
   because more samples give more chances of a big one: of 1,000 samples of noise, the largest is about 3.2 SD above
   their mean.</p>
+<figure class="pic"><svg data-pic="w-max"></svg></figure>
 <ul>
   <li><b>For a level, use the Mean</b> (above), not the Max or Min.</li>
   <li><b>For a real peak,</b> such as a synaptic potential or an action potential, the Max (or Min) is the right
@@ -108,7 +110,7 @@
     (<a href="filtering.html#newt">an analysis channel</a>, <code>lowpass(Vm, 1000)</code>), so that the number is the
     peak rather than a noise spike. Keep the cut-off well above the peak's own speed or it shrinks the peak, and use
     the same filter for every trial and condition.</li>
-  <li><b>Check the direction.</b> A hyperpolarizing step's level is a Min and a depolarizing one's is a Max. A Max
+  <li><b>Check the direction.</b> The peak of a hyperpolarizing response is a Min, and of a depolarizing one a Max. A Max
     over the whole of a hyperpolarizing step picks up the baseline at the step's start instead.</li>
   <li><b>Peak amplitude</b> (<code>amp</code>) measures from the window's first sample, so that one sample's noise is in
     every answer, and a window that starts on an artifact uses the artifact as its zero. For a careful size, subtract a
@@ -210,6 +212,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 /* The cell both figures measure: a membrane of 100 MΩ and τ = 20 ms, a baseline near −65 mV that wanders from

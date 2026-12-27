@@ -31,6 +31,7 @@
   SEM describes how well you know their mean. Quadruple n and the SEM halves. In Newt, the DataPad's
   table, with Rows set to <span class="ui">each group</span>, shows each group's mean with its SD, SEM or 95% confidence interval, and the Groups chart, shown as bars, draws the
   mean with its SEM, its SD or its 95% confidence interval: you choose which.</p>
+<figure class="pic"><svg data-pic="pl-bars"></svg></figure>
 
 <h2 id="question">The question a test asks</h2>
 <p>A statistical test starts by supposing the boring thing is true: <b>the drug does nothing</b>. This is called the
@@ -127,6 +128,7 @@
 <p>With control, low dose and high dose, it's tempting to run a t-test on every pair. Don't. Each test has a 1 in 20
   chance of a false alarm, and the chances add up: with 3 comparisons, there's a 14% chance that at least one is
   "significant" by luck; with 6 comparisons (four groups), 26%.</p>
+<figure class="pic"><svg data-pic="sg-many"></svg></figure>
 <ul>
   <li>First ask one question of all the groups at once, "is there any difference among them?", with an
     <b>analysis of variance (ANOVA)</b>. Its rank-based partner is the <b>Kruskal–Wallis test</b>.</li>
@@ -167,6 +169,7 @@
 <p>Record 200 action potentials from one neuron in control and 200 from another neuron in the drug, and a t-test on
   400 spikes will give a spectacular p value. But you compared one cell with one other cell: n = 1 per group. Any two
   cells differ. The 200 spikes tell you each cell's value very precisely, and nothing about cells in general.</p>
+<figure class="pic"><svg data-pic="sg-n"></svg></figure>
 <ul>
   <li>Average within each cell (or nerve, or animal) first, so each contributes one number.</li>
   <li>Then test those numbers, with n the number of cells.</li>
@@ -188,42 +191,34 @@
 </ul>
 
 <h2 id="newt">Running these tests in Newt</h2>
-<p><b>On a Groups chart.</b> Pick a <span class="ui">Test</span> in its settings. With two groups it runs the
-  test you chose; with three or more, one test of them all at once (one-way ANOVA for a t-test, Kruskal–Wallis for
-  Mann–Whitney U). A bracket over the groups carries p, and the result in words (the statistic, its degrees of
-  freedom, p, each n, and the difference with its 95% confidence interval) is under the setting. The groups are the
-  DataPad's: the sentence over its table says what a group is, each Stimulus of each Series, or each Series
-  (each circuit or condition you named), or every row at once.</p>
-<p>Build the table in the <a href="recipes.html">DataPad</a> with one row per cell or trial, then press
-  <span class="ui">Compare…</span>, just above the table. Nothing is chosen for you: you say what is being
-  compared, and with which test.</p>
+<p>Build the table in the <a href="recipes.html">DataPad</a> with one row per cell or trial, plot a column as a
+  <a href="plots.html#kinds">Groups chart</a>, and pick a <span class="ui">Test</span> in the chart's settings:
+  Welch's t-test, Student's t-test or the Mann–Whitney U test. Nothing is chosen for you: the test starts at
+  <span class="ui">None</span>.</p>
 <table class="ref">
-  <tr><th>Compare</th><th>You choose</th><th>Tests</th></tr>
-  <tr><td>Two groups of rows</td><td>A column, what splits the rows, and the two groups</td>
-    <td>Welch's or Student's t-test, Mann–Whitney U</td></tr>
-  <tr><td>Three or more groups of rows</td><td>A column, what splits the rows, and the groups to tick</td>
-    <td>One-way ANOVA, Kruskal–Wallis</td></tr>
-  <tr><td>Two columns, row by row (paired)</td><td>The two columns: each row is one pair</td>
-    <td>Paired t-test, Wilcoxon signed-rank</td></tr>
-  <tr><td>Two columns, as a trend</td><td>The two columns</td>
-    <td>Pearson's r, Spearman's ρ (<a href="stats-relationships.html">Trends and relationships</a>)</td></tr>
-  <tr><td>Counts of rows in categories</td><td>Two ways of splitting the rows</td>
-    <td>Chi-square, Fisher's exact (2 × 2 only)</td></tr>
+  <tr><th>The chart has</th><th>A t-test runs</th><th>Mann–Whitney U runs</th></tr>
+  <tr><td>Two groups</td><td>The t-test you chose</td><td>Mann–Whitney U</td></tr>
+  <tr><td>Three or more groups</td><td>One-way ANOVA, of them all at once</td><td>Kruskal–Wallis, of them all at once</td></tr>
 </table>
-<p>The result gives each group's n with its mean ± SEM (or its median, for a rank test), the test's statistic and p;
-  <span class="ui">Copy result</span> puts it on the clipboard. It says what was found, not what to make of it.</p>
+<p>A bracket over the groups carries p, and the result in words is under the setting: the test, its statistic (with
+  its degrees of freedom, where it has them) and p; with two groups, each n too, and for a t-test the difference between the means with
+  its 95% confidence interval. It says what was found, not what to make of it. The groups are the DataPad's: the
+  sentence over its table says what a group is, each Stimulus of each Series, or each Series (each circuit or
+  condition you named), or every row at once.</p>
 <ul>
   <li><b>A row is whatever your recipe makes a row.</b> Thirty trials from one cell are thirty rows, and Newt counts
     thirty. Whether that is n = 30 or n = 1 is <a href="#n">your call</a>, not the test's.</li>
   <li><b>ANOVA and Kruskal–Wallis say that some group differs, not which.</b> Newt has no Tukey's or Dunn's test. To
-    follow up, compare the pairs as <span class="ui">Two groups of rows</span> and apply
-    <a href="#many">Bonferroni</a> yourself.</li>
-  <li><b>A rank test on very few values has a smallest possible p.</b> When that matters, Newt writes it under the
-    result (<a href="stats-tests.html">Parametric or non-parametric?</a> has the table).</li>
-  <li><b>Chi-square needs every expected count to be 5 or more.</b> Newt shows the expected counts in brackets and
-    says when one falls short.</li>
+    follow up, <span class="ui">Filter</span> the DataPad's table down to two groups at a time, so the chart tests
+    that pair, and apply <a href="#many">Bonferroni</a> yourself.</li>
+  <li><b>A rank test on very few values has a smallest possible p.</b> Newt doesn't warn you when your n can't reach
+    0.05: check the table in <a href="stats-tests.html">Parametric or non-parametric?</a>.</li>
+  <li><b>Two fitted curves</b> are compared in <span class="path">Single Plot › Fit</span>, under
+    <span class="ui">Compare with</span>: see
+    <a href="stats-relationships.html#curves">Trends and relationships</a>.</li>
 </ul>
-<p>For anything else: <span class="ui">Export ▾ › Copy table</span> (to paste into a spreadsheet) or
+<p>Newt has no paired test, no Spearman's ρ and no test of counts. For those, and for anything else:
+  <span class="ui">Export ▾ › Copy table</span> (to paste into a spreadsheet) or
   <span class="ui">Save as CSV…</span> (for R, Python, JASP or Prism).</p>
 
 <h2 id="which">Which test?</h2>
@@ -274,6 +269,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="stats.js"></script>
 <script>
 'use strict';

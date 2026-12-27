@@ -84,15 +84,16 @@ svg .ring{fill:none;stroke:var(--line);stroke-width:1}
     <p>If the cell fires, find its spikes first in the <span class="ui">Spikes</span> panel. Every spike measurement
       below uses them.</p></li>
   <li><b>Show the response</b>
-    <p>On the Analysis board, <span class="ui">+ Add chart › Response</span>. It shows each channel on one time
+    <p>In Single Plot, open <span class="ui">Quick charts › Response</span>. It shows each channel on one time
       axis, time in trial, from the trial's start. With <span class="ui">Show</span> on the chart set to
-      <span class="ui">Both</span>, each trial is faint and the group's average is bold. Add a
-      <span class="ui">Stimulus</span> chart too: the stimulus has a chart of its own, on the same time axis.</p></li>
+      <span class="ui">Both</span>, each trial is faint and the group's average is bold.
+      <span class="ui">Quick charts › Stimulus</span> opens the stimulus too: it has a chart of its own, on the same
+      time axis.</p></li>
   <li><b>Pick what to average</b>
     <p>Tick the trials in the Trials panel. The Response chart averages each group: here, the 20 pulses. If one trial
       is clearly broken (the electrode slipped, say), untick it.</p></li>
   <li><b>Show the spread</b>
-    <p>In the Trials drawer's <span class="ui">Groups</span> settings, set <span class="ui">Spread</span> to
+    <p>In the Trials panel's <span class="ui">Groups</span> settings, set <span class="ui">Spread</span> to
       <span class="ui">± SD</span> to see how much the responses vary, or <span class="ui">± SEM</span> to see how
       sure the average is. It shades a band around each average.</p></li>
   <li><b>Look at how fast it changes</b>
@@ -194,7 +195,7 @@ rate(C, +0 to +20 ms)</code></pre>
   <li>0.5 ms, then 1 ms: smooth, but the peak falls to a third of its true size. The rise of a spike lasts well
     under a millisecond, and averaging over a millisecond spreads it out.</li>
 </ul>
-<p>The DataPad measures it too: <span class="ui">+ › Measure › Derivative</span> gives the maximum, minimum or
+<p>The DataPad measures it too: <span class="ui">+ Column › Measure › Derivative</span> gives the maximum, minimum or
   mean of dV/dt in a window, with a <span class="ui">Smoothing</span> of its own. Use the same smoothing for every
   trial you compare.</p>
 
@@ -203,6 +204,7 @@ rate(C, +0 to +20 ms)</code></pre>
   happens within a cycle is its <b>phase</b>, in degrees: 0° where the stimulus rises through its middle level,
   90° at its peak, 180° halfway, where it falls through its middle, and 360° at the next rise, which is 0° of the
   next cycle.</p>
+<figure class="pic"><svg data-pic="p-phase"></svg></figure>
 <p>Phase lets you compare cycles that come at different times. A cell that fires near the peak of every cycle of a
   10 Hz sine fires near 90° each time, whether it is the first cycle or the fortieth.</p>
 <p>In the DataPad, a part written in degrees measures part of every cycle of a segment that repeats. Newt measures it
@@ -249,7 +251,7 @@ rate(C, +0 to +20 ms)</code></pre>
     still points somewhere, but it is too short to mean anything.</li>
 </ul>
 <p>The DataPad has no vector strength measurement, but a Python column works it out from each trial's spikes
-  (<span class="ui">+ › Python</span>; it runs once for each row). For a 10 Hz sine in segment C:</p>
+  (<span class="ui">+ Column › Python</span>; it runs once for each row). For a 10 Hz sine in segment C:</p>
 <pre class="code"><code>f = 10                                  # the sine's frequency, Hz
 t = spikes(seg("C"))                    # each spike in C, ms from the trial's start
 t0 = trace("Vm", seg("C")).t[0]         # where C starts, ms
@@ -380,6 +382,7 @@ tmax(Vm, B, 0-360°)</code></pre>
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);

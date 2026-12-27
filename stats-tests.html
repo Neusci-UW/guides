@@ -46,7 +46,7 @@
     spikes, firing rates, response sizes near threshold.</li>
   <li><b>Never bell-shaped:</b> ranks, scores and ratings (a response graded 0 to 3), and counts of yes and no.</li>
 </ul>
-<p>To see your own data's shape in Newt: <span class="ui">Plot… › Histogram</span> on a DataPad column.</p>
+<p>To see your own data's shape in Newt: <span class="ui">Plot › Histogram</span> on a DataPad column.</p>
 
 <h2 id="ranks">What a rank test sees</h2>
 <p>Here are two groups of eight cells. The slider moves just one value, the drug group's largest. Watch both
@@ -116,7 +116,7 @@
     <p>Use the rank-based partner. With small n and a kind of measurement known to be skewed (latencies, intervals),
       choose it without waiting for your own handful of values to prove the skew.</p></li>
   <li><b>Decide before you see the p values</b>
-    <p>Running both and reporting whichever is "significant" doubles your chances of being fooled. Pick the test from
+    <p>Running both and reporting whichever is "significant" raises your chances of being fooled. Pick the test from
       the kind of data and the plot, then run that one.</p></li>
 </ol>
 <details class="more"><summary>A third way for skewed data: take logs</summary>
@@ -124,6 +124,7 @@
     logarithm, because what varies is their <i>ratio</i>, not their difference. Then a t-test on the logs is valid and
     sensitive, and the result reads as "the drug multiplied the latency by 1.4". In the DataPad, a formula column
     <code>= log10(Latency)</code> does it.</p>
+  <figure class="pic"><svg data-pic="st-logs"></svg></figure>
 </details>
 <details class="more"><summary>Why large samples rescue the t-test</summary>
   <p>The t-test compares <i>means</i>, and the mean of many values follows a bell curve even when the values
@@ -162,6 +163,7 @@
     labels on the three largest values, and one puts them on the three smallest. If the drug did nothing, a result
     that extreme, in either direction, happens 2 times in 20: p = 0.10. It's the
     <a href="stats-groups.html#question">shuffle test</a> again, done on ranks.</p>
+  <figure class="pic"><svg data-pic="st-floor"></svg></figure>
 </details>
 
 <h2 id="misread">Common mistakes</h2>
@@ -211,6 +213,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="stats.js"></script>
 <script>
 'use strict';

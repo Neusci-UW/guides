@@ -18,7 +18,7 @@
 
 <h2 id="scatter">Start with a scatter plot</h2>
 <p>Put what you set, or what you think is the cause, on the x axis, and the response on the y axis, one point for
-  each independent measurement. In Newt that's <span class="ui">Plot… › Scatter (Y against X)</span> on the
+  each independent measurement. In Newt that's <span class="ui">Plot › Scatter (Y against X)</span> on the
   <a href="plots.html">DataPad</a>. Before calculating anything, look:</p>
 <ul>
   <li>Is there a trend at all?</li>
@@ -71,14 +71,15 @@
 </table>
 <p>The fit also gives the slope's <b>standard error</b>: how well the data pin it down. And it tests the slope
   against 0 ("no trend"): for a straight line that p is the same one Pearson's r gets. In Newt:
-  <span class="path">Single Plot › Fit</span>, <span class="ui">Polynomial</span> of degree 1, shows the slope and
-  intercept ± their standard errors, and r. For r or Spearman's ρ with its p:
-  <span class="ui">Compare…</span> in the DataPad, <span class="ui">Two columns, as a trend</span>.</p>
+  <span class="path">Single Plot › Fit</span>, <span class="ui">Linear</span>, shows the slope and
+  intercept ± their standard errors, each one's p, and r. Newt has no Spearman's ρ: for that,
+  <span class="ui">Export ▾ › Copy table</span> from the DataPad and work it out in a spreadsheet, R or Python.</p>
 <details class="more"><summary>How the line is chosen</summary>
   <p>For any line, each point misses it by some vertical distance, its <b>residual</b>. The line of best fit is the
     one that makes the sum of the squared residuals as small as possible ("least squares"). Squaring means one point
     far from the line counts for much more than several near it, which is why a single odd point can drag the line
     toward itself.</p>
+  <figure class="pic"><svg data-pic="sr-resid"></svg></figure>
 </details>
 
 <h2 id="which">Correlation or regression?</h2>
@@ -124,6 +125,7 @@
     cell and work with the three slopes. See <a href="stats-groups.html#n">what counts as n</a>.</li>
   <li><b>Going past your data.</b> A line fitted from 0 to 1 nA says nothing about 5 nA.</li>
 </ul>
+<figure class="pic"><svg data-pic="sr-fooled"></svg></figure>
 
 <h2 id="groups">Comparing a trend between groups</h2>
 <p>Often the real question mixes both kinds: does a drug change the input resistance? That's a trend (voltage against
@@ -207,6 +209,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script src="stats.js"></script>
 <script>
 'use strict';

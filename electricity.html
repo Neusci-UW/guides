@@ -25,14 +25,20 @@
 <p class="note">Charge is never made or lost along the way. Whatever current flows into a junction of wires flows
   out of it again, split between the paths. This one rule decides everything under <a href="#parallel">In
   parallel</a>.</p>
+<p>A cell's membrane is where this matters most. Current sent into a cell has two ways across the membrane, side by
+  side: through the ion channels, which act as a resistor (R<sub>m</sub>), and onto the lipid bilayer, which acts as a
+  <a href="#capacitor">capacitor</a> (C<sub>m</sub>). The two shares, I<sub>R</sub> and I<sub>C</sub>, always add up
+  to the current that arrived, and the same current leaves on the extracellular side.</p>
+<figure class="pic"><svg data-pic="e-junction"></svg><figcaption>A moment after a step of current begins. The split changes as the capacitor fills; the sum never does.</figcaption></figure>
 
 <h2 id="voltage">Voltage</h2>
 <p><b>Voltage</b> is the push that drives a current: the energy each coulomb of charge gains or loses going from one
   point to another. It is counted in <b>volts</b> (V). A voltage is always <em>between</em> two points; a single point
   has no voltage of its own.</p>
 <p>So every voltage needs a reference. In a circuit that is <b>ground</b>, the point called 0 V. In a cell it is the
-  extracellular fluid: the membrane potential, about −70 mV at rest, is the intracellular voltage measured from the
+  extracellular fluid: the membrane potential, about −70 mV at rest, is the voltage of the intracellular side relative to the
   extracellular side.</p>
+<figure class="pic"><svg data-pic="e-voltage"></svg></figure>
 <details class="more"><summary>A picture that helps: water in pipes</summary>
   <p>Voltage is like the pressure difference between two ends of a pipe, current like the flow of water, and
     resistance like how narrow the pipe is. More pressure, more flow; a narrower pipe, less flow. The picture holds for
@@ -47,6 +53,7 @@
 <p style="font-size:18px;margin:6px 0 12px 18px">V = I R</p>
 <p>Know any two and you have the third: I = V / R, R = V / I. Twice the voltage across the same resistor sends twice
   the current; twice the resistance at the same voltage lets half as much through.</p>
+<figure class="pic"><svg data-pic="e-ohm"></svg></figure>
 <p>Sometimes the opposite is handier: how <em>easily</em> a part lets current through. That is its
   <b>conductance</b>, G = 1 / R, counted in <b>siemens</b> (S). Ohm's law becomes I = G V. Physiologists talk about
   ion channels this way: each open channel adds a little conductance to the membrane.</p>
@@ -142,6 +149,7 @@
 <p>The lipid bilayer is a capacitor: two salty fluids, which conduct, with a 5 nm insulating sheet of lipid between
   them. Every square centimetre of membrane is about 1 µF. To change a membrane potential, charge must first be
   moved onto or off the membrane, and that takes time.</p>
+<figure class="pic"><svg data-pic="e-cap"></svg></figure>
 <details class="more"><summary>How little charge a membrane potential takes</summary>
   <p>A cell 30 µm across has about 3 × 10<sup>−5</sup> cm<sup>2</sup> of membrane, so about 30 pF. Moving it by
     100 mV takes Q = C V = 30 pF × 0.1 V = 3 pC, about 2 × 10<sup>7</sup> ions. The cell holds around 10<sup>12</sup>
@@ -178,6 +186,7 @@
   V = I R. It rises on a curve, not a step.</p>
 <p>How fast is set by the <b>time constant</b>, τ = R C, in seconds with R in Ω and C in F. After one τ the voltage
   is 63% of the way to its final level; after five, 99%. A bigger resistor or a bigger capacitor, and it is slower.</p>
+<figure class="pic"><svg data-pic="e-rc"></svg></figure>
 <p>That is a neuron's membrane: channels as the resistor, bilayer as the capacitor. It is why a cell's voltage lags
   behind a step of current, and why a brief input is smoothed out. The figure, and how to measure τ from a
   recording, are in <a href="circuits.html#charging">Circuits on the breadboard</a>.</p>
@@ -205,6 +214,7 @@
 </div>
 <script src="quiz.js"></script>
 <script src="guide.js"></script>
+<script src="pics.js"></script>
 <script>
 'use strict';
 (function combo() {
