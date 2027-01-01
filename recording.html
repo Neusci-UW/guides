@@ -50,6 +50,10 @@
     <p>If an input records the stimulator's output (a wire from the output to an input), tick its
       <span class="ui">⚡ Stimulus</span>. Newt then knows exactly when each stimulus happened, and sorts the trials
       into groups by stimulus. Only one channel can be the stimulus channel.</p>
+    <p>Set the channel's <span class="ui">Unit</span> here too, and Newt shows that unit everywhere. For a voltage
+      (mV, µV), type the amplifier's <span class="ui">Gain</span>: 1 with no amplifier. For anything else, such as pA,
+      <span class="ui">Per volt</span> is how many of that unit one volt at the input stands for. An amplifier that
+      gives 2 V per nA makes 0.5 nA per volt.</p>
     <p><span class="ui">Save channel setup…</span> keeps the channels in a file, to start from next time.</p></li>
   <li><b>Pick a sampling rate</b>
     <p>In the bar under the channels, choose a <span class="ui">Sampling rate</span>, or type one and press
@@ -68,7 +72,9 @@
   <li><b>Write comments as you go</b>
     <p>While recording, press <kbd>C</kbd>, type, and press <kbd>Enter</kbd>: the comment is saved at that moment in
       the trial ("added TTX", "electrode moved"). <span class="ui">Comments</span> at the bottom lists them;
-      click one to jump there.</p></li>
+      click one to jump there.</p>
+    <p>You can fix them afterwards. With a recorded trial showing, double-click a trace to add a comment at that
+      moment. In the Comments list, click a comment's words to change them, or right-click it to delete it.</p></li>
   <li><b>Save the session</b>
     <p><span class="path">File › Save</span> (<kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd>) puts everything in one
       <code>.newt</code> file: the trials, comments, DataPad, plots and stimulus settings. Newt writes each trial to
@@ -130,10 +136,102 @@
     <kbd>↑</kbd> <kbd>↓</kbd>) to show it; <kbd>Shift</kbd> <kbd>↑</kbd> <kbd>↓</kbd> picks several to overlay.
     <span class="ui">Start</span> goes back to live and starts; the top entry of the list goes back without starting.</li>
   <li><span class="ui">ƒ Analysis channels</span> adds a channel calculated from the others: a filter
-    (<code>bandpass(Nerve, 300, 3000)</code>), smoothing, RMS, a derivative, arithmetic (<code>Ch1 - Ch2</code>), or a
-    rate meter. Recordings never change; the calculation is redone when shown.
+    (<code>bandpass(Nerve, 300, 3000)</code>), smoothing, RMS, a derivative or integral, arithmetic
+    (<code>Ch1 - Ch2</code>), or an envelope (the size of a burst, its ups and downs smoothed into one outline). For a
+    signal that repeats, it can also show its rate, period, height in each cycle, or a running count of events.
+    Recordings never change; the calculation is redone when shown.
     <a href="filtering.html">Filtering</a> says when to filter here and when on the amplifier.</li>
   <li>The overlay tool beside the zoom box draws the channels in one plot, each scaled to fill it.</li>
+</ul>
+
+<h2 id="groups">Groups of trials</h2>
+<p>Newt puts trials with the same stimulus in one <b>group</b>, and the DataPad and the charts use those groups. At
+  the top of the Trials panel, <span class="ui">Organize by</span> › <span class="ui">Start time</span> lists the trials
+  in the order you recorded them instead.</p>
+<p>When a group isn't what you want, change it by hand:</p>
+<table class="ref">
+  <tr><th>To</th><th>Do this</th></tr>
+  <tr><td>Rename a group</td><td>Double-click its name.</td></tr>
+  <tr><td>Change its color</td><td>Right-click it › <span class="ui">Color…</span></td></tr>
+  <tr><td>Move a trial</td><td>Right-click the trial › <span class="ui">Move to group</span>, and pick a group or
+    <span class="ui">New group…</span> <span class="ui">Back to its stimulus group</span> undoes it.</td></tr>
+  <tr><td>Merge groups</td><td>On Analysis, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click the groups, then
+    <span class="ui">Merge groups</span>. <span class="ui">Unmerge</span> puts them back.</td></tr>
+  <tr><td>Start over</td><td>On Analysis, <span class="ui">Reset groups</span> in the Groups panel. It forgets every name
+    and move, and groups the trials by stimulus again.</td></tr>
+  <tr><td>Delete trials</td><td>Right-click › <span class="ui">Delete trial…</span> They go to the computer's Trash, where
+    you can get them back.</td></tr>
+</table>
+<div class="note"><p>A group is a claim that its trials got the same stimulus. Merge two only if you would call them the
+  same in your methods.</p></div>
+
+<h2 id="cutting">Cutting one long trial into many</h2>
+<p>The DataPad wants one trial per stimulus. When Newt sends several stimuli in one trial, it cuts the trial by itself as
+  Record stops. You cut one by hand when another stimulator sent the stimuli, or when you want the cuts somewhere
+  else. Right-click the trial in the Trials list:</p>
+<ul>
+  <li><span class="ui">Cut where the stimulus goes back to 0…</span> works on any trial with a
+    <span class="ui">Stimulus channel</span>, picked at the top of the Trials panel.</li>
+  <li><span class="ui">Cut into a trial per stimulus</span> shows only if Newt sent several stimuli in the trial and it
+    is still whole.</li>
+</ul>
+<p>The first opens a window that draws the cuts on your traces as you change three settings:</p>
+<table class="ref">
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>A stimulus ends when it's back to 0 for</td><td>Short: each pulse of a train becomes its own trial. Long: the
+    whole train stays one trial.</td></tr>
+  <tr><td>Back to 0 means within</td><td>How close to 0 counts as 0. Raise it if noise on the stimulus channel hides the
+    ends.</td></tr>
+  <tr><td>Start each trial before its stimulus by</td><td>How much baseline each new trial begins with.</td></tr>
+</table>
+<p>Check the list of new trials, then press <span class="ui">Cut</span>. The original isn't deleted, only hidden: tick it
+  on Analysis to bring it back.</p>
+
+<h2 id="display">Changing how traces are drawn</h2>
+<p>None of this changes what is recorded.</p>
+<ul>
+  <li><b>One channel's height.</b> The <span class="ui">Scale</span> buttons on its strip zoom its voltage axis out, in,
+    or to fit the data. For exact limits, right-click the plot and type <span class="ui">Max</span> and
+    <span class="ui">Min</span>. <span class="ui">Line</span>, in the same menu, sets how thick the trace is.</li>
+  <li><b>Every channel's height.</b> With <span class="path">Setup › Display › Auto-scale voltage</span> on, each axis keeps
+    refitting to its trace. Turn it off to compare sizes by eye, or a small response will look as tall as a big
+    one.</li>
+  <li><b>Color.</b> Click the color on the channel's strip.</li>
+  <li><b>Overlaid channels.</b> <span class="path">Setup › Display › Overlaid channels on separate axes</span> gives each
+    channel its own axis, in its color. Turn it off to put them all on one shared axis.</li>
+  <li><b>Zoomed-out traces.</b> A long stretch has far more samples than the screen has dots, so each dot stands for many
+    samples. <span class="path">Setup › Display › Zoomed-out traces</span> picks how:
+    <ul>
+      <li><span class="ui">Min and max</span> draws the lowest and the highest, so spikes stay visible.</li>
+      <li><span class="ui">Average</span> is smoother, but spikes shrink or vanish until you zoom in.</li>
+    </ul></li>
+</ul>
+
+<h2 id="media">Video and sound</h2>
+<h3>A camera</h3>
+<ol class="steps">
+  <li><b>Open the panel</b>
+    <p><span class="path">Setup › Audio/Video › Camera panel</span>. The first time on a Mac, allow the camera when
+      asked.</p></li>
+  <li><b>Pick the camera</b>
+    <p>If yours isn't listed, plug it in and press the refresh button beside the list. An AmScope MU-series microscope
+      camera needs AmScope's own program, AmLite, installed. Close AmLite before using the camera in Newt.</p></li>
+  <li><b>Record</b>
+    <p>With <span class="ui">Record video with each trial</span> ticked, every trial you record gets its own video.</p></li>
+  <li><b>Watch it with the traces</b>
+    <p>Click the trial in the Trials list, then click anywhere on a trace: the panel shows the video at that moment. If
+      the two are out of step, change <span class="ui">Video offset</span>.</p></li>
+</ol>
+<div class="note"><p>Video and traces line up to within about 50 ms. That is close enough to see which movement went with
+  which burst, but not to time a reflex. Measure times on the traces.</p></div>
+<h3>Listening</h3>
+<p>Spikes are easy to hear: each is a click, and faster firing is a faster crackle.</p>
+<ul>
+  <li><b>Live:</b> pick a channel in <span class="path">Setup › Audio/Video › Listen to</span>.
+    <span class="ui">Off</span> stops it.</li>
+  <li><b>A recorded trial:</b> press <kbd>Space</kbd> to play the part that shows on screen, with its video if it has one.
+    <kbd>Space</kbd> again stops it.</li>
+  <li><b>Where it plays:</b> <span class="path">Setup › Audio/Video › Output device</span>.</li>
 </ul>
 
 <h2 id="problems">When something looks wrong</h2>
@@ -149,6 +247,9 @@
   <tr><td>No trials in the list</td><td>Record was off: Start alone saves nothing.</td></tr>
   <tr><td>Trials aren't grouped by stimulus</td><td>No channel has <span class="ui">⚡ Stimulus</span> ticked, or its
     input isn't wired to the stimulator's output.</td></tr>
+  <tr><td>One long trial holds many stimuli</td><td><a href="#cutting">Cut it</a> into a trial per stimulus.</td></tr>
+  <tr><td>Spikes vanish when you zoom out</td><td>Zoomed-out traces is set to Average. Pick
+    <a href="#display">Min and max</a>.</td></tr>
   <tr><td>The rate is refused</td><td>The USB-6003 reads 100,000 samples per second in all, shared by the channels:
     5 channels can have 20,000 each. Turn off channels you don't need.</td></tr>
 </table>
