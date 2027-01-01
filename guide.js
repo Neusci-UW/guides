@@ -32,7 +32,8 @@ const GUIDES = [              // the same steps as index.html's cards
   const side = document.querySelector('.gside');
   if (!side) return;
   const here = location.pathname.split('/').pop() || 'index.html';
-  const html = ['<a class="brand" href="index.html">Newt guides</a>'];
+  const html = ['<a class="brand" href="index.html">Newt guides</a>',
+    `<a class="g" href="manual.html"${here === 'manual.html' ? ' aria-current="page"' : ''}>The Newt manual</a>`];
   for (const [title, pages] of GUIDES) {
     html.push(`<h3>${title}</h3>`);
     for (const [file, name] of pages)
@@ -57,7 +58,7 @@ const GUIDES = [              // the same steps as index.html's cards
     words.append(h1);
     if (lede && lede.classList.contains('lede')) words.append(lede);
     head.append(words);
-    head.insertAdjacentHTML('beforeend', `<span class="gthumb" data-draw="${here.replace('.html', '')}"></span>`);
+    if (here !== 'manual.html') head.insertAdjacentHTML('beforeend', `<span class="gthumb" data-draw="${here.replace('.html', '')}"></span>`);
     let sec = null;
     for (const n of [...main.children]) {
       if (n.tagName === 'H2') { sec = document.createElement('section'); sec.className = 'gsec'; n.before(sec); }

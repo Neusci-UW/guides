@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Newt manual</title>
+<link rel="stylesheet" href="newt.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="gwrap">
+<aside class="gside"></aside>
+<main class="gmain">
+<h1>The Newt manual</h1>
+<p class="lede">Everything in Newt, page by page: what each control does and where it is. The guides teach how to use
+  them in an experiment, and each section here links to its guide.</p>
+<p class="manual"><a href="https://neusci-uw.github.io/guides/newt-manual.pdf" download>Download as a PDF</a>, with every guide
+  included.</p>
+
+<h2 id="start">Starting Newt</h2>
+<h3>Signing in</h3>
+<p>Type your UW NetID, the part of your UW email before @uw.edu. Your quests, layouts and windows are kept under it. You
+  stay signed in until you pick <span class="ui">Log Out</span>. As a guest, nothing of yours is kept.</p>
+<p>If you have recorded here before, Newt asks whether to <span class="ui">Load previous session</span> or
+  <span class="ui">Start new session</span>.</p>
+<p>Your picture, at the top right, opens your own menu:</p>
+<table class="ref">
+  <tr><th>Item</th><th>What it does</th></tr>
+  <tr><td>Quests &amp; Rewards…</td><td>What you have finished, and what you can win.</td></tr>
+  <tr><td>Edit My Card…</td><td>Change your picture and its color.</td></tr>
+  <tr><td>Join a Class…</td><td>Type the code from your instructor, or open their link, to go on the class list.</td></tr>
+  <tr><td>Switch User…</td><td>Let someone else sign in.</td></tr>
+  <tr><td>Log Out</td><td>Sign out. Do this on a shared computer.</td></tr>
+</table>
+
+<h3>Finding your way</h3>
+<table class="ref">
+  <tr><th>Tabs</th><th>What they are for</th></tr>
+  <tr><td>Guide</td><td>The getting started quests and every guide. A guide opens beside your work.</td></tr>
+  <tr><td>Acquisition</td><td>Record a signal (<a href="#record">Record</a>) and send a stimulus
+    (<a href="#simple">Simple</a> and <a href="#complex">Complex Stimulus</a>).</td></tr>
+  <tr><td>Analysis</td><td>Measure your trials (<a href="#datapad">DataPad</a>), plot them
+    (<a href="#single">Single Plot</a>) and lay out figures (<a href="#canvas">Figure Canvas</a>).</td></tr>
+  <tr><td>Data Simulation</td><td>Practice with no animal and no rig: <a href="#breadboard">Breadboard</a>,
+    <a href="#bristle">Bristle</a> and <a href="#network">Neural network</a>.</td></tr>
+  <tr><td>Labs, Lessons</td><td>Your course's lab handouts and interactive lessons.</td></tr>
+</table>
+<p>You may not see all of these. Your instructor chooses what shows.</p>
+<ul>
+  <li><b>Undo.</b> <span class="path">Edit › Undo</span> takes back the last change. Acquisition, Analysis and Data Simulation
+    each keep their own history, so undoing a plot never undoes a channel.</li>
+  <li><b>Light and dark.</b> The sun or moon at the top right switches between them. Exported figures don't change.</li>
+  <li><b>The bell.</b> A number on it means something is unread, such as an answer to your question. Click it for the list.
+    <span class="ui">Mark all read</span> clears the number.</li>
+  <li><b>What's new.</b> This opens when your instructor has shown you something since you last looked.</li>
+  <li><b>Right-click anywhere.</b> <span class="ui">Ask a question here…</span> asks the instructors; other students can read
+    it. <span class="ui">Leave a suggestion here…</span> tells your instructor about a problem or an idea, with a picture of the
+    window. On a chart, <span class="ui">Show the Code…</span> shows the arithmetic that made it.</li>
+</ul>
+
+<h3 id="keys">Keys</h3>
+<p>On a Mac, use <kbd>⌘</kbd> where this says <kbd>Ctrl</kbd>.</p>
+<table class="ref">
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Stops any stimulus, from any tab, and sets the outputs to 0 V.</td></tr>
+  <tr><td><kbd>C</kbd></td><td>Types a comment while a trial records.</td></tr>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Goes to the trial before or after. With <kbd>Shift</kbd>, adds it to the ones
+    showing.</td></tr>
+  <tr><td><kbd>Space</kbd></td><td>On Record, plays the recorded trial as sound. In the Trials list on Analysis, ticks or
+    unticks what is highlighted.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>F</kbd></td><td>Sends the stimulus once.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td><td>New session, open, save. Add
+    <kbd>Shift</kbd> to <kbd>S</kbd> to save as another file.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>E</kbd></td><td>Exports the trials.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td><td>Undo.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>?</kbd></td><td>Opens the list of guides.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>K</kbd></td><td>Goes back to your current quest.</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd></td><td>Opens Quests &amp; Rewards.</td></tr>
+</table>
+
+<h2 id="files">Your files</h2>
+<p>Newt writes each trial to the computer as it records, before you save anything. A crash loses at most the last couple of
+  seconds.</p>
+<table class="ref">
+  <tr><th>In the File menu</th><th>What it does</th></tr>
+  <tr><td>New</td><td>Starts an empty session. It asks first if the one you have isn't saved.</td></tr>
+  <tr><td>Open…</td><td>Opens a <code>.newt</code> file, with everything as you left it. Older <code>.argus</code> files open too.</td></tr>
+  <tr><td>Open .mat File…</td><td>Opens a LabChart or MATLAB export. The file itself is never changed.</td></tr>
+  <tr><td>Append…</td><td>Adds new trials to a session folder you recorded earlier. The channel names, inputs, units,
+    sampling rate and wiring must all match, or Newt tells you what differs.</td></tr>
+  <tr><td>Save, Save As…</td><td>Puts the whole session in one <code>.newt</code> file: trials, comments, groups, DataPad, plots,
+    figures and stimulus settings.</td></tr>
+  <tr><td>Save Session Folder As…</td><td>Keeps the trials as a folder with a file for each. This is the kind Append opens.</td></tr>
+  <tr><td>Export…</td><td><code>.mat</code> for LabChart or MATLAB, or <code>.nc</code> for Python. The <code>.nc</code> file holds
+    every trial in one labeled array, which xarray opens.</td></tr>
+  <tr><td>Recent Sessions</td><td>The sessions you opened last.</td></tr>
+</table>
+<div class="note"><p><b>After a crash, or if you chose Don't Save:</b> your trials are still on the computer. Open Newt and
+  choose <span class="ui">Load previous session</span>, then save it.</p></div>
+
+<h2 id="record">Record</h2>
+<p>The <a href="recording.html">Recording guide</a> covers this page in full, with a tutorial. In short:</p>
+<table class="ref">
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Start, Stop</td><td>Draws the inputs live. Saves nothing by itself.</td></tr>
+  <tr><td>Record: On / Off</td><td>While on, what Start reads is saved as a trial.</td></tr>
+  <tr><td>Switch to simulated cells</td><td>Records the Data Simulation tabs in place of the real input. The same button
+    switches back to live recording, with your channels as they were.</td></tr>
+  <tr><td>Organize by</td><td>Groups the trials by stimulus, or lists them by start time. See
+    <a href="recording.html#groups">Groups of trials</a>.</td></tr>
+  <tr><td>Stimulus channel</td><td>The channel that recorded the stimulus. You can set it after recording too.</td></tr>
+  <tr><td>Series name</td><td>The cell, circuit or condition you are recording. Change it when you move to a new one: the
+    DataPad keeps each series apart.</td></tr>
+  <tr><td>None · Simple · Complex</td><td>Which stimulator Start sends, shown under the Trials list.</td></tr>
+  <tr><td>Sampling rate</td><td>Samples per second, for each channel. See <a href="sampling.html">Choosing a sampling
+    rate</a>.</td></tr>
+</table>
+<p>In the Setup menu, <span class="ui">Input wiring</span> and <span class="ui">Input device</span> set what is recorded, and
+  <a href="recording.html#display">Display</a> and <a href="recording.html#media">Audio/Video</a> set what you see and
+  hear.</p>
+
+<h3 id="calc">Analysis channels</h3>
+<p><span class="ui">ƒ Analysis channels</span> › <span class="ui">Add analysis channel…</span> makes a channel from another
+  one. It can use other analysis channels too. The recording itself never changes.</p>
+<table class="ref">
+  <tr><th>Calculation</th><th>What you get</th><th>You set</th></tr>
+  <tr><td>Low-pass, High-pass</td><td>Only what is slower, or faster, than the cut-off</td><td>Cut-off (Hz)</td></tr>
+  <tr><td>Band-pass, Band-stop</td><td>Only what is between two frequencies, or everything but</td><td>Low and high (Hz)</td></tr>
+  <tr><td>Notch</td><td>The signal without mains hum</td><td>60 Hz in the US, 50 Hz in Europe</td></tr>
+  <tr><td>Smoothing</td><td>Each point averaged with its neighbors</td><td>Window (ms)</td></tr>
+  <tr><td>RMS</td><td>The size of the signal over a moving window</td><td>Window (ms)</td></tr>
+  <tr><td>Envelope</td><td>The outline of a burst: made positive, then smoothed</td><td>Window (ms)</td></tr>
+  <tr><td>Absolute value</td><td>Every dip flipped up</td><td></td></tr>
+  <tr><td>First, Second derivative</td><td>How fast the signal changes, and how fast that changes</td><td></td></tr>
+  <tr><td>Integral</td><td>The running area under the signal</td><td></td></tr>
+  <tr><td>Scale and offset</td><td>The signal multiplied, then shifted</td><td>Multiply by, Then add</td></tr>
+  <tr><td>With another channel</td><td>Two channels added, subtracted, multiplied or divided</td><td>Operation, Other channel</td></tr>
+  <tr><td>Rate meter</td><td>Events per minute, such as heart rate, or per second</td><td>Level, Direction, Dead time</td></tr>
+  <tr><td>Period</td><td>The time between one event and the next</td><td>Level, Direction, Dead time</td></tr>
+  <tr><td>Cyclic height</td><td>The highest minus the lowest point of each cycle</td><td>Level, Direction, Dead time</td></tr>
+  <tr><td>Event count</td><td>How many events so far</td><td>Level, Direction, Dead time</td></tr>
+  <tr><td>Custom formula</td><td>Anything you can write, such as <code>bandpass(Ch1, 300, 3000)</code></td><td>Formula</td></tr>
+</table>
+<p>The last few count <b>events</b>. An event is each time the signal crosses <span class="ui">Level</span>, going the way
+  <span class="ui">Direction</span> says. If one beat counts twice, noise is crossing the level again: raise
+  <span class="ui">Dead time</span>, which ignores crossings that come too soon after an event.</p>
+
+<h2 id="simple">Simple Stimulus</h2>
+<p>A stimulator box on screen. Pick a shape on the left, set its numbers on the picture, and press
+  <span class="ui">Stimulate</span>.</p>
+<table class="ref">
+  <tr><th>Setting</th><th>What it is</th></tr>
+  <tr><td>Amplitude</td><td>How big the stimulus is.</td></tr>
+  <tr><td>Width</td><td>How long each pulse lasts.</td></tr>
+  <tr><td>Interval</td><td>Pulse pair: the time between the two pulses.</td></tr>
+  <tr><td>Rate, Pulses</td><td>Train: how many pulses a second, and how many in all.</td></tr>
+  <tr><td>Frequency, Duration</td><td>Sine and triangle: cycles a second, and how long the wave lasts.</td></tr>
+  <tr><td>Offset</td><td>A steady level the whole stimulus sits on.</td></tr>
+  <tr><td>Pre/Post stim</td><td>How much is saved before the stimulus, and the same again after it.</td></tr>
+  <tr><td>Custom stimulus name</td><td>Names its groups. A 5 V step named Big becomes Big 5 V.</td></tr>
+  <tr><td>Start repeating</td><td>Sends it every few seconds, a set number of times. 0 means until you press Stop.</td></tr>
+  <tr><td>Save as preset…</td><td>Keeps these settings under a name. Click a preset to load it.</td></tr>
+</table>
+<p>See <a href="recording.html#stimulating">Stimulating</a>, in the Recording guide, for how each stimulus is saved.</p>
+
+<h2 id="complex">Complex Stimulus</h2>
+<p>A stimulus built from segments in a row, which can change from one trial to the next. Use it for a family of steps, or
+  for any shape Simple Stimulus doesn't have.</p>
+<h3 id="segments">The segments</h3>
+<p><span class="ui">+ Add segment</span> adds one after the segment you picked. Click a segment on the picture to change it,
+  move it earlier or later, or remove it. Every kind but Custom has a duration.</p>
+<table class="ref">
+  <tr><th>Segment</th><th>What it sends</th><th>Its settings</th></tr>
+  <tr><td>Baseline</td><td>0 V for a while</td><td></td></tr>
+  <tr><td>Step</td><td>A steady level</td><td>Level</td></tr>
+  <tr><td>Pulse</td><td>One short pulse</td><td>Height, Width</td></tr>
+  <tr><td>Train</td><td>Pulses at a steady rate</td><td>Height, Width, Pulses, and Interval from one pulse's start to the
+    next's</td></tr>
+  <tr><td>Ramp</td><td>A straight line between two levels</td><td>From, To</td></tr>
+  <tr><td>Sine, Triangle</td><td>A wave that swings up and down by the amplitude</td><td>Amplitude, Frequency</td></tr>
+  <tr><td>Square</td><td>On for the first half of each cycle, then 0</td><td>Level, Frequency</td></tr>
+  <tr><td>Chirp</td><td>A sine wave that sweeps from one frequency to another</td><td>Start and end frequency, start and end
+    amplitude</td></tr>
+  <tr><td>Noise</td><td>Random values around 0</td><td>SD: how widely they vary</td></tr>
+  <tr><td>Exponential</td><td>A jump, then a decay</td><td>Jump, and τ: how fast it decays</td></tr>
+  <tr><td>Alpha</td><td>A quick rise and a slow fall, like a synaptic current</td><td>Peak, and when the peak comes</td></tr>
+  <tr><td>Custom</td><td>Your own shape</td><td>Points you type, or a file</td></tr>
+</table>
+<ul>
+  <li><b>Offset</b> shifts any segment up or down by a steady amount.</li>
+  <li><b>Biphasic</b>, on a pulse or train, makes each pulse go up and then down by as much. No net charge is left behind,
+    which is kinder to tissue and electrodes.</li>
+  <li><b>Custom points</b> are a time and a level each, joined by lines or steps.</li>
+  <li><b>From file…</b> reads a waveform from a <code>.csv</code> or <code>.txt</code> file: one column of volts, or two columns,
+    time in seconds and volts. <span class="ui">Scale</span> multiplies it.</li>
+</ul>
+<h3 id="trials">How the trials differ</h3>
+<p>The dashed box beside a level or a duration says how it changes: <code>+0.5</code> adds 0.5 each trial, and
+  <code>0.5, 1, 2</code> gives each trial its own value. The slider under the picture picks the trial shown in bold.</p>
+<table class="ref">
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>How many</td><td>How many different stimuli there are.</td></tr>
+  <tr><td>Repeat each</td><td>How many times each one is sent.</td></tr>
+  <tr><td>Order</td><td><b>Blocked</b>: every repeat of one, then the next. <b>Interleaved</b>: each one once, then all again.
+    <b>Random</b>: like interleaved, but shuffled each time.</td></tr>
+  <tr><td>Between</td><td>The rest from the end of one stimulus to the start of the next.</td></tr>
+  <tr><td>+ Also step a setting</td><td>Sends every trial at each value of a second setting. Five levels at four widths makes
+    20 stimuli. Give the values as a range or a list.</td></tr>
+</table>
+<div class="note"><p>A preparation changes over an hour. In blocked order, the last stimulus always meets the most tired cell, so
+  a slow decline can look like an effect of the stimulus. Interleaved or random order spreads the decline evenly.</p></div>
+<h3>Sending it</h3>
+<p><span class="ui">Run</span> sends them all. <span class="ui">Pause</span> holds the next one, and <span class="ui">Stop</span>
+  ends the run and keeps what was sent. <span class="ui">Send trial 1 once</span> tries out the one on the picture. Save and
+  Load keep the whole protocol in a file.</p>
+<h3 id="output">The output</h3>
+<p>Click <span class="ui">change…</span> beside Output to choose which output sends the stimulus and which input records
+  it.</p>
+<ul>
+  <li><b>Record on.</b> Wire the output to a spare input and pick that input. Newt then sees exactly when each stimulus
+    happened.</li>
+  <li><b>+ Second output.</b> Sends another stimulus on the other output at the same time, such as a light with a shock. Both run
+    from one clock.</li>
+  <li><b>The limit.</b> The output can't go past ±10 V, and your rig may be set lower. If a stimulus is refused, lower its
+    amplitude or ask your instructor.</li>
+</ul>
+
+<h2 id="units">Stimulus units</h2>
+<p>Newt sends volts, but your stimulator or actuator turns them into something else. <span class="path">Setup › Stimulus
+  units…</span> shows and types the stimulus in those units.</p>
+<ol class="steps">
+  <li><b>Turn it on</b><p>Tick <span class="ui">Convert the stimulus to other units</span>.</p></li>
+  <li><b>Write the formula</b><p><b>V</b> is the output in volts. An actuator that moves 10 µm per volt is
+    <code>V * 10</code> in µm. A current through a large series resistor is <code>V / R</code>, by Ohm's law.</p></li>
+  <li><b>Add what it needs</b><p><span class="ui">+ Add custom variable</span> makes a value of your own, such as R.
+    <span class="ui">Import from breadboard</span> takes R from your Input voltage's series resistance.</p></li>
+  <li><b>Check the last line</b><p>It says what 1 V and 10 V become. Make sure that is what your equipment does.</p></li>
+</ol>
+
+<h2 id="panels">Analysis: the side panels</h2>
+<p>Four panels at the left choose what every table and chart uses. The button at the top hides them to make room.</p>
+<h3>Trials</h3>
+<p>Ticked trials are used; unticked ones are left out. To tick many at once, highlight them with <kbd>Shift</kbd>-click or
+  <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click first.</p>
+<table class="ref">
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>Tick highlighted</td><td>Adds the highlighted trials to the ones ticked.</td></tr>
+  <tr><td>Only highlighted</td><td>Ticks those and unticks all the rest.</td></tr>
+  <tr><td>Tick all, Untick all</td><td>Every trial.</td></tr>
+  <tr><td>Merge groups, Unmerge</td><td>Makes the highlighted groups one, and puts them back.</td></tr>
+  <tr><td>Charts show highlighted</td><td>Plots just what is highlighted, without changing the ticks. Good for a quick
+    look.</td></tr>
+</table>
+<h3 id="alike">Groups</h3>
+<ul>
+  <li><b>Spread</b> shades every average with its SD or SEM. See <a href="sample-size.html">How many is enough?</a></li>
+  <li><b>Reset groups</b> forgets every name and move, and sorts the trials by stimulus again.</li>
+  <li><b>Group alike stimuli</b> is for stimuli that came from somewhere else, or are close but not identical.</li>
+</ul>
+<p>To group alike stimuli:</p>
+<ol class="steps">
+  <li><b>Say what alike means</b><p>Tick one or more measures: amplitude, pulse width, frequency, area, or shape, which
+    ignores size. Each stimulus becomes a dot on a map, and dots near each other are alike.</p></li>
+  <li><b>Join them</b><p>Pick <span class="ui">Number of groups</span>, or <span class="ui">How close counts as alike</span>, and
+    move the slider. The groups in the Trials list follow.</p></li>
+  <li><b>Keep them</b><p><span class="ui">Keep these groups</span> makes them ordinary groups, which you can rename.</p></li>
+</ol>
+<p><span class="ui">Merged average</span> says how a group with several stimuli is drawn: as one average, or one for each
+  stimulus.</p>
+<h3 id="channels">Channels</h3>
+<table class="ref">
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Stimulus channel</td><td>The channel that recorded the stimulus. None uses Newt's own notes of what it sent.</td></tr>
+  <tr><td>Amplifier Gain</td><td>Divides a channel by the gain, to give the voltage before the amplifier. If you set the gain
+    on the channel when you recorded, leave this at 1, or it is divided twice.</td></tr>
+  <tr><td>Stim fit</td><td>Cleans the noise off the stimulus channel. <b>Piecewise linear</b> suits pulses, steps and ramps;
+    <b>Sine</b> suits a sine; <b>Repeat average</b> and <b>Harmonics</b> suit anything that repeats; <b>Smooth</b> suits the
+    rest.</td></tr>
+  <tr><td>Stimulus plot, Response plot</td><td>Which channels the DataPad's preview draws.</td></tr>
+</table>
+<h3 id="baseline">Baseline correction</h3>
+<p>The baseline button is above the panels. It subtracts each trial's own average over a window you pick, so every trial starts
+  from 0: a segment, the first 50 ms, or a stretch you dragged on the preview. It changes the quick charts, the preview and
+  the DataPad's measurements, but never the recording.</p>
+<div class="warn"><p>Turn it off when the level itself matters. With it on, a resting potential measures as 0 mV.</p></div>
+<h3>Spikes</h3>
+<p>Finds action potentials and sorts them into units: see <a href="spikes.html">Finding and sorting spikes</a>. Two buttons
+  save what it finds. <span class="ui">Export events…</span> writes every spike's trial, time, unit and size.
+  <span class="ui">Export averages…</span> writes the average trace of each group, with its SD, SEM and n at every point.</p>
+
+<h2 id="datapad">DataPad</h2>
+<p>A table with a row for each trial and a column for each thing you measure. <a href="recipes.html">DataPad recipes</a> covers
+  it in full, and <a href="windows.html">Where to measure</a> helps you choose the window.</p>
+<table class="ref">
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>The preview</td><td>Shows the picked row's stimulus and response. Click a segment, or drag a stretch, to say where to
+    measure.</td></tr>
+  <tr><td>+ Column</td><td>Adds a measurement, a curve fitted in each trial, a formula of other columns, or Python.</td></tr>
+  <tr><td>The <i>fx</i> line</td><td>The picked column written out, such as <code>mean(Vm, B)</code>. Edit it and press
+    <kbd>Enter</kbd>.</td></tr>
+  <tr><td>Rows</td><td>A row for each trial, each group, or both, with the mean or median and its spread.</td></tr>
+  <tr><td>Sort by, Filter</td><td>Changes which rows show and in what order. Nothing is deleted.</td></tr>
+  <tr><td>Plot</td><td>Makes a chart from your columns.</td></tr>
+  <tr><td>Recipe</td><td>Saves the columns and charts to use on another experiment.</td></tr>
+  <tr><td>Export</td><td>Copies the table, or saves it as CSV.</td></tr>
+</table>
+<p>Double-click a column's heading for its settings:</p>
+<ul>
+  <li><b>Name</b> is what the table and figures show. An underscore makes a subscript: <code>V_rest</code> becomes
+    V<sub>rest</sub>.</li>
+  <li><b>Symbol</b> is what other columns' formulas call it.</li>
+  <li><b>Unit</b> is worked out for you, in gray. Type your own to replace it.</li>
+  <li><b>Number format</b> changes how the numbers look, never the numbers themselves.</li>
+</ul>
+
+<h2 id="single">Single Plot</h2>
+<p>One chart with its settings beside it. <a href="plots.html">Plots and figures</a> has a tutorial and says which chart answers
+  which question.</p>
+<h3>Opening and closing charts</h3>
+<table class="ref">
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>Quick charts</td><td>Opens a new chart: Response, Stimulus, Scatter, Groups or Histogram. Under Check the spike sorting
+    are Waveforms and PCA map.</td></tr>
+  <tr><td>Active charts</td><td>Goes back to a chart you already made.</td></tr>
+  <tr><td>Refresh</td><td>Draws the chart again from the trials as they are now.</td></tr>
+  <tr><td>Clear charts</td><td>Closes them all, after asking. Your trials and DataPad stay.</td></tr>
+  <tr><td>Send to Canvas</td><td>Puts the chart on the Figure Canvas as it looks now.</td></tr>
+</table>
+<p>The <b>Stimulus</b> chart shows what was sent, for each group. The <b>Response</b> chart shows what each channel recorded:
+  averages, all trials, or both.</p>
+<h3>Working on the chart</h3>
+<p>The tools above the chart set what a drag does: <span class="ui">Select</span> moves the legend and the fit's numbers,
+  <span class="ui">Pan</span> moves the data, and <span class="ui">Zoom box</span> zooms. Reset view goes back to all of the
+  data. To change a title, label or legend entry, click it and type. <span class="ui">Restore edited text</span> puts the
+  words back.</p>
+<h3 id="style">Style</h3>
+<p>Start with <span class="ui">Paper</span>, <span class="ui">Poster</span>, <span class="ui">Slide</span> or
+  <span class="ui">Notebook</span>, which sets everything for that use. Then change what you need:</p>
+<table class="ref">
+  <tr><th>To change</th><th>Use</th></tr>
+  <tr><td>Text</td><td>A size each for the axis labels, tick labels, title and legend.</td></tr>
+  <tr><td>Lines</td><td>Width, whether points are joined, and the error bars.</td></tr>
+  <tr><td>Markers</td><td>Shape, size and outline. <b>Show individual data points</b> puts each trial's dot over its bar.</td></tr>
+  <tr><td>Ticks and frame</td><td>How many ticks, how long, and lines through zero.</td></tr>
+  <tr><td>Legend</td><td>Its place, order and box. You can also drag it. <b>Reset legend</b> undoes your changes.</td></tr>
+  <tr><td>Color bar</td><td>Its own labels and title, when groups are colored along a scale.</td></tr>
+  <tr><td>Aspect ratio</td><td>How wide the chart is for its height.</td></tr>
+</table>
+<p><b>Scale bars</b>, in the Stimulus chart's own settings on the Data tab, replace the axes with small bars, as
+  published recordings often do.</p>
+<p><b>Smoothing</b>, on the Data tab, evens out a line: a moving average, a Gaussian, where nearer points count more, or a
+  median, which ignores lone spikes.</p>
+<div class="note"><p>Smoothing changes only how a line is drawn. Say so in the caption if you use it, and never measure from a
+  smoothed line.</p></div>
+<p><b>Your own styles.</b> <span class="ui">Save style…</span> keeps a figure's look and size under a name, listed in My
+  styles. <span class="ui">Copy style</span> and <span class="ui">Paste style</span> carry the look, but not the size, to one
+  other figure.</p>
+<h3 id="colors">Colors</h3>
+<table class="ref">
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Color by</td><td><b>Group</b> gives each group a color. <b>Series</b> gives every group of one cell or condition the same
+    color.</td></tr>
+  <tr><td>Groups</td><td>A different color each, one color, shades of one, from one color to another, or a color map. Use shades
+    when the groups have an order, such as rising amplitude.</td></tr>
+  <tr><td>Trials</td><td>How trials in a group differ: all the same, pale to deep, or faint to solid, first to last.</td></tr>
+  <tr><td>Opacity</td><td>How solid each trial is drawn. All the way left is Auto.</td></tr>
+  <tr><td>Each group</td><td>Click a group's color to change it. Drag a row to reorder the groups.</td></tr>
+</table>
+<h3>Fit</h3>
+<p>Fits a curve and gives each parameter with its error. See <a href="plots.html#fits">Fitting curves</a> in Plots and figures, and
+  <a href="stats-relationships.html#curves">Are two curves different?</a></p>
+
+<h2 id="canvas">Figure Canvas</h2>
+<p>A page to lay out figures for a report or poster. The basics are in <a href="plots.html#canvas">Plots and figures</a>.</p>
+<table class="ref">
+  <tr><th>Tool</th><th>What it does</th></tr>
+  <tr><td>Select</td><td>Picks, moves and resizes. <kbd>Delete</kbd> removes what is picked.</td></tr>
+  <tr><td>Text</td><td>Click and type a label, such as A, B or C.</td></tr>
+  <tr><td>Line, Arrow</td><td>Drag to draw one.</td></tr>
+  <tr><td>Rectangle, Ellipse</td><td>Drag to draw one. <kbd>Shift</kbd> makes a square.</td></tr>
+  <tr><td>Artboard</td><td>Drag to mark out part of the page. You can export an artboard by itself, so one page can hold
+    several finished figures.</td></tr>
+  <tr><td>Add image…</td><td>Puts in a photo or diagram.</td></tr>
+</table>
+<h3 id="arrange">Lining figures up</h3>
+<p>Pick two or more figures first: drag a box around them, or <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click each one.</p>
+<ul>
+  <li><b>Align</b> lines up their edges or centers, or spaces them evenly. <span class="ui">Align by plot area</span> lines up the
+    axes in place of the figures' edges.</li>
+  <li><b>Arrange › Grid</b> puts them in rows and columns. <span class="ui">Plots the same size</span> makes every set of axes
+    match. <span class="ui">Fill their artboard</span> sizes them to fill it.</li>
+  <li><b>Arrange › Same plot size, width or height</b> matches the others to the one you picked first.</li>
+</ul>
+<p>For a journal, set a figure's width to one column (85 mm), one and a half (114 mm) or two (174 mm).
+  <span class="ui">Keep its shape</span> changes the height to match.</p>
+<div class="warn"><p>A figure stays as it was when you sent it. If you change its trials or its chart, open the chart and press
+  <span class="ui">Send to Canvas</span> again.</p></div>
+
+<h2 id="breadboard">Breadboard simulator</h2>
+<p>Build a circuit and record it like a real preparation. See <a href="breadboard.html">The Breadboard simulator</a> and
+  <a href="circuits.html">Circuits on the breadboard</a>.</p>
+<h3 id="parts">More parts</h3>
+<table class="ref">
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td>LED</td><td>Lights when current flows from + to −. Its color sets the voltage it needs. With too much current, the
+    board warns you: put a resistor in line with it.</td></tr>
+  <tr><td>Diode</td><td>Lets current flow one way only, once the forward voltage is reached.</td></tr>
+  <tr><td>Switch</td><td>Opens and closes by hand: double-click it, even while recording. Or set it to follow a gate voltage, like
+    a MOSFET: N-channel closes when the gate is above the source by the threshold, P-channel when it is below.</td></tr>
+  <tr><td>Push button</td><td>Closed only while you hold it.</td></tr>
+  <tr><td>Potentiometer</td><td>A resistor with a third leg that slides along it: an adjustable voltage divider.</td></tr>
+  <tr><td>Inductor</td><td>Resists changes in current.</td></tr>
+  <tr><td>Battery</td><td>A fixed voltage between its + and − ends.</td></tr>
+</table>
+<p><span class="ui">Save board…</span> keeps a circuit in a file to open later or share. <span class="ui">Open board…</span>
+  replaces the board with a saved one.</p>
+
+<h2 id="bristle">Bristle simulator</h2>
+<p>A touch bristle and the sensory neuron under it. The stimulator drives a rod that pushes the bristle's tip. The bristle
+  turns like a lever, its short arm presses on the neuron's dendrite, and channels there open. If enough open, the neuron
+  fires.</p>
+<h3>Recording it</h3>
+<ol class="steps">
+  <li><b>Switch to simulated cells</b><p>On <span class="path">Acquisition › Record</span>, above Trials.</p></li>
+  <li><b>Give the neuron an input</b><p>On the Bristle page, under Recording, pick an <span class="ui">Input</span>. Until you
+    do, nothing of the neuron is recorded.</p></li>
+  <li><b>Record the stimulus too</b><p>Under Stimulator, pick an input for <span class="ui">Recorded on</span>.</p></li>
+  <li><b>Push</b><p>Start, turn Record on, and send a step from Simple Stimulus. Try 1 V, then larger.</p></li>
+</ol>
+<h3>Its settings</h3>
+<table class="ref">
+  <tr><th>Setting</th><th>What it is</th></tr>
+  <tr><td>Shaft length</td><td>From the pivot to the tip, where the rod pushes. It starts at 300 µm.</td></tr>
+  <tr><td>Short arm</td><td>From the pivot to the dendrite. It starts at 2 µm.</td></tr>
+  <tr><td>Travel</td><td>How far the rod moves for each volt. It starts at 10 µm.</td></tr>
+  <tr><td>Gain</td><td>How much the amplifier multiplies the voltage. At 10, −65 mV is recorded as −0.65 V.</td></tr>
+  <tr><td>Noise</td><td>How much recording noise is added.</td></tr>
+</table>
+<p>The lever makes the movement smaller. At the starting settings, a 10 µm push moves the dendrite
+  10 × 2 ÷ 300 = 0.067 µm, or 67 nm.</p>
+<h3>What to look for</h3>
+<ul>
+  <li><b>A burst, then quiet.</b> The neuron fires most as the push begins. Its channels adapt to a push that is held, so firing
+    slows or stops.</li>
+  <li><b>A negative voltage does nothing.</b> The rod pushes but can't pull. It only backs away from the bristle.</li>
+  <li><b>A limit.</b> The push stops at 30% of the shaft's length, so more voltage adds nothing past that.</li>
+</ul>
+
+<h2 id="network">Neural network simulator</h2>
+<p>Up to 10 model cells joined by synapses. Each cell fires when its voltage reaches threshold, and each spike sends a
+  <b>PSP</b> (a postsynaptic potential, a small change in voltage) to the cells it connects to.</p>
+<h3>Recording it</h3>
+<ol class="steps">
+  <li><b>Switch to simulated cells</b><p>On <span class="path">Acquisition › Record</span>, above Trials.</p></li>
+  <li><b>Choose what each input records</b><p>Under Recordings, give each input a cell, and say whether the electrode is
+    intracellular or extracellular. An input with no cell records only noise.</p></li>
+  <li><b>Choose what the stimulus reaches</b><p>Under Stimulator, tick the cells. Strength is how far a 1 V, 1 ms pulse
+    depolarizes the cell. A negative strength hyperpolarizes it.</p></li>
+  <li><b>Start, and turn Record on</b><p>You can change any setting while it runs.</p></li>
+</ol>
+<h3>Synapses</h3>
+<p>The table has a row for each cell that sends and a column for each cell that receives. A positive number is an EPSP, which
+  excites. A negative one is an IPSP, which inhibits. 0 is no synapse. On the picture, green arrows excite, red arrows
+  inhibit, and thicker is stronger.</p>
+<p>Two settings apply to every synapse: <b>Synaptic delay</b>, from a spike to the start of its PSP, and <b>Synaptic time
+  constant</b>, which makes PSPs slower and broader as it grows.</p>
+<h3>Each cell</h3>
+<table class="ref">
+  <tr><th>Setting</th><th>What it is</th></tr>
+  <tr><td>Rest</td><td>The resting membrane potential.</td></tr>
+  <tr><td>Threshold</td><td>The voltage at which it fires.</td></tr>
+  <tr><td>Reset</td><td>Where the voltage goes after a spike.</td></tr>
+  <tr><td>Time const.</td><td>How slowly PSPs fade. A longer one lets PSPs add up.</td></tr>
+  <tr><td>Refractory</td><td>How long after a spike it can't fire again.</td></tr>
+  <tr><td>Adaptation, Adapt. time</td><td>How much each spike holds it back from the next, and how long that lasts.</td></tr>
+  <tr><td>Drive</td><td>A steady push toward threshold. Enough of it, and the cell fires by itself.</td></tr>
+  <tr><td>Noise</td><td>How much its voltage wanders.</td></tr>
+</table>
+<p>The default network is a good place to start: the stimulus drives cell 1, 1 excites 2, 2 excites 3, and 3 inhibits 1.
+  <span class="ui">Reset to the default network</span> brings it back.</p>
+
+<h2 id="learning">Learning</h2>
+<ul>
+  <li><b>Lessons.</b> Each page has a <b>Simulation</b> to work and a <b>Theory</b> tab that explains it. Many also have a
+    calculator, a quiz and flashcards. On a flashcard, click to turn it over, then <span class="ui">Got it</span> or
+    <span class="ui">Again</span>. Cards marked Again come back later. Some decks have an In depth set, with the
+    equations.</li>
+  <li><b>Labs.</b> Your lab handouts, to follow beside your recording.</li>
+  <li><b>Guides.</b> Each one ends in a quiz. Get every question right and the guide counts as done.</li>
+  <li><b>Getting started quests.</b> Newt walks you through a whole experiment, one step at a time.
+    <span class="ui">Back</span> shows the step before. You can quit and come back:
+    <span class="path">Learn › Continue current quest</span>.</li>
+  <li><b>Quests &amp; Rewards.</b> Quests, lessons and guides earn points, and points raise your rank. Rewards change how Newt and
+    your card look. They never lock a tool you need.</li>
+  <li><b>Newt Dictionary</b>, in the Learn menu. What each word in Newt means, and what LabChart, pCLAMP, Spike2 and textbooks
+    call the same thing.</li>
+  <li><b>Questions and answers</b>, in the Learn menu. Read what others asked. If you have the same question, press
+    <span class="ui">I have this question too</span>: the most shared are answered first.</li>
+</ul>
+</main>
+</div>
+<script src="guide.js"></script>
+<script src="pics.js"></script>
+<script src="feedback.js" data-kind="guide"></script>
+</body>
+</html>
